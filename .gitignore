@@ -26,3 +26,6 @@ pnpm-debug.log*
 .idea/
 
 .vercel
+
+# lokale Vorschau-Konfiguration von Claude Code
+.claude/launch.json

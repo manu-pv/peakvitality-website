@@ -3,6 +3,12 @@ import LogoP from '../assets/logo/peak-vitality-p.svg';
 import { hauptmenue, site } from '../data/site';
 
 const aktuell = Astro.url.pathname;
+// Dropdowns bekommen oben einen Link zur Übersichtsseite, falls es eine gibt
+const menue = hauptmenue.map((p) =>
+  p.kinder && !p.kinder.some((k) => k.href === p.href)
+    ? { ...p, kinder: [{ label: `Alle ${p.label}`, href: p.href }, ...p.kinder] }
+    : p,
+);
 const istAktiv = (href: string) => href !== '/' && aktuell.startsWith(href);
 ---
 
@@ -23,7 +29,7 @@ const istAktiv = (href: string) => href !== '/' && aktuell.startsWith(href);
     <nav aria-label="Hauptmenü" class="hidden lg:block">
       <ul class="flex items-center gap-1">
         {
-          hauptmenue.map((punkt) =>
+          menue.map((punkt) =>
             punkt.kinder ? (
               <li class="relative">
                 <details class="group" data-dropdown>
@@ -99,7 +105,7 @@ const istAktiv = (href: string) => href !== '/' && aktuell.startsWith(href);
   <nav id="mobilmenue" aria-label="Hauptmenü" class="hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-anthrazit lg:hidden">
     <ul class="px-4 py-4">
       {
-        hauptmenue.map((punkt) => (
+        menue.map((punkt) => (
           <li class="border-b border-anthrazit">
             {punkt.kinder ? (
               <details class="group">
