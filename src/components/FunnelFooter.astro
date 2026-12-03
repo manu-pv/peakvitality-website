@@ -1,0 +1,21 @@
+---
+import { site, rechtLinks } from '../data/site';
+const jahr = new Date().getFullYear();
+---
+
+<footer class="bg-black text-sm text-lichtgrau">
+  <div class="mx-auto flex max-w-3xl flex-col gap-3 px-4 py-6 sm:flex-row sm:justify-between">
+    <p>© {jahr} {site.name}</p>
+    <ul class="flex gap-6">
+      {
+        rechtLinks.map((l) => (
+          <li>
+            <a href={l.href} class="hover:text-tuerkis">
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</footer>

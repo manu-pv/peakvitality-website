@@ -4,6 +4,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
+import { noindexPfade } from './src/data/site.ts';
 
 // https://astro.build/config
 export default defineConfig({
@@ -14,7 +15,12 @@ export default defineConfig({
   // später als Vercel Function (dort `export const prerender = false`).
   output: 'static',
   adapter: vercel(),
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      // noindex-Seiten (Funnel, Danke) nicht in die Sitemap
+      filter: (seite) => !noindexPfade.includes(new URL(seite).pathname),
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

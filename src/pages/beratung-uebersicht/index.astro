@@ -1,0 +1,17 @@
+---
+import FunnelLayout from '../../layouts/FunnelLayout.astro';
+import { site } from '../../data/site';
+---
+
+<FunnelLayout
+  title="Kostenloses Beratungsgespräch | Peak Vitality"
+  description="Wähle Standort und Thema und buche Dein kostenloses Beratungsgespräch bei Peak Vitality in Mannheim oder Heidelberg."
+>
+  <section class="mx-auto max-w-3xl px-4 py-16">
+    <h1 class="text-3xl font-extrabold">Lass uns sprechen</h1>
+    <p class="mt-4">{site.cta.info}</p>
+    <p class="mt-8 rounded-xl bg-eisblau p-6">
+      TODO: Terminweg mit Standort- und Interessenauswahl, danach Calendly. Kommt in einem eigenen Schritt.
+    </p>
+  </section>
+</FunnelLayout>
