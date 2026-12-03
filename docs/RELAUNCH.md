@@ -204,7 +204,7 @@ Vergleichswert für die Wochen nach dem Go-live. Quelle: Export von Manuel, Such
 - [ ] SMTP-Daten liefern: sendendes Postfach, Server, Port, Benutzer, Passwort (als Vercel-Umgebungsvariablen, nie ins Repo)
 - [x] Wechselaktion ist aktuell (20.11.)
 - [x] Heidelberg bietet dieselben Leistungen wie Mannheim (20.11.)
-- [ ] Beide Logo-SVGs ins Repo legen (P mit Schriftzug, P ohne Schriftzug)
+- [x] Beide Logo-SVGs ins Repo legen (P mit Schriftzug, P ohne Schriftzug) (3.12.)
 - [ ] Heidelberg-Fotos ins Repo legen
 - [x] Styling mit Tailwind CSS (20.11.)
 - [x] Domain und DNS liegen bei IONOS (von Manuel am 16.11. bestätigt)
