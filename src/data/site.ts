@@ -1,0 +1,150 @@
+// Stammdaten von Peak Vitality. Einzige Quelle für Menü, Standorte,
+// Bewertungen, Buchungslinks und noindex-Seiten.
+// Fehlende Angaben stehen als TODO und werden nicht erfunden.
+
+export const site = {
+  name: 'Peak Vitality',
+  url: 'https://peakvitality.de',
+  claim: 'CrossFit Box & Longevity Center',
+  email: 'hello@peakvitality.de',
+  emailTherapie: 'therapie@peakvitality.de',
+  cta: {
+    text: 'Lass uns sprechen',
+    href: '/beratung-uebersicht/',
+    info: 'Kostenloses Beratungsgespräch · 30 Minuten · vor Ort oder per Video',
+  },
+  womensClub: 'https://women.peakvitality.de',
+  // TODO: Link zur Wodify Online Sales Page (Mitgliedschaften) von Manuel
+  wodifySales: null as string | null,
+  // TODO: Social-Media-Links von Manuel (Instagram, Facebook, ...)
+  social: [] as { name: string; href: string }[],
+};
+
+// Google-Bewertungen je Standort. Gesamtzahl wird berechnet.
+// Stand: 20.11.2026, aus CLAUDE.md.
+export const standorte = {
+  mannheim: {
+    name: 'Mannheim',
+    seite: '/leistungen/standort-mannheim/',
+    strasse: 'Rebhuhnstr. 17',
+    plz: '68307',
+    ort: 'Mannheim',
+    telefon: null as string | null, // TODO: Telefonnummer Mannheim
+    oeffnungszeiten: null as string | null, // TODO: Öffnungszeiten Mannheim
+    googleBewertungen: 132,
+  },
+  heidelberg: {
+    name: 'Heidelberg',
+    seite: '/leistungen/standort-heidelberg/',
+    strasse: 'Henkel-Teroson-Strasse 30',
+    plz: '69123',
+    ort: 'Heidelberg',
+    telefon: null as string | null, // TODO: Telefonnummer Heidelberg
+    oeffnungszeiten: null as string | null, // TODO: Öffnungszeiten Heidelberg
+    googleBewertungen: 57,
+  },
+} as const;
+
+export type StandortKey = keyof typeof standorte;
+
+export const googleBewertungenGesamt = Object.values(standorte).reduce(
+  (summe, s) => summe + s.googleBewertungen,
+  0,
+);
+
+// Terminweg auf /beratung-uebersicht/ (Stand 20.11.2026)
+export const interessen = [
+  { key: 'crossfit', label: 'CrossFit & Onramp' },
+  { key: 'personal-training', label: 'Personal Training' },
+  { key: 'physiotherapie', label: 'Physiotherapie' },
+  { key: 'diagnostik', label: 'Diagnostik' },
+  { key: 'ernaehrung', label: 'Ernährung' },
+] as const;
+
+export type InteresseKey = (typeof interessen)[number]['key'];
+
+export const beratungsKalender: Record<StandortKey, string> = {
+  mannheim: 'https://calendly.com/peak-vitality/30min',
+  heidelberg: 'https://calendly.com/peak-vitality/unverbindliches-beratungsgesprach-heidelberg',
+};
+
+// Nur für die Meta-Ads-Funnelseiten. Nirgends sonst verwenden.
+export const metaKalender = {
+  mannheim: 'https://calendly.com/peak-vitality/unverbindliches-beratungsgesprach-mannheim-meta',
+  heidelberg: 'https://calendly.com/peak-vitality/unverbindliches-beratungsgesprach-heidelberg-klon',
+} as const;
+
+/** Ziel nach der Auswahl im Terminweg. Physiotherapie geht ins Formular. */
+export function terminZiel(standort: StandortKey, interesse: InteresseKey): string {
+  if (interesse === 'physiotherapie') {
+    return `/termin-physiotherapie/?standort=${standort}`;
+  }
+  return beratungsKalender[standort];
+}
+
+// Hauptmenü. Leistungen in der Reihenfolge laut docs/AVATAR.md (3.12.2026).
+export type MenuLink = { label: string; href: string; extern?: boolean };
+export type MenuPunkt = MenuLink & { kinder?: MenuLink[] };
+
+export const hauptmenue: MenuPunkt[] = [
+  {
+    label: 'Leistungen',
+    href: '/leistungen/',
+    kinder: [
+      { label: 'Training / CrossFit', href: '/leistungen/training-crossfit/' },
+      { label: 'Physiotherapie', href: '/leistungen/physiotherapie/' },
+      { label: 'Personal Training', href: '/leistungen/personal-training/' },
+      { label: 'Leistungsdiagnostik', href: '/leistungen/leistungsdiagnostik/' },
+      { label: 'Stoffwechselanalyse', href: '/leistungen/stoffwechselanalyse/' },
+      { label: 'Ernährungsberatung', href: '/leistungen/ernaehrungsberatung/' },
+      { label: 'Regeneration', href: '/leistungen/regeneration/' },
+      { label: "Women's Club", href: 'https://women.peakvitality.de', extern: true },
+    ],
+  },
+  { label: 'Kursplan', href: '/leistungen/training-crossfit/stundenplan/' },
+  { label: 'Preise', href: '/leistungen/training-crossfit/preise/' },
+  {
+    label: 'Standorte',
+    href: '/leistungen/standort-mannheim/',
+    kinder: [
+      { label: 'Mannheim', href: '/leistungen/standort-mannheim/' },
+      { label: 'Heidelberg', href: '/leistungen/standort-heidelberg/' },
+    ],
+  },
+  { label: 'Wissen', href: '/wissen/' },
+  { label: 'Team', href: '/team/' },
+];
+
+export const footerLinks: MenuLink[] = [
+  { label: 'Drop-in', href: '/leistungen/training-crossfit/drop-in/' },
+  { label: 'Bambini, Kids, Teens', href: '/leistungen/bambini-kids-teens/' },
+  { label: 'Mission & Core Values', href: '/mission-core-values/' },
+  { label: 'Karriere', href: '/karriere/' },
+  { label: 'FAQ', href: '/faq/' },
+  { label: 'Kontakt', href: '/kontakt/' },
+];
+
+export const rechtLinks: MenuLink[] = [
+  { label: 'Impressum', href: '/impressum/' },
+  { label: 'Datenschutz', href: '/datenschutz/' },
+];
+
+// Seiten mit noindex, die auch nicht in die Sitemap gehören (siehe CLAUDE.md).
+export const noindexPfade = [
+  '/beratung-uebersicht/',
+  '/beratungsgespraech-fitness/',
+  '/beratungsgespraech-fitness-heidelberg/',
+  '/beratungsgespraech-heidelberg/',
+  '/empfehlung/',
+  '/empfehlung-heidelberg/',
+  '/empfehlung-standort/',
+  '/termin-physiotherapie/',
+  '/danke/',
+  '/danke-m/',
+  '/danke-empfehlung/',
+  '/bestaetigung/',
+];
+
+export function istNoindex(pfad: string): boolean {
+  return noindexPfade.includes(pfad);
+}
