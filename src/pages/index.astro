@@ -1,13 +1,81 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import LogoP from '../assets/logo/peak-vitality-p.svg';
+import LogoSchriftzug from '../assets/logo/peak-vitality-logo.svg';
+
+// TODO: Platzhalter. Zeigt nur die CI zur Prüfung auf der Preview,
+// wird durch die echte Startseite ersetzt.
+const farben = [
+  { name: 'Türkis', hex: '#0DC2C2', klasse: 'bg-tuerkis', text: 'text-black' },
+  { name: 'Anthrazitgrau', hex: '#353C40', klasse: 'bg-anthrazit', text: 'text-white' },
+  { name: 'Lichtgrau', hex: '#C5C7C4', klasse: 'bg-lichtgrau', text: 'text-black' },
+  { name: 'Cyan Blau', hex: '#457B9D', klasse: 'bg-cyanblau', text: 'text-white' },
+  { name: 'Eisblau', hex: '#E0FBFC', klasse: 'bg-eisblau', text: 'text-black' },
+];
+const gewichte = [
+  { klasse: 'font-normal', label: '400 Regular' },
+  { klasse: 'font-medium', label: '500 Medium' },
+  { klasse: 'font-semibold', label: '600 Semibold' },
+  { klasse: 'font-bold', label: '700 Bold' },
+  { klasse: 'font-extrabold', label: '800 Extrabold' },
+];
 ---
 
 <BaseLayout
   title="CrossFit & Longevity in Mannheim und Heidelberg | Peak Vitality"
   description="TODO: Meta-Description der Startseite, entsteht mit den Texten."
 >
-  <main class="mx-auto max-w-3xl px-6 py-24">
-    <h1 class="text-3xl font-bold">Peak Vitality</h1>
-    <p class="mt-4">Die neue Website ist im Aufbau.</p>
+  <main>
+    <section class="bg-black px-6 py-16 text-white">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-center gap-12">
+        <LogoP class="h-24 w-auto" aria-label="Peak Vitality" role="img" />
+        <LogoSchriftzug class="h-32 w-auto" aria-label="Peak Vitality" role="img" />
+        <LogoSchriftzug class="h-32 w-auto text-tuerkis" aria-hidden="true" />
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-5xl px-6 py-16">
+      <p class="text-sm font-semibold tracking-widest text-cyanblau uppercase">
+        CI-Vorschau · Website im Aufbau
+      </p>
+      <h1 class="mt-3 text-4xl font-extrabold sm:text-5xl">
+        Gesundheit und Performance.<br />
+        <span class="text-tuerkis">An einem Ort.</span>
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg">
+        Fließtext in Montserrat, Anthrazitgrau auf Weiß. So lesen sich längere Absätze auf dem
+        Handy und am Desktop.
+      </p>
+      <a
+        href="/beratung-uebersicht/"
+        class="mt-8 inline-block rounded-full bg-tuerkis px-8 py-4 font-bold text-black transition hover:bg-cyanblau hover:text-white"
+      >
+        Lass uns sprechen
+      </a>
+
+      <h2 class="mt-16 text-2xl font-bold">Farben</h2>
+      <ul class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-5">
+        {
+          farben.map((f) => (
+            <li class={`rounded-xl p-4 ring-1 ring-lichtgrau ${f.klasse} ${f.text}`}>
+              <span class="block font-semibold">{f.name}</span>
+              <span class="text-sm">{f.hex}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <h2 class="mt-16 text-2xl font-bold">Schriftschnitte</h2>
+      <ul class="mt-6 space-y-2 text-xl">
+        {gewichte.map((g) => <li class={g.klasse}>Montserrat {g.label}</li>)}
+      </ul>
+    </section>
+
+    <section class="bg-anthrazit px-6 py-16 text-white">
+      <div class="mx-auto max-w-5xl">
+        <h2 class="text-2xl font-bold">Dunkle Fläche</h2>
+        <p class="mt-4 text-lichtgrau">Sekundärtext in Lichtgrau auf Anthrazit.</p>
+      </div>
+    </section>
   </main>
 </BaseLayout>

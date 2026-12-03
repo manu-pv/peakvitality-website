@@ -1,1 +1,31 @@
 @import "tailwindcss";
+
+/*
+ * Corporate Identity Peak Vitality
+ * Nur diese fünf Farben plus Schwarz und Weiß. Die Standardpalette von
+ * Tailwind ist bewusst abgeschaltet, damit keine fremden Farben reinrutschen.
+ */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-tuerkis: #0dc2c2; /* Hauptakzent, Buttons, Highlights */
+  --color-anthrazit: #353c40; /* Text, dunkle Flächen */
+  --color-lichtgrau: #c5c7c4; /* Linien, Sekundärtext auf Dunkel */
+  --color-cyanblau: #457b9d; /* dunklere Variante von Türkis */
+  --color-eisblau: #e0fbfc; /* weichere Variante von Türkis, helle Flächen */
+
+  /* Ausschließlich Montserrat, lokal eingebunden (kein Google-Server) */
+  --font-sans: 'Montserrat Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    @apply bg-white font-sans text-anthrazit antialiased;
+  }
+
+  /* Sichtbarer Fokus für Tastaturnutzung */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-tuerkis;
+  }
+}
