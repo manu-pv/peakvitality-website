@@ -194,7 +194,7 @@ Vergleichswert für die Wochen nach dem Go-live. Quelle: Export von Manuel, Such
 
 ## 8. Offene Punkte (vor Umsetzung mit Manuel klären)
 
-- [ ] Avatar-Steckbrief in `docs/AVATAR.md` vervollständigen (vor den Texten der Startseite)
+- [x] Avatar-Steckbrief in `docs/AVATAR.md` vervollständigen (3.12.)
 - [x] Zuordnung Standort × Interesse → Calendly-Link (20.11., siehe `CLAUDE.md`)
 - [x] Kontaktformular an hello@peakvitality.de (20.11.)
 - [x] Kursplan kommt aus Wodify (20.11.)
