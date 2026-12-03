@@ -1,0 +1,30 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/functional-fitness-bootcamp{/}?", "destination": "/leistungen/training-crossfit/", "statusCode": 301 },
+    { "source": "/beratungsgespraech-essity{/}?", "destination": "/beratung-uebersicht/", "statusCode": 301 },
+    { "source": "/leistungen/training-crossfit/hyrox-training{/}?", "destination": "/leistungen/training-crossfit/", "statusCode": 301 },
+    { "source": "/leistungen/kooperation-schoenheitsklinik{/}?", "destination": "/leistungen/", "statusCode": 301 },
+    { "source": "/beratungsgespraech-praeventivmedizin{/}?", "destination": "/beratung-uebersicht/", "statusCode": 301 },
+    {
+      "source": "/",
+      "has": [{ "type": "query", "key": "page_id", "value": "44" }],
+      "destination": "/leistungen/",
+      "statusCode": 301
+    },
+    { "source": "/ergebnisse-und-massnahmen-1-kundenumfrage-2026{/}?", "destination": "/", "statusCode": 301 },
+    { "source": "/newsletter-kreatin-guide{/}?", "destination": "/blog/ernaehrung/kreatin-guide/", "statusCode": 301 },
+    { "source": "/newsletter-protein-guide{/}?", "destination": "/blog/ernaehrung/protein-guide/", "statusCode": 301 },
+    { "source": "/beratungsgespraech{/}?", "destination": "/beratung-uebersicht/", "statusCode": 301 },
+    { "source": "/footer{/}?", "destination": "/", "statusCode": 301 },
+    { "source": "/beratung-standort{/}?", "destination": "/beratung-uebersicht/", "statusCode": 301 },
+    { "source": "/category/blog{/}?", "destination": "/wissen/", "statusCode": 301 },
+    { "source": "/category/blog/:kategorie{/}?", "destination": "/wissen/", "statusCode": 301 },
+    { "source": "/category/jobs{/}?", "destination": "/karriere/", "statusCode": 301 },
+    { "source": "/leistungen/medical{/}?", "destination": "/", "statusCode": 301 },
+    { "source": "/leistungen/ernaehrung{/}?", "destination": "/leistungen/ernaehrungsberatung/", "statusCode": 301 },
+    { "source": "/termin-physiotherapie-mannheim{/}?", "destination": "/termin-physiotherapie/", "statusCode": 301 },
+    { "source": "/blog/physiotherapie/tendopathie{/}?", "destination": "/blog/physiotherapie/tendinopathie/", "statusCode": 301 }
+  ]
+}
