@@ -2,7 +2,7 @@
 // Startseite nach dem Design-Entwurf "Peak Vitality Website Startseite" (Claude Design, 11.12.2026)
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site, standorte, googleBewertungenGesamt, interessen, hauptmenue } from '../data/site';
+import { site, standorte, googleBewertungenGesamt, interessen, hauptmenue, oeffnungszeiten } from '../data/site';
 
 import heroHeidelbergHalle from '../assets/images/heidelberg/hero/heidelberg-trainingshalle-holzkubus.jpg';
 import heroMannheimHalle from '../assets/images/mannheim/hero/mannheim-trainingshalle-rigs-gegenlicht.jpg';
@@ -132,7 +132,7 @@ const linkPfeil = 'text-[13px] font-bold tracking-[0.06em] uppercase underline u
       >
         <!-- TODO: Sterne/Durchschnittsnote erst, wenn Manuel den Wert bestätigt (auch für aggregateRating) -->
         <p><strong class="text-white">{googleBewertungenGesamt}</strong> Google-Bewertungen</p>
-        <p>{standorte.mannheim.oeffnungszeiten ?? 'TODO: Öffnungszeiten'}</p>
+        <p>{oeffnungszeiten}</p>
         <p>Mannheim &amp; Heidelberg</p>
       </div>
     </div>

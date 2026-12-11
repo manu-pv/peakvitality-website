@@ -1,6 +1,6 @@
 ---
 import LogoP from '../assets/logo/peak-vitality-p.svg';
-import { site, standorte, footerLinks, rechtLinks, hauptmenue } from '../data/site';
+import { site, standorte, footerLinks, rechtLinks, hauptmenue, oeffnungszeiten } from '../data/site';
 
 interface Props {
   /** Türkises CTA-Band über dem Footer. Aus, wenn die Seite selbst mit einem Terminblock endet. */
@@ -113,7 +113,7 @@ const ueberschrift = 'mb-4 text-xs font-bold tracking-[0.16em] text-white upperc
         ))
       }
       <p class={ueberschrift}>Öffnungszeiten</p>
-      <p class="text-sm">{standorte.mannheim.oeffnungszeiten ?? 'TODO: Öffnungszeiten'}</p>
+      <p class="text-sm">{oeffnungszeiten}</p>
     </div>
   </div>
 

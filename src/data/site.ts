@@ -29,6 +29,9 @@ export const site = {
   ] as { name: string; href: string | null }[],
 };
 
+// Öffnungszeiten, gleich für beide Standorte (Manuel, 11.12.2026)
+export const oeffnungszeiten = 'Mo bis Fr 6 bis 21 Uhr · Sa und So 8 bis 12 Uhr';
+
 // Google-Bewertungen je Standort. Gesamtzahl wird berechnet.
 // Stand: 20.11.2026, aus CLAUDE.md.
 export const standorte = {
@@ -39,7 +42,7 @@ export const standorte = {
     plz: '68307',
     ort: 'Mannheim',
     telefon: null as string | null, // TODO: Telefonnummer Mannheim
-    oeffnungszeiten: null as string | null, // TODO: Öffnungszeiten Mannheim
+    oeffnungszeiten,
     googleBewertungen: 132,
     // Google-Maps-Profil (CID aus der Karte auf der alten Website)
     googleMaps: 'https://www.google.com/maps?cid=9912543027534118555',
@@ -52,7 +55,7 @@ export const standorte = {
     plz: '69123',
     ort: 'Heidelberg',
     telefon: null as string | null, // TODO: Telefonnummer Heidelberg
-    oeffnungszeiten: null as string | null, // TODO: Öffnungszeiten Heidelberg
+    oeffnungszeiten,
     googleBewertungen: 57,
     googleMaps: 'https://www.google.com/maps?cid=6548496263146304598',
     stadtteil: 'Heidelberg',
