@@ -13,7 +13,7 @@ export const site = {
   cta: {
     text: 'Lass uns sprechen',
     href: '/beratung-uebersicht/',
-    info: 'Kostenloses Beratungsgespräch · 30 Minuten · vor Ort oder per Video',
+    info: 'Kostenloses Beratungsgespräch · 30 Minuten',
   },
   womensClub: 'https://women.peakvitality.de',
   // TODO: Link zur Wodify Online Sales Page (Mitgliedschaften) von Manuel
