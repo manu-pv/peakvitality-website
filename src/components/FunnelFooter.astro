@@ -16,6 +16,17 @@ const jahr = new Date().getFullYear();
           </li>
         ))
       }
+      <li>
+        <button type="button" class="cursor-pointer hover:text-tuerkis" data-consent-einstellungen>
+          Cookie-Einstellungen
+        </button>
+      </li>
     </ul>
   </div>
 </footer>
+
+<script>
+  document.querySelectorAll('[data-consent-einstellungen]').forEach((b) =>
+    b.addEventListener('click', () => (window as any).CCM?.openControlPanel?.()),
+  );
+</script>

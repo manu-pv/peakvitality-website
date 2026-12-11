@@ -29,6 +29,17 @@ export const site = {
   ] as { name: string; href: string | null }[],
 };
 
+// Tracking und Consent (siehe CLAUDE.md, Abschnitt Tracking und Datenschutz).
+// GTM lädt erst nach Einwilligung: CCM19 (eRecht24) gibt die Script-Loader-Gruppe frei.
+// In CCM19 muss bei der Einbindung "Google Tag Manager" im Feld
+// "Gruppe für den Script-Loader" genau dieser Gruppenname stehen.
+export const tracking = {
+  ccm19Src:
+    'https://cloud.ccm19.de/app.js?apiKey=3a0247c38e7b954e02dd046e9196f61e06d005b6ef214e2c&domain=6b1bee5fc054f860660ee0d5',
+  gtmId: 'GTM-WQGNDRG3',
+  gtmGruppe: 'google-tag-manager',
+};
+
 // Öffnungszeiten, gleich für beide Standorte (Manuel, 11.12.2026)
 export const oeffnungszeiten = 'Mo bis Fr 6 bis 21 Uhr · Sa und So 8 bis 12 Uhr';
 

@@ -3,7 +3,7 @@
 // Open Graph, Favicons, noindex.
 import '@fontsource-variable/montserrat';
 import '../styles/global.css';
-import { site, istNoindex } from '../data/site';
+import { site, istNoindex, tracking } from '../data/site';
 
 interface Props {
   title: string;
@@ -23,6 +23,25 @@ const bild = ogImage ? new URL(ogImage, Astro.site) : null;
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<!-- Consent (eRecht24 / CCM19): muss vor allen Skripten stehen, die es blockieren soll -->
+<script is:inline src={tracking.ccm19Src} referrerpolicy="origin"></script>
+<!-- dataLayer gibt es immer, damit Seiten-Events (z. B. Terminweg) nicht verloren gehen.
+     Ohne Einwilligung liest sie niemand, es wird nichts übertragen. -->
+<script is:inline>window.dataLayer = window.dataLayer || [];</script>
+<!-- Google Tag Manager: bleibt blockiert, bis die Einwilligung für die Gruppe vorliegt -->
+<script is:inline type="text/x-ccm-loader" data-ccm-loader-group={tracking.gtmGruppe} define:vars={{ gtmId: tracking.gtmId }}>
+  (function (w, d, s, l, i) {
+    w[l] = w[l] || [];
+    w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var f = d.getElementsByTagName(s)[0],
+      j = d.createElement(s),
+      dl = l != 'dataLayer' ? '&l=' + l : '';
+    j.async = true;
+    j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+    f.parentNode.insertBefore(j, f);
+  })(window, document, 'script', 'dataLayer', gtmId);
+</script>
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />

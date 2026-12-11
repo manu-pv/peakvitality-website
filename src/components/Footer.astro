@@ -122,7 +122,7 @@ const ueberschrift = 'mb-4 text-xs font-bold tracking-[0.16em] text-white upperc
   <div class="mx-auto max-w-[1240px] px-4 pb-8 sm:px-6">
     <div class="flex flex-col gap-4 border-t border-anthrazit pt-6 text-[13px] sm:flex-row sm:justify-between">
       <p>© {jahr} {site.name}</p>
-      <ul class="flex gap-6">
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
         {
           rechtLinks.map((l) => (
             <li>
@@ -132,7 +132,19 @@ const ueberschrift = 'mb-4 text-xs font-bold tracking-[0.16em] text-white upperc
             </li>
           ))
         }
+        <li>
+          <button type="button" class="cursor-pointer hover:text-tuerkis" data-consent-einstellungen>
+            Cookie-Einstellungen
+          </button>
+        </li>
       </ul>
     </div>
   </div>
 </footer>
+
+<script>
+  // Öffnet die Consent-Einstellungen von CCM19, damit Besucher ihre Einwilligung ändern können
+  document.querySelectorAll('[data-consent-einstellungen]').forEach((b) =>
+    b.addEventListener('click', () => (window as any).CCM?.openControlPanel?.()),
+  );
+</script>
