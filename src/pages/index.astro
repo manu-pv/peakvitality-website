@@ -1,81 +1,414 @@
 ---
+// Startseite nach dem Design-Entwurf "Peak Vitality Website Startseite" (Claude Design, 11.12.2026)
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import LogoP from '../assets/logo/peak-vitality-p.svg';
-import LogoSchriftzug from '../assets/logo/peak-vitality-logo.svg';
+import { site, standorte, googleBewertungenGesamt, interessen, hauptmenue } from '../data/site';
 
-// TODO: Platzhalter. Zeigt nur die CI zur Prüfung auf der Preview,
-// wird durch die echte Startseite ersetzt.
-const farben = [
-  { name: 'Türkis', hex: '#0DC2C2', klasse: 'bg-tuerkis', text: 'text-black' },
-  { name: 'Anthrazitgrau', hex: '#353C40', klasse: 'bg-anthrazit', text: 'text-white' },
-  { name: 'Lichtgrau', hex: '#C5C7C4', klasse: 'bg-lichtgrau', text: 'text-black' },
-  { name: 'Cyan Blau', hex: '#457B9D', klasse: 'bg-cyanblau', text: 'text-white' },
-  { name: 'Eisblau', hex: '#E0FBFC', klasse: 'bg-eisblau', text: 'text-black' },
+import heroHeidelbergHalle from '../assets/images/heidelberg/hero/heidelberg-trainingshalle-holzkubus.jpg';
+import heroMannheimHalle from '../assets/images/mannheim/hero/mannheim-trainingshalle-rigs-gegenlicht.jpg';
+import heroTeam from '../assets/images/mannheim/quer/mannheim-team-patrick-matze-manu.jpg';
+import heroHeidelbergCommunity from '../assets/images/heidelberg/quer/heidelberg-community-area-glasdach.jpg';
+import heroMannheimRinge from '../assets/images/mannheim/quer/mannheim-ringe-leuchtendes-p.jpg';
+import coachGruppe from '../assets/images/mannheim/hoch/mannheim-coach-gruppe-aufwaermen.jpg';
+import boxHalle from '../assets/images/mannheim/quer/mannheim-trainingshalle-uebersicht.jpg';
+import boxCommunity from '../assets/images/mannheim/quer/mannheim-community-bereich-holztisch.jpg';
+import boxSauna from '../assets/images/mannheim/quer/mannheim-sauna.jpg';
+import boxPhysio from '../assets/images/mannheim/quer/mannheim-physiotherapie-behandlungsraum.jpg';
+import standortMannheim from '../assets/images/mannheim/hoch/mannheim-gruppe-rudern.jpg';
+import standortHeidelberg from '../assets/images/heidelberg/hero/heidelberg-trainingshalle-holzkubus.jpg';
+
+const heroBilder = [
+  { src: heroHeidelbergHalle, alt: 'Trainingshalle in Heidelberg mit Rigs und Holzkubus' },
+  { src: heroMannheimHalle, alt: 'Trainingshalle in Mannheim im Gegenlicht' },
+  { src: heroTeam, alt: 'Patrick, Matze und Manu vor der Mooswand mit dem Peak-Logo' },
+  { src: heroHeidelbergCommunity, alt: 'Community Area in Heidelberg unter dem Glasdach' },
+  { src: heroMannheimRinge, alt: 'Turnringe vor dem leuchtenden P in Mannheim' },
 ];
-const gewichte = [
-  { klasse: 'font-normal', label: '400 Regular' },
-  { klasse: 'font-medium', label: '500 Medium' },
-  { klasse: 'font-semibold', label: '600 Semibold' },
-  { klasse: 'font-bold', label: '700 Bold' },
-  { klasse: 'font-extrabold', label: '800 Extrabold' },
+
+// Texte der Leistungskacheln. Reihenfolge und Ziele aus dem Hauptmenü (docs/AVATAR.md).
+const leistungsTexte: Record<string, string> = {
+  '/leistungen/training-crossfit/':
+    'Training in der kleinen Gruppe, angeleitet von erfahrenen Coaches. Du musst nicht fit sein, um anzufangen.',
+  '/leistungen/physiotherapie/':
+    'Krankengymnastik, manuelle Lymphdrainage, CMD-Therapie, Trainingstherapie und Schmerztherapie.',
+  '/leistungen/personal-training/':
+    'Funktionelles Training mit Deinem persönlichen Coach, nach Deinem individuellen Plan.',
+  '/leistungen/leistungsdiagnostik/':
+    'Deine anaerobe Schwelle, Deine Pulsbereiche und Deine VO2max, gemessen per Spiroergometrie.',
+  '/leistungen/stoffwechselanalyse/':
+    'Wissenschaftlich basierte Atemgasanalyse per Spirometrie. Die Grundlage für eine Ernährung, die zu Dir passt.',
+  '/leistungen/ernaehrungsberatung/':
+    'Individuelle Beratung für eine Ernährung, die in Deinen Alltag passt und Deine Ziele unterstützt.',
+  '/leistungen/regeneration/': 'Sauna und Eisbad an beiden Standorten. Für Deine Erholung nach dem Training.',
+};
+const leistungen = (hauptmenue.find((p) => p.label === 'Leistungen')?.kinder ?? []).map((l) => ({
+  ...l,
+  text: leistungsTexte[l.href],
+}));
+
+const schritte = [
+  {
+    titel: 'Kostenloses Beratungsgespräch',
+    text: '30 Minuten, bei uns vor Ort oder per Video. Wir sprechen über Deine Ziele und darüber, wo Du gerade stehst.',
+  },
+  {
+    titel: 'Dein Plan',
+    text: 'Je nach Ziel mit Anamnese oder Leistungstest. Daraus entsteht ein Plan, der zu Deinem Alltag passt.',
+  },
+  {
+    titel: '8 Wochen Onramp',
+    text: 'Im Onramp, unserem Einstiegsprogramm, lernst Du mit Deinem Coach die Grundlagen der Bewegungen. Parallel trainierst Du schon in der Gruppe mit.',
+  },
+  {
+    titel: 'Teil der Community',
+    text: 'Nach dem Onramp bist Du voll dabei. Wir begleiten Dich weiter, Schritt für Schritt zu Deinen Zielen.',
+  },
 ];
+
+const boxBilder = [
+  { src: boxHalle, alt: 'Trainingshalle in Mannheim mit Rigs, Ringen und türkisem Licht', titel: 'Trainingsbereich' },
+  { src: boxCommunity, alt: 'Community-Bereich in Mannheim mit langem Holztisch', titel: 'Community-Bereich' },
+  { src: boxSauna, alt: 'Sauna in Mannheim mit Fenster', titel: 'Sauna' },
+  { src: boxPhysio, alt: 'Behandlungsraum der Physiotherapie in Mannheim', titel: 'Physiotherapie' },
+];
+
+const standortKarten = [
+  { s: standorte.mannheim, bild: standortMannheim, alt: 'Gruppe beim Rudern in der Halle in Mannheim' },
+  { s: standorte.heidelberg, bild: standortHeidelberg, alt: 'Trainingshalle in Heidelberg mit Rigs und Holzkubus' },
+];
+
+// Wiederkehrende Klassen
+const eyebrow = 'text-xs font-semibold tracking-[0.16em] uppercase';
+const h2 = 'text-[32px] leading-[1.08] font-extrabold sm:text-[40px] lg:text-5xl';
+const ctaButton =
+  'inline-block rounded-[2px] bg-tuerkis px-7 py-[18px] text-sm font-bold tracking-[0.08em] text-black uppercase transition hover:bg-white';
+const linkPfeil = 'text-[13px] font-bold tracking-[0.06em] uppercase underline underline-offset-4';
 ---
 
 <BaseLayout
   title="CrossFit & Longevity in Mannheim und Heidelberg | Peak Vitality"
-  description="TODO: Meta-Description der Startseite, entsteht mit den Texten."
+  description="CrossFit, Physiotherapie, Diagnostik, Ernährung und Regeneration an einem Ort. In Mannheim und Heidelberg. Kostenloses Beratungsgespräch, 30 Minuten."
+  ctaBand={false}
 >
-  <main>
-    <section class="bg-black px-6 py-16 text-white">
-      <div class="mx-auto flex max-w-5xl flex-wrap items-center gap-12">
-        <LogoP class="h-24 w-auto" aria-label="Peak Vitality" role="img" />
-        <LogoSchriftzug class="h-32 w-auto" aria-label="Peak Vitality" role="img" />
-        <LogoSchriftzug class="h-32 w-auto text-tuerkis" aria-hidden="true" />
+  <!-- HERO -->
+  <section class="relative flex min-h-[calc(100svh-4rem)] items-end overflow-hidden bg-black text-white sm:min-h-[760px]">
+    <div class="hero-slides absolute inset-0" aria-hidden="true">
+      {
+        heroBilder.map((b, i) => (
+          <Image
+            src={b.src}
+            alt=""
+            widths={[640, 960, 1280, 1920]}
+            sizes="100vw"
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : 'auto'}
+            class="absolute inset-0 h-full w-full object-cover"
+            style={`animation-delay: ${i === 0 ? -1 : i * 6 - 1}s`}
+          />
+        ))
+      }
+    </div>
+    <div class="absolute inset-0 bg-linear-to-b from-black/10 to-black/90"></div>
+
+    <div class="relative mx-auto w-full max-w-[1240px] px-4 pt-14 pb-10 sm:px-6 sm:pt-40 sm:pb-[72px]">
+      <div class="mb-5 flex items-center gap-3 sm:mb-7">
+        <span class="block h-0.5 w-8 shrink-0 bg-tuerkis"></span>
+        <p class={`${eyebrow} text-eisblau`}>CrossFit Box &amp; Longevity Center · Mannheim &amp; Heidelberg</p>
       </div>
-    </section>
-
-    <section class="mx-auto max-w-5xl px-6 py-16">
-      <p class="text-sm font-semibold tracking-widest text-cyanblau uppercase">
-        CI-Vorschau · Website im Aufbau
-      </p>
-      <h1 class="mt-3 text-4xl font-extrabold sm:text-5xl">
-        Gesundheit und Performance.<br />
-        <span class="text-tuerkis">An einem Ort.</span>
+      <h1 class="max-w-[1000px] text-[40px] leading-none font-extrabold tracking-[-0.01em] uppercase sm:text-[64px] lg:text-[104px]">
+        Gesundheit und Performance.
+        <span class="block text-tuerkis">An einem Ort.</span>
       </h1>
-      <p class="mt-6 max-w-2xl text-lg">
-        Fließtext in Montserrat, Anthrazitgrau auf Weiß. So lesen sich längere Absätze auf dem
-        Handy und am Desktop.
+      <p class="mt-6 max-w-[620px] text-lg sm:mt-8 leading-normal text-lichtgrau sm:text-xl">
+        CrossFit, Physiotherapie, Ernährungsberatung, Diagnostik und Regeneration unter einem Dach. Für Dich, wenn Du
+        Deine Gesundheit selbst in die Hand nehmen willst.
       </p>
-      <a
-        href="/beratung-uebersicht/"
-        class="mt-8 inline-block rounded-full bg-tuerkis px-8 py-4 font-bold text-black transition hover:bg-cyanblau hover:text-white"
+      <div class="mt-8 sm:mt-10">
+        <a href={site.cta.href} class={ctaButton}>{site.cta.text}</a>
+        <p class="mt-4 text-sm text-lichtgrau">{site.cta.info}</p>
+      </div>
+      <div
+        class="mt-8 flex flex-wrap gap-x-12 gap-y-3 border-t border-anthrazit pt-5 text-sm text-lichtgrau sm:mt-[72px] sm:pt-7"
       >
-        Lass uns sprechen
-      </a>
+        <!-- TODO: Sterne/Durchschnittsnote erst, wenn Manuel den Wert bestätigt (auch für aggregateRating) -->
+        <p><strong class="text-white">{googleBewertungenGesamt}</strong> Google-Bewertungen</p>
+        <p>{standorte.mannheim.oeffnungszeiten ?? 'TODO: Öffnungszeiten'}</p>
+        <p>Mannheim &amp; Heidelberg</p>
+      </div>
+    </div>
+  </section>
 
-      <h2 class="mt-16 text-2xl font-bold">Farben</h2>
-      <ul class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-5">
+  <!-- LEISTUNGEN -->
+  <section id="leistungen" class="px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto max-w-[1240px]">
+      <div class="mb-14 flex flex-wrap items-end justify-between gap-8">
+        <div class="max-w-[680px]">
+          <p class={`${eyebrow} mb-4 text-cyanblau`}>Unsere Leistungen</p>
+          <h2 class={`${h2} text-black`}>Kein Patchwork aus fünf Anbietern. Ein System für Deine Gesundheit.</h2>
+        </div>
+        <p class="max-w-[380px] leading-relaxed">
+          Training, Therapie und Diagnostik greifen ineinander. Dein Coach weiß, was Deine Physiotherapeutin sagt, und
+          Deine Werte fließen in Deinen Plan ein.
+        </p>
+      </div>
+      <ul class="grid border-t border-l border-lichtgrau sm:grid-cols-2 lg:grid-cols-4">
         {
-          farben.map((f) => (
-            <li class={`rounded-xl p-4 ring-1 ring-lichtgrau ${f.klasse} ${f.text}`}>
-              <span class="block font-semibold">{f.name}</span>
-              <span class="text-sm">{f.hex}</span>
-            </li>
-          ))
+          leistungen.map((l, i) =>
+            l.extern ? (
+              <li class="border-r border-b border-lichtgrau">
+                <a
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener"
+                  class="flex h-full min-h-60 flex-col justify-between gap-3.5 bg-black p-8 text-white hover:text-tuerkis"
+                >
+                  <span class={`${eyebrow} text-tuerkis`}>Nur für Frauen</span>
+                  <span class="text-[22px] font-bold">{l.label}</span>
+                  <span class={linkPfeil}>
+                    Zum Women’s Club ↗<span class="sr-only"> (öffnet neue Seite)</span>
+                  </span>
+                </a>
+              </li>
+            ) : (
+              <li class="border-r border-b border-lichtgrau">
+                <a href={l.href} class="group flex h-full min-h-60 flex-col gap-3.5 p-8 text-black hover:bg-eisblau">
+                  <span class={`${eyebrow} text-anthrazit`}>{String(i + 1).padStart(2, '0')}</span>
+                  <h3 class="text-[22px] font-bold">{l.label}</h3>
+                  <p class="grow text-[15px] leading-relaxed text-anthrazit">{l.text}</p>
+                  <span class={`${linkPfeil} group-hover:text-cyanblau`}>Mehr erfahren →</span>
+                </a>
+              </li>
+            ),
+          )
         }
       </ul>
+    </div>
+  </section>
 
-      <h2 class="mt-16 text-2xl font-bold">Schriftschnitte</h2>
-      <ul class="mt-6 space-y-2 text-xl">
-        {gewichte.map((g) => <li class={g.klasse}>Montserrat {g.label}</li>)}
-      </ul>
-    </section>
-
-    <section class="bg-anthrazit px-6 py-16 text-white">
-      <div class="mx-auto max-w-5xl">
-        <h2 class="text-2xl font-bold">Dunkle Fläche</h2>
-        <p class="mt-4 text-lichtgrau">Sekundärtext in Lichtgrau auf Anthrazit.</p>
+  <!-- SO STARTEST DU -->
+  <section class="bg-black text-white">
+    <div class="flex flex-wrap">
+      <div class="relative min-h-[420px] flex-[1_1_480px] lg:min-h-[560px]">
+        <Image
+          src={coachGruppe}
+          alt="Coach im COACH-Shirt vor einer Gruppe beim Aufwärmen in Mannheim"
+          widths={[480, 800, 1067]}
+          sizes="(min-width: 1000px) 50vw, 100vw"
+          class="absolute inset-0 h-full w-full object-cover"
+        />
       </div>
-    </section>
-  </main>
+      <div class="flex-[1_1_520px] px-4 py-20 sm:px-[clamp(24px,6vw,96px)] lg:py-[104px]">
+        <p class={`${eyebrow} mb-4 text-tuerkis`}>So startest Du</p>
+        <h2 class={`${h2} mb-14`}>In vier Schritten zu Deinem Plan.</h2>
+        <ol>
+          {
+            schritte.map((s, i) => (
+              <li class="flex gap-7 border-t border-anthrazit py-7 last:border-b">
+                <span class="min-w-16 text-[40px] leading-none font-extrabold text-tuerkis" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3 class="mb-2 text-[19px] font-bold">{s.titel}</h3>
+                  <p class="text-[15px] leading-relaxed text-lichtgrau">{s.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="mt-12">
+          <a href={site.cta.href} class={ctaButton}>{site.cta.text}</a>
+          <p class="mt-4 text-sm text-lichtgrau">{site.cta.info}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIE BOX (Mannheim) -->
+  <section class="px-4 pt-20 sm:px-6 lg:pt-28">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} mb-4 text-cyanblau`}>Die Box in Mannheim</p>
+      <h2 class={`${h2} mb-12 max-w-[760px] text-black`}>
+        Zwei Etagen Trainingsfläche, Sauna mit Blick auf die Halle, Eisbad und Physiotherapie.
+      </h2>
+      <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {
+          boxBilder.map((b) => (
+            <figure>
+              <Image
+                src={b.src}
+                alt={b.alt}
+                widths={[320, 480, 640]}
+                sizes="(min-width: 1024px) 300px, 50vw"
+                class="aspect-3/4 w-full object-cover"
+              />
+              <figcaption class="mt-3 text-[13px] font-semibold tracking-[0.06em] text-anthrazit uppercase">
+                {b.titel}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- KUNDENSTIMME -->
+  <section class="px-4 py-20 sm:px-6 lg:py-28">
+    <div
+      class="mx-auto flex max-w-[1240px] flex-wrap items-end justify-between gap-10 bg-eisblau p-[clamp(32px,6vw,88px)]"
+    >
+      <figure class="flex-[1_1_560px]">
+        <blockquote>
+          <p class="text-2xl leading-tight font-semibold text-black lg:text-4xl">
+            „Für mich ohne zu übertreiben eines der besten Gyms in Deutschland. Der größte Pluspunkt ist das Personal
+            inklusive der Inhaber.“
+          </p>
+        </blockquote>
+        <figcaption class="mt-7 text-sm font-semibold tracking-[0.06em] uppercase">Thorsten G. · Google-Rezension</figcaption>
+      </figure>
+      <div class="sm:text-right">
+        <p class="text-7xl leading-none font-extrabold text-black">{googleBewertungenGesamt}</p>
+        <p class="mt-2 text-sm">Google-Bewertungen</p>
+        <ul class="mt-4 space-y-2">
+          {
+            Object.values(standorte).map((s) => (
+              <li>
+                <a href={s.googleMaps} target="_blank" rel="noopener" class={`${linkPfeil} text-black hover:text-cyanblau`}>
+                  Alle Bewertungen {s.name} ({s.googleBewertungen}) ↗
+                  <span class="sr-only"> (öffnet Google Maps)</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- STANDORTE -->
+  <section id="standorte" class="px-4 pb-20 sm:px-6 lg:pb-28">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} mb-4 text-cyanblau`}>Standorte</p>
+      <h2 class={`${h2} mb-12 text-black`}>Zweimal in der Metropolregion.</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        {
+          standortKarten.map(({ s, bild, alt }) => (
+            <a href={s.seite} class="group relative block min-h-[420px] overflow-hidden bg-black text-white lg:min-h-[460px]">
+              <Image
+                src={bild}
+                alt={alt}
+                widths={[480, 800, 1200]}
+                sizes="(min-width: 768px) 50vw, 100vw"
+                class="absolute inset-0 h-full w-full object-cover opacity-60 transition duration-500 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-linear-to-b from-transparent from-30% to-black/90" />
+              <div class="absolute inset-x-0 bottom-0 p-8 lg:p-9">
+                <p class={`${eyebrow} mb-2.5 text-tuerkis`}>{s.stadtteil}</p>
+                <h3 class="mb-2 text-[28px] font-extrabold lg:text-[32px]">Peak Vitality {s.name}</h3>
+                <p class="mb-5 text-[15px] text-lichtgrau">
+                  {s.strasse}, {s.plz} {s.ort}
+                </p>
+                <span class={`${linkPfeil} group-hover:text-tuerkis`}>Standort ansehen →</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- TERMINBLOCK: Auswahl wird an den Terminweg übergeben -->
+  <section id="termin" class="bg-tuerkis px-4 py-20 text-black sm:px-6 lg:py-24">
+    <div class="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-8">
+      <div class="max-w-[560px] flex-[1_1_420px]">
+        <p class="mb-4 text-xs font-bold tracking-[0.16em] uppercase">Kostenloses Beratungsgespräch</p>
+        <h2 class="text-4xl leading-[1.02] font-extrabold sm:text-5xl lg:text-[64px]">
+          Dein erster Schritt dauert 30 Minuten.
+        </h2>
+        <p class="mt-5 text-lg leading-normal">
+          Zwei kurze Fragen, dann zeigen wir Dir die passenden Termine. Vor Ort oder per Video.
+        </p>
+      </div>
+
+      <!-- TODO: /beratung-uebersicht/ wertet standort und interesse aus, sobald der Terminweg gebaut ist -->
+      <form
+        action={site.cta.href}
+        method="get"
+        class="flex max-w-[560px] flex-[1_1_440px] flex-col gap-7 bg-black p-6 text-white sm:p-9"
+      >
+        <fieldset>
+          <legend class="mb-3.5 text-xs font-bold tracking-[0.16em] text-tuerkis uppercase">
+            1 · Wo möchtest Du starten?
+          </legend>
+          <div class="grid grid-cols-2 gap-2.5">
+            {
+              Object.entries(standorte).map(([key, s], i) => (
+                <label class="flex min-h-[52px] cursor-pointer items-center justify-center border border-anthrazit text-sm font-bold tracking-[0.06em] uppercase has-checked:border-tuerkis has-checked:bg-tuerkis has-checked:text-black has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-tuerkis">
+                  <input type="radio" name="standort" value={key} checked={i === 0} class="sr-only" />
+                  {s.name}
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend class="mb-3.5 text-xs font-bold tracking-[0.16em] text-tuerkis uppercase">
+            2 · Was interessiert Dich?
+          </legend>
+          <div class="flex flex-wrap gap-2.5">
+            {
+              interessen.map((it, i) => (
+                <label class="flex min-h-11 cursor-pointer items-center border border-anthrazit px-4 text-sm font-semibold text-lichtgrau has-checked:border-tuerkis has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-tuerkis">
+                  <input type="radio" name="interesse" value={it.key} checked={i === 0} class="sr-only" />
+                  {it.label}
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+        <button
+          type="submit"
+          class="cursor-pointer rounded-[2px] bg-tuerkis px-8 py-5 text-[15px] font-extrabold tracking-[0.08em] text-black uppercase transition hover:bg-white"
+        >
+          {site.cta.text}
+        </button>
+      </form>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  /* Hero: Fotos blenden nacheinander über (5 Bilder × 6 s) */
+  .hero-slides :global(img) {
+    opacity: 0;
+    animation: hero 30s linear infinite;
+    will-change: opacity, transform;
+  }
+  @keyframes hero {
+    0% {
+      opacity: 0;
+      transform: scale(1);
+    }
+    4% {
+      opacity: 0.55;
+    }
+    20% {
+      opacity: 0.55;
+    }
+    24% {
+      opacity: 0;
+      transform: scale(1.08);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.08);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-slides :global(img) {
+      animation: none;
+    }
+    .hero-slides :global(img:first-child) {
+      opacity: 0.55;
+    }
+  }
+</style>
