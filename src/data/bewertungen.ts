@@ -1,5 +1,6 @@
-// Auszüge aus echten Google-Rezensionen (Standort Mannheim), Wortlaut unverändert,
-// Kürzungen mit […] markiert. Quelle: Bewertungs-Widget der alten Website, 11.12.2026.
+// Auszüge aus echten Google-Rezensionen, Wortlaut unverändert,
+// Kürzungen mit […] markiert. Quellen: Mannheim aus dem Bewertungs-Widget der alten Website,
+// Heidelberg von Manuel geliefert (11.12.2026).
 // Zitieren freigegeben von Manuel (11.12.2026). Nachnamen abgekürzt.
 
 export type Bewertung = { name: string; standort: 'Mannheim' | 'Heidelberg'; text: string };
@@ -11,9 +12,19 @@ export const bewertungen: Bewertung[] = [
     text: 'Ich bin vom normalen Fitnessstudio in die Box gewechselt und schaffe es seitdem regelmäßig 3 mal pro Woche hinzugehen, die Trainer sind alle super und finden auch immer Skalierungen die für einen passen.',
   },
   {
+    name: 'Chiara T.',
+    standort: 'Heidelberg',
+    text: 'Die beste CrossFit Box in Heidelberg! Professionelle, extrem gut ausgebildete Coaches mit Herz und viel Humor. […] Hier ist jede/r willkommen und schnell Teil der Community.',
+  },
+  {
     name: 'Thorsten G.',
     standort: 'Mannheim',
     text: 'Für mich ohne zu übertreiben eines der besten Gyms in Deutschland. […] der größte Pluspunkt ist das Personal inkl. der Inhaber.',
+  },
+  {
+    name: 'Sebastian D.',
+    standort: 'Heidelberg',
+    text: 'Top moderne und sehr saubere (alles neu) Einrichtung. Trainer sehr kompetent, tolles Gruppengefühl und viel Engagement bei der Gestaltung der Classes. Außerdem Eisbad und Sauna. Nur zu empfehlen […]',
   },
   {
     name: 'Aime N.',
@@ -24,15 +35,5 @@ export const bewertungen: Bewertung[] = [
     name: 'Ahmed R.',
     standort: 'Mannheim',
     text: 'Ich bin jetzt seit zwei Monaten dabei und ich bereue es nicht. […] Die Trainingszeiten finde ich ebenfalls super, da ich ein Frühaufsteher bin, gehe ich schon um 6 Uhr ins Training.',
-  },
-  {
-    name: 'Laura M.',
-    standort: 'Mannheim',
-    text: 'Bei den Trainingseinheiten kann man sich richtig auspowern und es macht sehr viel Spaß. Alle Coaches sind mit Herzblut dabei und unterstützen mich individuell.',
-  },
-  {
-    name: 'Björn R.',
-    standort: 'Mannheim',
-    text: 'Sehr gepflegte Box - super aufmerksame Coaches - top Community.',
   },
 ];
