@@ -1,0 +1,58 @@
+---
+// Gemeinsame Teile beider Formulare: versteckte Felder (Typ, Rücksprung,
+// Spamschutz), Fehlermeldung und Datenschutzhinweis.
+import { site } from '../data/site';
+import type { FormularTyp } from '../lib/formulare';
+
+interface Props {
+  typ: FormularTyp;
+  dunkel?: boolean;
+}
+const { typ, dunkel = false } = Astro.props;
+const zurueck = Astro.url.pathname;
+---
+
+<input type="hidden" name="formular" value={typ} />
+<input type="hidden" name="zurueck" value={zurueck} />
+<input type="hidden" name="t" value="" data-formular-zeit />
+<!-- Honeypot: für Menschen unsichtbar, Bots füllen es aus -->
+<div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+  <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+</div>
+
+<p
+  class={`hidden border-l-4 border-tuerkis p-4 text-sm ${dunkel ? 'bg-anthrazit text-white' : 'bg-eisblau text-black'}`}
+  role="alert"
+  data-formular-fehler
+  data-email={typ === 'physio' ? site.emailTherapie : site.email}
+>
+</p>
+
+<p class={`text-xs leading-relaxed ${dunkel ? 'text-lichtgrau' : 'text-anthrazit'}`}>
+  TODO: Datenschutzhinweis zum Formular (Text aus rechtlicher Prüfung, Manuel). Mehr dazu in unserer{' '}
+  <a href="/datenschutz/" class="underline underline-offset-2">Datenschutzerklärung</a>.
+</p>
+
+<script>
+  const meldungen: Record<string, string> = {
+    name: 'Bitte gib Deinen Namen an.',
+    email: 'Bitte prüf Deine E-Mail-Adresse.',
+    nachricht: 'Bitte schreib uns eine kurze Nachricht.',
+    telefon: 'Bitte prüf Deine Telefonnummer.',
+    geburtsdatum: 'Bitte gib Dein Geburtsdatum an.',
+    standort: 'Bitte wähl einen Standort.',
+  };
+  // Startzeit für den Spamschutz setzen
+  document.querySelectorAll<HTMLInputElement>('[data-formular-zeit]').forEach((f) => (f.value = String(Date.now())));
+
+  // Fehlermeldung nach Rücksprung vom Server anzeigen, nur im betroffenen Formular
+  const grund = new URLSearchParams(location.search).get('fehler');
+  const form = location.hash ? document.querySelector(location.hash) : null;
+  const ausgabe = form?.querySelector<HTMLElement>('[data-formular-fehler]');
+  if (grund && ausgabe) {
+    ausgabe.textContent =
+      meldungen[grund] ??
+      `Das hat leider nicht geklappt. Bitte versuch es noch einmal oder schreib uns direkt an ${ausgabe.dataset.email}.`;
+    ausgabe.classList.remove('hidden');
+  }
+</script>

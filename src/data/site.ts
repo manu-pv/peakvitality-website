@@ -170,6 +170,8 @@ export const noindexPfade = [
   '/danke/',
   '/danke-m/',
   '/danke-empfehlung/',
+  '/danke-kontakt/',
+  '/danke-physiotherapie/',
   '/bestaetigung/',
 ];
 

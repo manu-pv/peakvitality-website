@@ -1,0 +1,62 @@
+---
+// Physiotherapie-Terminanfrage (/termin-physiotherapie/). Versand an therapie@peakvitality.de.
+// Standort lässt sich per ?standort=mannheim|heidelberg vorbelegen (Terminweg).
+import FormularBasis from './FormularBasis.astro';
+import { standortOptionen } from '../lib/formulare';
+
+const id = 'formular-physio';
+const feld =
+  'w-full rounded-[2px] border border-lichtgrau bg-white px-4 py-3 text-black focus:border-tuerkis focus:outline-none';
+const label = 'mb-1.5 block text-xs font-semibold tracking-[0.08em] text-black uppercase';
+const heute = new Date().toISOString().slice(0, 10);
+---
+
+<form id={id} action="/api/formular/" method="post" class="relative grid gap-5">
+  <fieldset>
+    <legend class={label}>Standort</legend>
+    <div class="grid grid-cols-2 gap-3">
+      {
+        Object.entries(standortOptionen).map(([wert, name], i) => (
+          <label class="flex cursor-pointer items-center justify-center border border-lichtgrau px-4 py-3 text-sm font-semibold has-checked:border-tuerkis has-checked:bg-eisblau has-focus-visible:outline-2 has-focus-visible:outline-tuerkis">
+            <input type="radio" name="standort" value={wert} required checked={i === 0} class="sr-only" data-standort />
+            {name}
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+  <div>
+    <label for={`${id}-name`} class={label}>Name</label>
+    <input id={`${id}-name`} name="name" type="text" required minlength="2" maxlength="100" autocomplete="name" class={feld} />
+  </div>
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for={`${id}-email`} class={label}>E-Mail</label>
+      <input id={`${id}-email`} name="email" type="email" required maxlength="200" autocomplete="email" class={feld} />
+    </div>
+    <div>
+      <label for={`${id}-telefon`} class={label}>Telefon</label>
+      <input id={`${id}-telefon`} name="telefon" type="tel" required minlength="6" maxlength="30" autocomplete="tel" class={feld} />
+    </div>
+  </div>
+  <div>
+    <label for={`${id}-geburtsdatum`} class={label}>Geburtsdatum</label>
+    <input id={`${id}-geburtsdatum`} name="geburtsdatum" type="date" required min="1900-01-01" max={heute} autocomplete="bday" class={feld} />
+  </div>
+  <FormularBasis typ="physio" />
+  <div>
+    <button
+      type="submit"
+      class="cursor-pointer rounded-[2px] bg-tuerkis px-7 py-4 text-sm font-bold tracking-[0.08em] text-black uppercase transition hover:bg-black hover:text-white"
+    >
+      Anfrage senden
+    </button>
+  </div>
+</form>
+
+<script>
+  const wunsch = new URLSearchParams(location.search).get('standort');
+  document.querySelectorAll<HTMLInputElement>('[data-standort]').forEach((r) => {
+    if (r.value === wunsch) r.checked = true;
+  });
+</script>

@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Kontaktformular from '../../components/Kontaktformular.astro';
+---
+
+<BaseLayout
+  title="Kontakt | Peak Vitality"
+  description="Schreib uns: Fragen zu CrossFit, Physiotherapie und unseren Standorten in Mannheim und Heidelberg beantworten wir Dir gern."
+>
+  <section class="px-4 py-16 sm:px-6 lg:py-24">
+    <div class="mx-auto max-w-[760px]">
+      <h1 class="mb-4 text-[40px] leading-[1.05] font-extrabold text-black uppercase sm:text-5xl">Kontakt</h1>
+      <p class="mb-10 text-lg">Für weitere Informationen über Peak Vitality schreib uns hier. Wir melden uns bei Dir.</p>
+      <Kontaktformular />
+    </div>
+  </section>
+</BaseLayout>

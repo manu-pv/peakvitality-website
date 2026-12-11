@@ -1,0 +1,44 @@
+---
+// Kontaktformular (Footer und /kontakt/). Versand an hello@peakvitality.de.
+import FormularBasis from './FormularBasis.astro';
+import { site } from '../data/site';
+
+interface Props {
+  dunkel?: boolean;
+}
+const { dunkel = false } = Astro.props;
+const id = 'formular-kontakt';
+const feld = dunkel
+  ? 'w-full rounded-[2px] border border-anthrazit bg-black px-4 py-3 text-white placeholder:text-lichtgrau focus:border-tuerkis focus:outline-none'
+  : 'w-full rounded-[2px] border border-lichtgrau bg-white px-4 py-3 text-black focus:border-tuerkis focus:outline-none';
+const label = `mb-1.5 block text-xs font-semibold tracking-[0.08em] uppercase ${dunkel ? 'text-white' : 'text-black'}`;
+---
+
+<form id={id} action="/api/formular/" method="post" class="relative grid gap-5">
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for={`${id}-name`} class={label}>Name</label>
+      <input id={`${id}-name`} name="name" type="text" required minlength="2" maxlength="100" autocomplete="name" class={feld} />
+    </div>
+    <div>
+      <label for={`${id}-email`} class={label}>E-Mail</label>
+      <input id={`${id}-email`} name="email" type="email" required maxlength="200" autocomplete="email" class={feld} />
+    </div>
+  </div>
+  <div>
+    <label for={`${id}-nachricht`} class={label}>Nachricht</label>
+    <textarea id={`${id}-nachricht`} name="nachricht" required minlength="5" maxlength="5000" rows="5" class={feld}></textarea>
+  </div>
+  <FormularBasis typ="kontakt" dunkel={dunkel} />
+  <div>
+    <button
+      type="submit"
+      class="cursor-pointer rounded-[2px] bg-tuerkis px-7 py-4 text-sm font-bold tracking-[0.08em] text-black uppercase transition hover:bg-white"
+    >
+      Nachricht senden
+    </button>
+  </div>
+  <p class={`text-xs ${dunkel ? 'text-lichtgrau' : 'text-anthrazit'}`}>
+    Oder direkt per E-Mail: <a href={`mailto:${site.email}`} class="underline underline-offset-2">{site.email}</a>
+  </p>
+</form>
