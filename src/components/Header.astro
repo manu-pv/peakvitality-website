@@ -12,7 +12,7 @@ const menue = hauptmenue.map((p) =>
 const istAktiv = (href: string) => href !== '/' && aktuell.startsWith(href);
 ---
 
-<header class="sticky top-0 z-50 bg-black text-white">
+<header class="sticky top-0 z-50 border-b border-anthrazit bg-black text-white">
   <a
     href="#inhalt"
     class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-black"
@@ -20,14 +20,15 @@ const istAktiv = (href: string) => href !== '/' && aktuell.startsWith(href);
     Zum Inhalt springen
   </a>
 
-  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:h-20">
-    <a href="/" class="shrink-0" aria-label="Peak Vitality, zur Startseite">
-      <LogoP class="h-9 w-auto lg:h-11" aria-hidden="true" />
+  <div class="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-6 px-4 sm:px-6 lg:h-[76px]">
+    <a href="/" class="flex shrink-0 items-center gap-3" aria-label="Peak Vitality, zur Startseite">
+      <LogoP class="h-8 w-auto lg:h-9" aria-hidden="true" />
+      <span class="hidden text-[15px] font-extrabold tracking-[0.14em] uppercase sm:inline xl:text-[17px]" aria-hidden="true">Peak Vitality</span>
     </a>
 
     <!-- Desktop-Menü -->
     <nav aria-label="Hauptmenü" class="hidden lg:block">
-      <ul class="flex items-center gap-1">
+      <ul class="flex items-center gap-1 text-[13px] font-semibold tracking-[0.08em] uppercase">
         {
           menue.map((punkt) =>
             punkt.kinder ? (
@@ -35,7 +36,7 @@ const istAktiv = (href: string) => href !== '/' && aktuell.startsWith(href);
                 <details class="group" data-dropdown>
                   <summary
                     class:list={[
-                      'flex cursor-pointer list-none items-center gap-1 rounded px-3 py-2 font-medium hover:text-tuerkis [&::-webkit-details-marker]:hidden',
+                      'flex cursor-pointer list-none items-center gap-1 rounded px-3 py-2 hover:text-tuerkis [&::-webkit-details-marker]:hidden',
                       { 'text-tuerkis': istAktiv(punkt.href) },
                     ]}
                   >
@@ -44,12 +45,12 @@ const istAktiv = (href: string) => href !== '/' && aktuell.startsWith(href);
                       <path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z" />
                     </svg>
                   </summary>
-                  <ul class="absolute top-full left-0 mt-2 min-w-64 rounded-xl bg-white p-2 text-anthrazit shadow-xl ring-1 ring-lichtgrau">
+                  <ul class="absolute top-full left-0 mt-2 min-w-64 rounded-sm bg-white p-2 text-sm font-medium tracking-normal text-black normal-case shadow-xl ring-1 ring-lichtgrau">
                     {punkt.kinder.map((kind) => (
                       <li>
                         <a
                           href={kind.href}
-                          class="block rounded-lg px-4 py-2 hover:bg-eisblau"
+                          class="block rounded-sm px-4 py-2 hover:bg-eisblau"
                           {...(kind.extern && { target: '_blank', rel: 'noopener' })}
                         >
                           {kind.label}
@@ -64,7 +65,7 @@ const istAktiv = (href: string) => href !== '/' && aktuell.startsWith(href);
               <li>
                 <a
                   href={punkt.href}
-                  class:list={['rounded px-3 py-2 font-medium hover:text-tuerkis', { 'text-tuerkis': istAktiv(punkt.href) }]}
+                  class:list={['rounded px-3 py-2 hover:text-tuerkis', { 'text-tuerkis': istAktiv(punkt.href) }]}
                   aria-current={istAktiv(punkt.href) ? 'page' : undefined}
                 >
                   {punkt.label}
@@ -79,7 +80,7 @@ const istAktiv = (href: string) => href !== '/' && aktuell.startsWith(href);
     <div class="flex items-center gap-3">
       <a
         href={site.cta.href}
-        class="hidden rounded-full bg-tuerkis px-5 py-2.5 font-bold text-black transition hover:bg-white sm:inline-block"
+        class="hidden rounded-[2px] bg-tuerkis px-5 py-3.5 text-[13px] font-bold tracking-[0.08em] whitespace-nowrap text-black uppercase transition hover:bg-white sm:inline-block"
       >
         {site.cta.text}
       </a>
@@ -87,13 +88,13 @@ const istAktiv = (href: string) => href !== '/' && aktuell.startsWith(href);
       <!-- Mobil-Menü-Button -->
       <button
         type="button"
-        class="-mr-2 rounded p-2 lg:hidden"
+        class="flex h-11 w-11 items-center justify-center rounded-[2px] border border-anthrazit lg:hidden"
         aria-controls="mobilmenue"
         aria-expanded="false"
         data-menu-button
       >
         <span class="sr-only">Menü öffnen</span>
-        <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path data-icon-auf d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
           <path data-icon-zu class="hidden" d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
         </svg>
@@ -140,7 +141,7 @@ const istAktiv = (href: string) => href !== '/' && aktuell.startsWith(href);
       }
     </ul>
     <div class="px-4 pb-6">
-      <a href={site.cta.href} class="block rounded-full bg-tuerkis px-6 py-4 text-center font-bold text-black">
+      <a href={site.cta.href} class="block rounded-[2px] bg-tuerkis px-6 py-4 text-center font-bold tracking-[0.08em] text-black uppercase">
         {site.cta.text}
       </a>
       <p class="mt-3 text-center text-sm text-lichtgrau">{site.cta.info}</p>
