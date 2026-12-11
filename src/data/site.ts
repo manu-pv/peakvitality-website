@@ -6,6 +6,8 @@ export const site = {
   name: 'Peak Vitality',
   url: 'https://peakvitality.de',
   claim: 'CrossFit Box & Longevity Center',
+  // Offizieller Slogan laut CI (Manuel, 11.12.2026)
+  slogan: 'Reach higher | Live stronger',
   email: 'hello@peakvitality.de',
   emailTherapie: 'therapie@peakvitality.de',
   cta: {
@@ -16,8 +18,15 @@ export const site = {
   womensClub: 'https://women.peakvitality.de',
   // TODO: Link zur Wodify Online Sales Page (Mitgliedschaften) von Manuel
   wodifySales: null as string | null,
-  // TODO: Social-Media-Links von Manuel (Instagram, Facebook, ...)
-  social: [] as { name: string; href: string }[],
+  // Social-Media-Profile (Links aus der alten Website, 11.12.2026)
+  social: [
+    { name: 'Instagram', href: 'https://www.instagram.com/peakvitality_official/' },
+    { name: 'LinkedIn', href: 'https://www.linkedin.com/company/crossfit-peak-vitality' },
+    { name: 'Facebook', href: 'https://www.facebook.com/p/Peak-Vitality-61551896177434/' },
+    { name: 'YouTube', href: 'https://www.youtube.com/@PeakVitalityOfficial' },
+    // TODO: TikTok-Link von Manuel
+    { name: 'TikTok', href: null },
+  ] as { name: string; href: string | null }[],
 };
 
 // Google-Bewertungen je Standort. Gesamtzahl wird berechnet.
@@ -32,6 +41,9 @@ export const standorte = {
     telefon: null as string | null, // TODO: Telefonnummer Mannheim
     oeffnungszeiten: null as string | null, // TODO: Öffnungszeiten Mannheim
     googleBewertungen: 132,
+    // Google-Maps-Profil (CID aus der Karte auf der alten Website)
+    googleMaps: 'https://www.google.com/maps?cid=9912543027534118555',
+    stadtteil: 'Mannheim-Sandhofen',
   },
   heidelberg: {
     name: 'Heidelberg',
@@ -42,6 +54,8 @@ export const standorte = {
     telefon: null as string | null, // TODO: Telefonnummer Heidelberg
     oeffnungszeiten: null as string | null, // TODO: Öffnungszeiten Heidelberg
     googleBewertungen: 57,
+    googleMaps: 'https://www.google.com/maps?cid=6548496263146304598',
+    stadtteil: 'Heidelberg',
   },
 } as const;
 
