@@ -228,6 +228,7 @@ Vergleichswert für die Wochen nach dem Go-live. Quelle: Export von Manuel, Such
 - [ ] Google Ads: Die Conversion "Physio-Formular senden" hängt am alten WordPress-Formular und löst auf der neuen Seite nicht aus. Bis zur rechtlichen Prüfung so lassen. Für Kontaktanfragen bei Bedarf eine eigene Conversion auf `/danke-kontakt/` anlegen
 - [ ] Rechtliche Prüfung Tracking (zurückgestellt, Manuel, 14.12.): GA4 sieht auch die Adressen der Physio-Seiten
 - [ ] GTM-Entwurf erst zum Go-live veröffentlichen (Manuel), weil die alte Seite denselben Container nutzt
+- [ ] Fitness-Check Mannheim auf die Website holen (Entscheidung Manuel, 14.12.). Vorlage ist eine Lovable-Landingpage, Kalender `https://calendly.com/peak-vitality/fitness-check-mannheim`. TODO Manuel: Adresse der Landingpage
 - [ ] Liste der Ab-Preise je Leistung von Manuel bestätigen lassen
 - [x] `/leistungen/medical/` leitet auf die Startseite (20.11.)
 - [ ] Zuständigkeit je Suchanfrage: Leistungsseite oder Stadtseite (vor allem Physiotherapie)

@@ -124,6 +124,8 @@ Die gesamte Website richtet sich an genau einen Kunden-Avatar. Der Steckbrief st
   - `/beratungsgespraech-fitness/` → `https://calendly.com/peak-vitality/unverbindliches-beratungsgesprach-mannheim-meta`
   - `/beratungsgespraech-fitness-heidelberg/` → `https://calendly.com/peak-vitality/unverbindliches-beratungsgesprach-heidelberg-klon`
   - Die Meta-Kalender nirgends sonst auf der Website verwenden.
+- Weiterleitung nach der Buchung, eingestellt in Calendly (Manuel, 14.12.2026): Die beiden normalen Beratungskalender leiten auf `/danke/`, alle Kalender für Meta Ads (Mannheim Meta, Heidelberg Meta, Fitness-Check Mannheim) auf `/danke-m/`.
+- Ein gebuchter Termin ist erst nach dem Anruf vom Team bestätigt. Das steht auf `/danke/`, `/danke-m/` und `/danke-empfehlung/` (Manuel, 14.12.2026).
 - Calendly-Einbettungen erst nach Consent laden, sonst als Button mit Link.
 - Mitgliedschaften und Käufe laufen über die Wodify Online Sales Page, Links dorthin bleiben extern.
 
