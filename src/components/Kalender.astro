@@ -1,0 +1,44 @@
+---
+// Calendly-Kalender: Link vor der Einwilligung, eingebettet danach.
+// Höchstens einmal pro Seite. Logik in src/lib/kalender.ts.
+import { tracking } from '../data/site';
+
+interface Props {
+  url: string;
+}
+const { url } = Astro.props;
+---
+
+<div data-kalender-box>
+  <div data-kalender></div>
+  <p class="mt-3 hidden text-sm" data-kalender-ausweich>
+    Der Kalender lädt nicht?{' '}
+    <a href={url} target="_blank" rel="noopener" class="underline underline-offset-2" data-kalender-extern>
+      In neuem Tab öffnen
+    </a>
+  </p>
+  <div data-kalender-link>
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener"
+      class="inline-block cursor-pointer rounded-[2px] bg-tuerkis px-7 py-4 text-sm font-bold tracking-[0.08em] text-black uppercase transition hover:bg-black hover:text-white"
+      data-kalender-extern
+    >
+      Termine ansehen<span class="sr-only"> (öffnet Calendly in einem neuen Tab)</span>
+    </a>
+    <p class="mt-4 text-sm">
+      Unser Kalender läuft über Calendly und öffnet sich in einem neuen Tab. Stimmst Du Calendly in den{' '}
+      <button type="button" class="cursor-pointer underline underline-offset-2" data-consent-einstellungen>
+        Cookie-Einstellungen
+      </button>{' '}
+      zu, siehst Du ihn direkt hier.
+    </p>
+  </div>
+</div>
+
+<!-- Wird von CCM19 erst nach Einwilligung für die Gruppe ausgeführt -->
+<script is:inline type="text/x-ccm-loader" data-ccm-loader-group={tracking.calendlyGruppe}>
+  window.calendlyErlaubt = true;
+  window.dispatchEvent(new Event('calendly-erlaubt'));
+</script>

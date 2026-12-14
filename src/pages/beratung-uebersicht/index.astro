@@ -3,7 +3,8 @@
 // Standort und Interesse wählen, dann Calendly oder Physio-Formular.
 // Vorauswahl per ?standort=mannheim|heidelberg&interesse=<key aus site.ts>.
 import FunnelLayout from '../../layouts/FunnelLayout.astro';
-import { site, standorte, interessen, beratungsKalender, tracking } from '../../data/site';
+import Kalender from '../../components/Kalender.astro';
+import { site, standorte, interessen, beratungsKalender } from '../../data/site';
 
 const knopf =
   'inline-block cursor-pointer rounded-[2px] bg-tuerkis px-7 py-4 text-sm font-bold tracking-[0.08em] text-black uppercase transition hover:bg-black hover:text-white';
@@ -84,25 +85,7 @@ const frage = 'mb-4 text-lg font-extrabold text-black';
         <div data-ziel="calendly" class="hidden">
           <h2 class={frage}>3. Such Dir einen Termin aus</h2>
           <p class="mb-6">Wir treffen uns bei Peak Vitality <span data-ort></span>, <span data-adresse></span>.</p>
-          <div data-kalender></div>
-          <p class="mt-3 hidden text-sm" data-kalender-ausweich>
-            Der Kalender lädt nicht?{' '}
-            <a href={beratungsKalender.mannheim} target="_blank" rel="noopener" class="underline underline-offset-2" data-kalender-extern>
-              In neuem Tab öffnen
-            </a>
-          </p>
-          <div data-kalender-link>
-            <a href={beratungsKalender.mannheim} target="_blank" rel="noopener" class={knopf} data-kalender-extern>
-              Termine ansehen<span class="sr-only"> (öffnet Calendly in einem neuen Tab)</span>
-            </a>
-            <p class="mt-4 text-sm">
-              Unser Kalender läuft über Calendly und öffnet sich in einem neuen Tab. Stimmst Du Calendly in den{' '}
-              <button type="button" class="cursor-pointer underline underline-offset-2" data-consent-einstellungen>
-                Cookie-Einstellungen
-              </button>{' '}
-              zu, siehst Du ihn direkt hier.
-            </p>
-          </div>
+          <Kalender url={beratungsKalender.mannheim} />
         </div>
       </div>
 
@@ -111,16 +94,11 @@ const frage = 'mb-4 text-lg font-extrabold text-black';
   </section>
 </FunnelLayout>
 
-<!-- Wird von CCM19 erst nach Einwilligung für die Gruppe ausgeführt -->
-<script is:inline type="text/x-ccm-loader" data-ccm-loader-group={tracking.calendlyGruppe}>
-  window.calendlyErlaubt = true;
-  window.dispatchEvent(new Event('calendly-erlaubt'));
-</script>
-
 <script>
   import { standorte, interessen, terminZiel, type StandortKey, type InteresseKey } from '../../data/site';
+  import { mitKampagne, verbindeKalender } from '../../lib/kalender';
 
-  const w = window as unknown as { dataLayer: Record<string, unknown>[]; calendlyErlaubt?: boolean };
+  const w = window as unknown as { dataLayer: Record<string, unknown>[] };
   const wurzel = document.querySelector<HTMLElement>('[data-terminweg]')!;
   const el = <T extends HTMLElement>(s: string) => wurzel.querySelector<T>(s)!;
   const alle = (s: string) => wurzel.querySelectorAll<HTMLElement>(s);
@@ -129,42 +107,12 @@ const frage = 'mb-4 text-lg font-extrabold text-black';
   const parameter = new URLSearchParams(location.search);
   let standort: StandortKey | null = null;
   let interesse: InteresseKey | null = null;
-  let kalenderUrl = '';
 
   // GTM-Events. Ohne Einwilligung läuft GTM nicht, dann liest sie niemand.
   const melde = (event: string, mehr: Record<string, unknown> = {}) =>
     w.dataLayer.push({ event, terminweg_standort: standort, terminweg_interesse: interesse, ...mehr });
 
-  /** Calendly-Link mit Kampagnen-Parametern. Das Interesse steht in utm_content, falls nicht schon belegt. */
-  function calendlyUrl(basis: string): string {
-    const url = new URL(basis);
-    parameter.forEach((wert, name) => {
-      if (name.startsWith('utm_')) url.searchParams.set(name, wert);
-    });
-    if (!url.searchParams.has('utm_content')) url.searchParams.set('utm_content', interesse!);
-    return url.href;
-  }
-
-  function zeigeKalender() {
-    const halter = el('[data-kalender]');
-    const eingebettet = !!w.calendlyErlaubt;
-    zeige(el('[data-kalender-link]'), !eingebettet);
-    zeige(el('[data-kalender-ausweich]'), eingebettet);
-    if (!eingebettet) return;
-    const url = new URL(kalenderUrl);
-    url.searchParams.set('embed_domain', location.hostname);
-    url.searchParams.set('embed_type', 'Inline');
-    // Calendly zeigt im Kopf 45 Minuten (inkl. Puffer), auf der Website steht immer 30
-    url.searchParams.set('hide_event_type_details', '1');
-    url.searchParams.set('primary_color', '0dc2c2');
-    url.searchParams.set('text_color', '353c40');
-    if (halter.querySelector('iframe')?.src === url.href) return;
-    const rahmen = document.createElement('iframe');
-    rahmen.src = url.href;
-    rahmen.title = `Termine für Dein Beratungsgespräch in ${standorte[standort!].name}`;
-    rahmen.className = 'h-[1000px] w-full border border-lichtgrau';
-    halter.replaceChildren(rahmen);
-  }
+  const setzeKalender = verbindeKalender(el('[data-kalender-box]'), melde);
 
   function aktualisiere() {
     zeige(el('[data-schritt="interesse"]'), !!standort);
@@ -181,9 +129,8 @@ const frage = 'mb-4 text-lg font-extrabold text-black';
     if (physio) {
       el<HTMLAnchorElement>('[data-physio-link]').href = ziel;
     } else {
-      kalenderUrl = calendlyUrl(ziel);
-      wurzel.querySelectorAll<HTMLAnchorElement>('[data-kalender-extern]').forEach((a) => (a.href = kalenderUrl));
-      zeigeKalender();
+      // Das Interesse steht in utm_content, falls die Kampagne es nicht belegt
+      setzeKalender(mitKampagne(ziel, interesse), `Termine für Dein Beratungsgespräch in ${s.name}`);
     }
     el('[data-ansage]').textContent = physio
       ? `Anfrageformular für Physiotherapie in ${s.name} ist bereit.`
@@ -221,21 +168,5 @@ const frage = 'mb-4 text-lg font-extrabold text-black';
   if (interesse) melde('terminweg_interesse_gewaehlt', { terminweg_vorauswahl: true });
   aktualisiere();
 
-  alle('[data-kalender-extern]').forEach((a) => a.addEventListener('click', () => melde('terminweg_kalender_extern')));
   el('[data-physio-link]').addEventListener('click', () => melde('terminweg_physio_formular'));
-  addEventListener('calendly-erlaubt', () => {
-    if (kalenderUrl) zeigeKalender();
-  });
-
-  // Rückmeldungen aus dem eingebetteten Kalender: Höhe und abgeschlossene Buchung
-  addEventListener('message', (e) => {
-    if (e.origin !== 'https://calendly.com') return;
-    const rahmen = el('[data-kalender]').querySelector('iframe');
-    if (!rahmen || e.source !== rahmen.contentWindow) return;
-    if (e.data?.event === 'calendly.page_height') {
-      const hoehe = parseInt(e.data.payload?.height, 10);
-      if (hoehe > 300) rahmen.style.height = `${hoehe}px`;
-    }
-    if (e.data?.event === 'calendly.event_scheduled') melde('terminweg_gebucht');
-  });
 </script>
