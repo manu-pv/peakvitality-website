@@ -219,8 +219,8 @@ Vergleichswert für die Wochen nach dem Go-live. Quelle: Export von Manuel, Such
   - "GA4 - Terminweg Events": ein Trigger für alle Events (`^terminweg_`), ohne Physiotherapie
   - "Meta Pixel - PageView" (Pixel `1321723405707756`): nur mit Einwilligung für "Meta Pixel" in CCM19, nicht auf Adressen mit "physio"
   - "Meta Pixel - Termin gebucht (Schedule)": bei `terminweg_gebucht`, noch nicht getestet
-- [ ] CCM19 (Manuel): bei "Calendly" die Script-Loader-Gruppe `calendly` eintragen und "technisch notwendig" entfernen. Ohne das gibt es keinen eingebetteten Kalender und kein `terminweg_gebucht`
-- [ ] Danach eine echte Testbuchung machen und `terminweg_gebucht` in GA4 und Meta prüfen. Buchungen im neuen Tab lösen das Event nicht aus
+- [x] CCM19: "Calendly" hat die Script-Loader-Gruppe `calendly` und ist nicht mehr "technisch notwendig". Ablehnung, Einwilligung nur für Calendly und Widerruf lokal getestet (14.12.)
+- [ ] Echte Testbuchung im GTM-Vorschaumodus machen (der Entwurf ist nicht veröffentlicht) und `terminweg_gebucht` in GA4 und Meta prüfen. Buchungen im neuen Tab lösen das Event nicht aus
 - [ ] Meta Events Manager (Manuel): prüfen, ob die Test-PageViews vom 14.12. angekommen sind
 - [ ] GA4 (Manuel): `terminweg_gebucht` als Schlüsselereignis markieren, `terminweg_standort`, `terminweg_interesse`, `terminweg_ziel` und `terminweg_vorauswahl` als benutzerdefinierte Dimensionen anlegen
 - [ ] Google Ads: Die Conversion "Physio-Formular senden" hängt am alten WordPress-Formular und löst auf der neuen Seite nicht aus. Bis zur rechtlichen Prüfung so lassen. Für Kontaktanfragen bei Bedarf eine eigene Conversion auf `/danke-kontakt/` anlegen
