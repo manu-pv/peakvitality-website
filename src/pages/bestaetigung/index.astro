@@ -1,0 +1,15 @@
+---
+// Buchungsbestätigung Beratungsgespräch (Mannheim), noindex
+import DankeSeite from '../../components/DankeSeite.astro';
+import { standorte } from '../../data/site';
+const s = standorte.mannheim;
+---
+
+<DankeSeite
+  title="Buchungsbestätigung Beratungsgespräch | Peak Vitality"
+  schritte={[
+    `Du kommst zu uns nach Mannheim: <a class="font-semibold text-black underline underline-offset-4" href="${s.googleMaps}" target="_blank" rel="noopener">${s.strasse}, ${s.plz} ${s.ort}</a>.`,
+    'Wir sprechen über Deine Ausgangssituation und Deine Ziele.',
+    'Gemeinsam finden wir die beste Lösung für Dich.',
+  ]}
+/>

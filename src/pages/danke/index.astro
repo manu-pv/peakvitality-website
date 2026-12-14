@@ -1,0 +1,26 @@
+---
+// Danke nach der Calendly-Buchung (organisch), noindex
+import DankeSeite from '../../components/DankeSeite.astro';
+---
+
+<DankeSeite
+  title="Danke für Deine Buchung | Peak Vitality"
+  schritte={[
+    'Wir rufen Dich an und bestätigen den Termin.',
+    'Du kommst zum gebuchten Termin zu uns. Wir sprechen über Deine Ausgangssituation, Deine Wünsche und Deine Ziele.',
+    'Zusammen finden wir heraus, welcher Service oder welche Mitgliedschaft am besten zu Dir passt.',
+  ]}
+>
+  <div class="mt-8 border-l-4 border-tuerkis bg-eisblau p-5 sm:p-6">
+    <p class="text-lg font-bold text-black">Wichtig: Dein Termin ist noch nicht bestätigt.</p>
+    <p class="mt-3">
+      Bevor wir ihn fest für Dich reservieren, ruft Dich unser Team an. In diesem kurzen Telefonat klären wir ein paar
+      wichtige Details. Wenn alles passt, bestätigen wir Dir den Termin direkt am Telefon.
+    </p>
+    <p class="mt-3">
+      Der Anruf kommt spätestens einen Tag vor Deinem Termin, meistens früher. Bitte geh ans Telefon, auch wenn Du die
+      Nummer nicht kennst. Wir versuchen es an mehreren Tagen. Erreichen wir Dich nicht, können wir den Termin leider
+      nicht bestätigen und müssen ihn absagen.
+    </p>
+  </div>
+</DankeSeite>

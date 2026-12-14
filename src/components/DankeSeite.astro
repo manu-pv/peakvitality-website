@@ -1,0 +1,35 @@
+---
+// Danke- und Bestätigungsseiten nach der Calendly-Buchung bzw. Empfehlung.
+// Der Standardinhalt (slot) steht als Hinweis zwischen Einleitung und Schritten.
+import FunnelLayout from '../layouts/FunnelLayout.astro';
+
+interface Props {
+  title: string;
+  schritte: string[];
+}
+const { title, schritte } = Astro.props;
+---
+
+<FunnelLayout title={title} description="Danke für Dein Interesse an Peak Vitality. So geht es jetzt weiter.">
+  <section class="mx-auto max-w-3xl px-4 py-14 sm:py-20">
+    <h1 class="text-[32px] leading-[1.08] font-extrabold text-black uppercase sm:text-[40px]">
+      Danke für Dein Interesse an Peak Vitality
+    </h1>
+    <p class="mt-5 text-lg">Wir freuen uns darauf, Dich persönlich kennenzulernen und gemeinsam an Deinen Zielen zu arbeiten.</p>
+    <slot />
+    <h2 class="mt-12 text-2xl font-extrabold text-black">So geht es weiter</h2>
+    <ol class="mt-4">
+      {
+        schritte.map((s, i) => (
+          <li class="flex gap-5 border-t border-lichtgrau py-5 last:border-b">
+            <span class="min-w-8 text-2xl leading-none font-extrabold text-cyanblau" aria-hidden="true">
+              {i + 1}
+            </span>
+            <p set:html={s} />
+          </li>
+        ))
+      }
+    </ol>
+    <a href="/" class="mt-10 inline-block text-[13px] font-bold tracking-[0.06em] uppercase underline underline-offset-4">Zur Startseite</a>
+  </section>
+</FunnelLayout>
