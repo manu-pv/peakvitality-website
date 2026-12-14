@@ -1,0 +1,20 @@
+---
+// Empfehlung Mannheim. Nutzt den normalen Standort-Kalender.
+import BeratungSeite from '../../components/BeratungSeite.astro';
+import { beratungsKalender } from '../../data/site';
+---
+
+<BeratungSeite
+  title="Beratungsgespräch Empfehlung Mannheim | Peak Vitality"
+  description="Du wurdest empfohlen? Buche Dein kostenloses Beratungsgespräch bei Peak Vitality Mannheim."
+  standort="mannheim"
+  kalender={beratungsKalender.mannheim}
+  ueberschrift="Herzlich willkommen!"
+  text="Schön, dass Du da bist. In einem kostenlosen Beratungsgespräch lernen wir uns kennen."
+  punkte={[
+    'Such Dir einen passenden Termin aus.',
+    'Trag Deine Kontaktdaten ein.',
+    'Gib an, wer Dich empfohlen hat (Vor- und Nachname).',
+  ]}
+  kalenderHinweis="Bitte trag beim Buchen unter „Empfohlen von“ ein, wer Dich empfohlen hat."
+/>

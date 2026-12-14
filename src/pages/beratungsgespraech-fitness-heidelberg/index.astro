@@ -1,0 +1,19 @@
+---
+// Meta Ads Heidelberg. URL nicht ändern, eigener Meta-Kalender.
+import BeratungSeite from '../../components/BeratungSeite.astro';
+import { metaKalender } from '../../data/site';
+---
+
+<BeratungSeite
+  title="Kostenloses Beratungsgespräch in Heidelberg | Peak Vitality"
+  description="Buche Dein kostenloses Beratungsgespräch bei Peak Vitality Heidelberg. 30 Minuten für Deine Ziele und Deinen Plan."
+  standort="heidelberg"
+  kalender={metaKalender.heidelberg}
+  ueberschrift="Du hast den ersten Schritt gemacht. Jetzt fehlt nur noch ein Termin."
+  text="In 30 Minuten besprechen wir, wo Du stehst, was Deine Ziele sind und wie wir gemeinsam dahin kommen. Du musst nicht fit sein, um anzufangen."
+  punkte={[
+    'Wir hören Dir zu.',
+    'Wir finden gemeinsam heraus, wie wir Dir helfen können.',
+    'Du bekommst einen Plan, um Deine Ziele zu erreichen.',
+  ]}
+/>

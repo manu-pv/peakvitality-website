@@ -1,0 +1,44 @@
+---
+// Empfehlung: Standort wählen, dann weiter zur Empfehlungsseite des Standorts
+import { Image } from 'astro:assets';
+import FunnelLayout from '../../layouts/FunnelLayout.astro';
+import { standorte } from '../../data/site';
+import bildMannheim from '../../assets/images/mannheim/hoch/mannheim-gruppe-rudern.jpg';
+import bildHeidelberg from '../../assets/images/heidelberg/quer/heidelberg-community-area-mooswand.jpg';
+
+const karten = [
+  { s: standorte.mannheim, href: '/empfehlung/', bild: bildMannheim, alt: 'Gruppe beim Rudern in der Halle in Mannheim' },
+  { s: standorte.heidelberg, href: '/empfehlung-heidelberg/', bild: bildHeidelberg, alt: 'Community Area in Heidelberg mit Mooswand und Sitzecke' },
+];
+---
+
+<FunnelLayout
+  title="Empfehlung: Standort wählen | Peak Vitality"
+  description="Du wurdest empfohlen? Wähle Deinen Standort und buche Dein kostenloses Beratungsgespräch bei Peak Vitality."
+>
+  <section class="mx-auto max-w-3xl px-4 py-12 sm:py-16">
+    <h1 class="text-[32px] leading-[1.08] font-extrabold text-black uppercase sm:text-[40px]">Herzlich willkommen!</h1>
+    <p class="mt-4 text-lg">Eines unserer Mitglieder findet, dass Du perfekt in unsere Community passt.</p>
+    <h2 class="mt-10 mb-5 text-lg font-extrabold text-black">Für welchen Standort interessierst Du Dich?</h2>
+    <ul class="grid gap-5 sm:grid-cols-2">
+      {
+        karten.map((k) => (
+          <li>
+            <a href={k.href} class="group block h-full border border-lichtgrau hover:border-tuerkis">
+              <Image src={k.bild} alt={k.alt} widths={[400, 800]} sizes="(min-width: 640px) 370px, 100vw" loading="eager" class="aspect-3/2 w-full object-cover" />
+              <span class="block p-5">
+                <span class="block text-[22px] font-bold text-black">{k.s.name}</span>
+                <span class="mt-1 block text-sm">
+                  {k.s.strasse}, {k.s.plz} {k.s.ort}
+                </span>
+                <span class="mt-4 block text-[13px] font-bold tracking-[0.06em] text-black uppercase underline underline-offset-4 group-hover:text-cyanblau">
+                  {k.s.name} wählen →
+                </span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</FunnelLayout>

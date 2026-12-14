@@ -1,0 +1,123 @@
+---
+// Funnel-Seite mit festem Standort und direktem Kalender
+// (Meta Ads, Beratungsgespräch Heidelberg, Empfehlungen).
+import { Image } from 'astro:assets';
+import FunnelLayout from '../layouts/FunnelLayout.astro';
+import Kalender from './Kalender.astro';
+import { site, standorte, googleBewertungenGesamt, type StandortKey } from '../data/site';
+import { bewertungen } from '../data/bewertungen';
+import bildMannheim from '../assets/images/mannheim/hero/mannheim-trainingshalle-rigs-gegenlicht.jpg';
+import bildHeidelberg from '../assets/images/heidelberg/hero/heidelberg-trainingshalle-holzkubus.jpg';
+
+interface Props {
+  title: string;
+  description: string;
+  standort: StandortKey;
+  kalender: string;
+  ueberschrift: string;
+  text: string;
+  /** Stichpunkte unter dem Einleitungstext */
+  punkte: string[];
+  /** Hinweis direkt über dem Kalender */
+  kalenderHinweis?: string;
+}
+
+const { title, description, standort, kalender, ueberschrift, text, punkte, kalenderHinweis } = Astro.props;
+const s = standorte[standort];
+const stimmen = bewertungen.filter((b) => b.standort === s.name).slice(0, 3);
+const bild = { mannheim: bildMannheim, heidelberg: bildHeidelberg }[standort];
+const h2 = 'text-2xl leading-tight font-extrabold text-black sm:text-[32px]';
+---
+
+<FunnelLayout title={title} description={description}>
+  <section class="relative overflow-hidden bg-black text-white">
+    <Image
+      src={bild}
+      alt=""
+      widths={[640, 960, 1280, 1920]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 h-full w-full object-cover"
+    />
+    <div class="absolute inset-0 bg-black/70"></div>
+    <div class="relative mx-auto max-w-3xl px-4 py-12 sm:py-20">
+      <p class="mb-4 text-xs font-semibold tracking-[0.16em] text-eisblau uppercase">Peak Vitality {s.name}</p>
+      <h1 class="text-[32px] leading-[1.08] font-extrabold uppercase sm:text-5xl">{ueberschrift}</h1>
+      <p class="mt-5 text-lg">{text}</p>
+      <ul class="mt-6 space-y-3">
+        {
+          punkte.map((p) => (
+            <li class="flex gap-3">
+              <span class="mt-[0.7em] h-0.5 w-4 shrink-0 bg-tuerkis" aria-hidden="true" />
+              {p}
+            </li>
+          ))
+        }
+      </ul>
+      <a
+        href="#termin"
+        class="mt-8 inline-block rounded-[2px] bg-tuerkis px-7 py-[18px] text-sm font-bold tracking-[0.08em] text-black uppercase transition hover:bg-white"
+      >
+        {site.cta.text}
+      </a>
+      <p class="mt-4 text-sm">{site.cta.info}</p>
+      <p class="mt-2 flex items-center gap-2.5 text-sm">
+        <span class="tracking-[0.1em] text-tuerkis" aria-hidden="true">★★★★★</span>
+        <span><strong>{googleBewertungenGesamt}</strong> Google-Bewertungen</span>
+      </p>
+    </div>
+  </section>
+
+  <section id="termin" class="mx-auto max-w-3xl scroll-mt-4 px-4 py-12 sm:py-16" data-funnel-termin data-standort={standort} data-url={kalender}>
+    <h2 class={h2}>Such Dir einen Termin aus</h2>
+    <p class="mt-3 mb-6">
+      {[`Wir treffen uns bei Peak Vitality ${s.name}, ${s.strasse}, ${s.plz} ${s.ort}.`, kalenderHinweis].filter(Boolean).join(' ')}
+    </p>
+    <Kalender url={kalender} />
+  </section>
+
+  <section class="bg-eisblau">
+    <div class="mx-auto max-w-3xl px-4 py-12 sm:py-16">
+      <h2 class={h2}>Das sagen Mitglieder aus {s.name}</h2>
+      <ul class="mt-8 space-y-8">
+        {
+          stimmen.map((b) => (
+            <li>
+              <figure>
+                <blockquote class="text-lg leading-snug font-semibold text-black">„{b.text}“</blockquote>
+                <figcaption class="mt-3 text-sm">{b.name} · Google-Rezension</figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-8 text-sm">
+        <a href={s.googleMaps} target="_blank" rel="noopener" class="font-semibold text-black underline underline-offset-4">
+          Alle {s.googleBewertungen} Google-Bewertungen für {s.name}<span class="sr-only"> (öffnet Google Maps)</span>
+        </a>
+      </p>
+    </div>
+  </section>
+</FunnelLayout>
+
+<script>
+  import { standorte, type StandortKey } from '../data/site';
+  import { mitKampagne, verbindeKalender } from '../lib/kalender';
+
+  // Gleiche GTM-Events wie der Terminweg. Die Seite selbst unterscheidet GA4 über die Adresse.
+  const box = document.querySelector<HTMLElement>('[data-funnel-termin]')!;
+  const standort = box.dataset.standort as StandortKey;
+  const melde = (event: string, mehr: Record<string, unknown> = {}) =>
+    (window as unknown as { dataLayer: Record<string, unknown>[] }).dataLayer.push({
+      event,
+      terminweg_standort: standort,
+      terminweg_interesse: null,
+      terminweg_vorauswahl: true,
+      ...mehr,
+    });
+
+  const setze = verbindeKalender(box, melde);
+  setze(mitKampagne(box.dataset.url!), `Termine für Dein Beratungsgespräch in ${standorte[standort].name}`);
+  melde('terminweg_ziel_angezeigt', { terminweg_ziel: 'calendly' });
+</script>

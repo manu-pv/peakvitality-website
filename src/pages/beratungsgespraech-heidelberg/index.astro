@@ -1,0 +1,19 @@
+---
+// Beratungsgespräch Heidelberg. Google-Unternehmensprofile verlinken hierher.
+import BeratungSeite from '../../components/BeratungSeite.astro';
+import { beratungsKalender } from '../../data/site';
+---
+
+<BeratungSeite
+  title="Beratungsgespräch CrossFit Heidelberg | Peak Vitality"
+  description="Buche Dein kostenloses Beratungsgespräch bei Peak Vitality Heidelberg. 30 Minuten für Deine Ziele und Deinen Plan."
+  standort="heidelberg"
+  kalender={beratungsKalender.heidelberg}
+  ueberschrift="Dein Beratungsgespräch in Heidelberg"
+  text="In einem persönlichen Gespräch finden wir die beste Lösung für Dich. Du musst nicht fit sein, um anzufangen."
+  punkte={[
+    'Such Dir einen passenden Termin im Kalender aus.',
+    'Trag Deine Kontaktdaten ein.',
+    'Komm vorbei und lern uns kennen.',
+  ]}
+/>
