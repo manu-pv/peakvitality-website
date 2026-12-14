@@ -201,7 +201,8 @@ Vergleichswert für die Wochen nach dem Go-live. Quelle: Export von Manuel, Such
 - [x] Empfehlungsseiten nutzen die normalen Standort-Kalender (20.11.)
 - [x] Buchungsziele für Personal Training, Stoffwechselanalyse, Leistungsdiagnostik: allgemeines Beratungsgespräch des Standorts (20.11.)
 - [x] Formularversand per SMTP (20.11.)
-- [ ] SMTP-Daten liefern: sendendes Postfach, Server, Port, Benutzer, Passwort (als Vercel-Umgebungsvariablen, nie ins Repo)
+- [x] SMTP-Daten in Vercel hinterlegt, Versand beider Formulare getestet (14.12.)
+- [ ] Rechtliche Prüfung Formulare: Datenschutzhinweise unter beiden Formularen, Einwilligungs-Checkbox beim Physio-Formular nötig?, Datenschutzerklärung um Physio-Formular, Vercel und Versand über Google ergänzen
 - [x] Wechselaktion ist aktuell (20.11.)
 - [x] Heidelberg bietet dieselben Leistungen wie Mannheim (20.11.)
 - [x] Beide Logo-SVGs ins Repo legen (P mit Schriftzug, P ohne Schriftzug) (3.12.)

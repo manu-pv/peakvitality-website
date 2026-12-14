@@ -10,6 +10,13 @@ interface Props {
 }
 const { typ, dunkel = false } = Astro.props;
 const zurueck = Astro.url.pathname;
+
+// Entwurf (Manuel, 14.12.2026), rechtliche Prüfung steht noch aus (siehe docs/RELAUNCH.md)
+const datenschutzhinweis: Record<FormularTyp, string> = {
+  kontakt: 'Wir nutzen Deine Angaben nur, um Deine Anfrage zu bearbeiten.',
+  physio:
+    'Wir nutzen Deine Angaben nur, um Deine Terminanfrage zu bearbeiten. Bitte schick uns hier keine Diagnosen oder Befunde, das besprechen wir persönlich.',
+};
 ---
 
 <input type="hidden" name="formular" value={typ} />
@@ -29,7 +36,7 @@ const zurueck = Astro.url.pathname;
 </p>
 
 <p class={`text-xs leading-relaxed ${dunkel ? 'text-lichtgrau' : 'text-anthrazit'}`}>
-  TODO: Datenschutzhinweis zum Formular (Text aus rechtlicher Prüfung, Manuel). Mehr dazu in unserer{' '}
+  {datenschutzhinweis[typ]} Mehr dazu in unserer{' '}
   <a href="/datenschutz/" class="underline underline-offset-2">Datenschutzerklärung</a>.
 </p>
 
