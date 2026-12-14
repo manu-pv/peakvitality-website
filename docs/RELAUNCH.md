@@ -202,7 +202,7 @@ Vergleichswert für die Wochen nach dem Go-live. Quelle: Export von Manuel, Such
 - [x] Buchungsziele für Personal Training, Stoffwechselanalyse, Leistungsdiagnostik: allgemeines Beratungsgespräch des Standorts (20.11.)
 - [x] Formularversand per SMTP (20.11.)
 - [x] SMTP-Daten in Vercel hinterlegt, Versand beider Formulare getestet (14.12.)
-- [ ] Rechtliche Prüfung Formulare: Datenschutzhinweise unter beiden Formularen, Einwilligungs-Checkbox beim Physio-Formular nötig?, Datenschutzerklärung um Physio-Formular, Vercel und Versand über Google ergänzen
+- [ ] Rechtliche Prüfung Formulare (zurückgestellt, Manuel, 14.12.): Datenschutzhinweise unter beiden Formularen, Einwilligungs-Checkbox beim Physio-Formular nötig?, Datenschutzerklärung um Physio-Formular, Vercel und Versand über Google ergänzen
 - [x] Wechselaktion ist aktuell (20.11.)
 - [x] Heidelberg bietet dieselben Leistungen wie Mannheim (20.11.)
 - [x] Beide Logo-SVGs ins Repo legen (P mit Schriftzug, P ohne Schriftzug) (3.12.)
@@ -218,13 +218,15 @@ Vergleichswert für die Wochen nach dem Go-live. Quelle: Export von Manuel, Such
 - [x] GTM-Entwurf in `GTM-WQGNDRG3` angelegt und im Vorschaumodus getestet, **nicht veröffentlicht** (14.12.)
   - "GA4 - Terminweg Events": ein Trigger für alle Events (`^terminweg_`), ohne Physiotherapie
   - "Meta Pixel - PageView" (Pixel `1321723405707756`): nur mit Einwilligung für "Meta Pixel" in CCM19, nicht auf Adressen mit "physio"
-  - "Meta Pixel - Termin gebucht (Schedule)": bei `terminweg_gebucht`, noch nicht getestet
+  - "Meta Pixel - Termin gebucht (Schedule)": bei `terminweg_gebucht`, mit echter Testbuchung getestet
 - [x] CCM19: "Calendly" hat die Script-Loader-Gruppe `calendly` und ist nicht mehr "technisch notwendig". Ablehnung, Einwilligung nur für Calendly und Widerruf lokal getestet (14.12.)
-- [ ] Echte Testbuchung im GTM-Vorschaumodus machen (der Entwurf ist nicht veröffentlicht) und `terminweg_gebucht` in GA4 und Meta prüfen. Buchungen im neuen Tab lösen das Event nicht aus
+- [x] Echte Testbuchung im GTM-Vorschaumodus: GA4- und Meta-Tag haben bei `terminweg_gebucht` ausgelöst (Manuel, 14.12.). Buchungen im neuen Tab lösen das Event nicht aus
+- [ ] Prüfen, ob die Testbuchung in GA4 und im Meta Events Manager angekommen ist
 - [ ] Meta Events Manager (Manuel): prüfen, ob die Test-PageViews vom 14.12. angekommen sind
-- [ ] GA4 (Manuel): `terminweg_gebucht` als Schlüsselereignis markieren, `terminweg_standort`, `terminweg_interesse`, `terminweg_ziel` und `terminweg_vorauswahl` als benutzerdefinierte Dimensionen anlegen
+- [x] GA4: benutzerdefinierte Dimensionen für den Terminweg angelegt (Manuel, 14.12.)
+- [ ] GA4 (Manuel): `terminweg_gebucht` als Schlüsselereignis markieren
 - [ ] Google Ads: Die Conversion "Physio-Formular senden" hängt am alten WordPress-Formular und löst auf der neuen Seite nicht aus. Bis zur rechtlichen Prüfung so lassen. Für Kontaktanfragen bei Bedarf eine eigene Conversion auf `/danke-kontakt/` anlegen
-- [ ] Rechtliche Prüfung Tracking: GA4 sieht auch die Adressen der Physio-Seiten
+- [ ] Rechtliche Prüfung Tracking (zurückgestellt, Manuel, 14.12.): GA4 sieht auch die Adressen der Physio-Seiten
 - [ ] GTM-Entwurf erst zum Go-live veröffentlichen (Manuel), weil die alte Seite denselben Container nutzt
 - [ ] Liste der Ab-Preise je Leistung von Manuel bestätigen lassen
 - [x] `/leistungen/medical/` leitet auf die Startseite (20.11.)
