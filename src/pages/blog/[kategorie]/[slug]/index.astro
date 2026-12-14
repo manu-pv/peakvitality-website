@@ -1,0 +1,95 @@
+---
+// Blogartikel. Adresse wie auf der alten Website: /blog/<kategorie>/<slug>/
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import ArtikelKarte from '../../../../components/ArtikelKarte.astro';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { site } from '../../../../data/site';
+import { alleArtikel, artikelPfad, datumIso, datumText, kategorien, type Artikel } from '../../../../lib/blog';
+
+export async function getStaticPaths() {
+  const artikel = await alleArtikel();
+  return artikel.map((a) => ({
+    params: { kategorie: a.data.kategorie, slug: a.id },
+    props: {
+      artikel: a,
+      // Drei weitere Artikel, gleiche Kategorie zuerst
+      weitere: artikel
+        .filter((b) => b.id !== a.id)
+        .sort((x, y) => Number(y.data.kategorie === a.data.kategorie) - Number(x.data.kategorie === a.data.kategorie))
+        .slice(0, 3),
+    },
+  }));
+}
+
+interface Props {
+  artikel: Artikel;
+  weitere: Artikel[];
+}
+const { artikel, weitere } = Astro.props;
+const d = artikel.data;
+const { Content } = await render(artikel);
+const og = d.bild && (await getImage({ src: d.bild, width: 1200, height: 630, fit: 'cover', format: 'jpg' }));
+const aktualisiert = d.aktualisiert && datumIso(d.aktualisiert) !== datumIso(d.datum) ? d.aktualisiert : null;
+
+const organisation = { '@type': 'Organization', name: site.name, url: `${site.url}/` };
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: d.titel,
+  description: d.beschreibung,
+  inLanguage: 'de',
+  datePublished: datumIso(d.datum),
+  dateModified: datumIso(d.aktualisiert ?? d.datum),
+  author: d.autor === site.name ? organisation : { '@type': 'Person', name: d.autor },
+  publisher: organisation,
+  mainEntityOfPage: new URL(artikelPfad(artikel), site.url).href,
+  ...(og && { image: new URL(og.src, site.url).href }),
+};
+---
+
+<BaseLayout title={d.seitentitel} description={d.beschreibung} ogImage={og?.src}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+
+  <article class="px-4 pt-10 pb-16 sm:px-6 lg:pt-16 lg:pb-24">
+    <header class="mx-auto max-w-[760px]">
+      <p class="text-xs font-bold tracking-[0.12em] uppercase">
+        <a href="/wissen/" class="hover:underline hover:underline-offset-4">Wissen</a>
+        <span aria-hidden="true"> / </span>
+        <a href={`/wissen/#${d.kategorie}`} class="text-cyanblau hover:underline hover:underline-offset-4">{kategorien[d.kategorie]}</a>
+      </p>
+      <h1 class="mt-4 text-[30px] leading-[1.12] font-extrabold text-balance text-black hyphens-auto sm:text-[44px]">{d.titel}</h1>
+      <p class="mt-5 text-sm">
+        Von {d.autor} · <time datetime={datumIso(d.datum)}>{datumText(d.datum)}</time>
+        {aktualisiert && <span> · aktualisiert am <time datetime={datumIso(aktualisiert)}>{datumText(aktualisiert)}</time></span>}
+      </p>
+    </header>
+
+    {
+      d.bild && (
+        <Image
+          src={d.bild}
+          alt={d.bildAlt ?? ''}
+          widths={[480, 800, 1200, 1366]}
+          sizes="(min-width: 1040px) 1000px, 100vw"
+          loading="eager"
+          fetchpriority="high"
+          class="mx-auto mt-8 aspect-video w-full max-w-[1000px] object-cover"
+        />
+      )
+    }
+
+    <div class="fliesstext mx-auto mt-10 max-w-[760px]">
+      <Content />
+    </div>
+  </article>
+
+  <section class="border-t border-lichtgrau px-4 py-14 sm:px-6 lg:py-20">
+    <div class="mx-auto max-w-[1240px]">
+      <h2 class="text-2xl font-extrabold text-black sm:text-[32px]">Weiterlesen</h2>
+      <ul class="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        {weitere.map((a) => <li><ArtikelKarte artikel={a} ueberschrift="h3" /></li>)}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

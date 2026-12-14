@@ -1,0 +1,76 @@
+---
+// Blog-Übersicht mit Filter nach Kategorie. Ohne JavaScript sind alle Artikel sichtbar.
+import ArtikelKarte from '../../components/ArtikelKarte.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { alleArtikel, kategorien } from '../../lib/blog';
+
+const artikel = await alleArtikel();
+const filter = Object.entries(kategorien).filter(([k]) => artikel.some((a) => a.data.kategorie === k));
+const knopf =
+  'cursor-pointer rounded-[2px] border border-anthrazit px-4 py-2.5 text-sm font-bold transition hover:bg-eisblau aria-pressed:border-black aria-pressed:bg-black aria-pressed:text-white';
+---
+
+<BaseLayout
+  title="Wissen | Peak Vitality"
+  description="Artikel über CrossFit, Training, Ernährung, Physiotherapie, Recovery und Longevity. Geschrieben vom Team von Peak Vitality."
+>
+  <section class="px-4 py-14 sm:px-6 lg:py-20">
+    <div class="mx-auto max-w-[1240px]">
+      <h1 class="text-[40px] leading-[1.05] font-extrabold text-black uppercase sm:text-5xl">Wissen</h1>
+      <p class="mt-4 max-w-[640px] text-lg">
+        Wie Training, Ernährung und Erholung zusammenspielen. Verständlich erklärt vom Team von Peak Vitality.
+      </p>
+
+      <div class="mt-8 hidden flex-wrap gap-2" role="group" aria-label="Nach Kategorie filtern" data-filter>
+        <button type="button" class={knopf} data-kategorie="" aria-pressed="true">Alle</button>
+        {
+          filter.map(([key, name]) => (
+            <button type="button" class={knopf} data-kategorie={key} aria-pressed="false">
+              {name}
+            </button>
+          ))
+        }
+      </div>
+      <p class="sr-only" aria-live="polite" data-filter-status></p>
+
+      <ul class="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          artikel.map((a, i) => (
+            <li data-artikel={a.data.kategorie}>
+              <ArtikelKarte artikel={a} sofort={i < 3} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const leiste = document.querySelector<HTMLElement>('[data-filter]');
+  const knoepfe = [...document.querySelectorAll<HTMLButtonElement>('[data-kategorie]')];
+  const karten = [...document.querySelectorAll<HTMLElement>('[data-artikel]')];
+  const status = document.querySelector<HTMLElement>('[data-filter-status]');
+
+  function zeige(kategorie: string) {
+    knoepfe.forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.kategorie === kategorie)));
+    karten.forEach((k) => (k.hidden = kategorie !== '' && k.dataset.artikel !== kategorie));
+  }
+  // Die Kategorie steht als Anker in der Adresse, z. B. /wissen/#training
+  function ausAdresse() {
+    const k = location.hash.slice(1);
+    zeige(knoepfe.some((b) => b.dataset.kategorie === k) ? k : '');
+  }
+
+  leiste?.classList.replace('hidden', 'flex');
+  ausAdresse();
+  window.addEventListener('hashchange', ausAdresse);
+  knoepfe.forEach((b) =>
+    b.addEventListener('click', () => {
+      const k = b.dataset.kategorie ?? '';
+      history.replaceState(null, '', k ? `#${k}` : location.pathname + location.search);
+      zeige(k);
+      if (status) status.textContent = `${karten.filter((x) => !x.hidden).length} Artikel`;
+    }),
+  );
+</script>

@@ -29,3 +29,55 @@
     @apply outline-2 outline-offset-2 outline-tuerkis;
   }
 }
+
+/* Fließtext aus Markdown (Blogartikel, Stellenanzeigen) */
+@layer components {
+  .fliesstext {
+    @apply text-[17px] leading-[1.7];
+
+    > * + * {
+      @apply mt-5;
+    }
+    h2 {
+      @apply mt-12 text-2xl leading-tight font-extrabold text-balance text-black hyphens-auto sm:text-[28px];
+    }
+    h3 {
+      @apply mt-9 text-xl leading-snug font-bold text-black;
+    }
+    h4 {
+      @apply mt-7 font-bold text-black;
+    }
+    h2 + *,
+    h3 + *,
+    h4 + * {
+      @apply mt-3;
+    }
+    strong {
+      @apply font-bold text-black;
+    }
+    a {
+      @apply font-semibold text-black underline decoration-tuerkis decoration-2 underline-offset-4 hover:decoration-black;
+    }
+    ul {
+      @apply list-disc space-y-2 pl-6 marker:text-cyanblau;
+    }
+    ol {
+      @apply list-decimal space-y-3 pl-6 marker:font-bold marker:text-cyanblau;
+    }
+    li > ol,
+    li > ul {
+      @apply mt-2;
+    }
+    li,
+    p {
+      overflow-wrap: anywhere;
+    }
+    img {
+      @apply h-auto w-full;
+    }
+    /* Quellenliste etwas kleiner */
+    #quellen ~ ul {
+      @apply text-sm leading-relaxed;
+    }
+  }
+}

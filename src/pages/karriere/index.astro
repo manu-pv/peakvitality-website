@@ -1,0 +1,37 @@
+---
+// Offene Stellen. Einträge kommen aus src/content/jobs/
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { standorte } from '../../data/site';
+
+const jobs = (await getCollection('jobs')).sort((a, b) => a.data.titel.localeCompare(b.data.titel, 'de'));
+---
+
+<BaseLayout
+  title="Karriere | Peak Vitality"
+  description="Offene Stellen bei Peak Vitality in Mannheim und Heidelberg: Coaches und Physiotherapie. Finde Deinen Platz in unserem Team."
+  ctaBand={false}
+>
+  <section class="px-4 py-14 sm:px-6 lg:py-20">
+    <div class="mx-auto max-w-[760px]">
+      <h1 class="text-[32px] leading-[1.05] font-extrabold text-black uppercase sm:text-5xl">Karriere bei Peak Vitality</h1>
+      <p class="mt-4 text-lg">Hier findest Du alle aktuell offenen Stellen.</p>
+      <ul class="mt-10">
+        {
+          jobs.map((j) => (
+            <li class="group relative border-t border-lichtgrau py-7 last:border-b">
+              <h2 class="text-xl font-extrabold text-black sm:text-2xl">
+                <a href={`/jobs/${j.id}/`} class="after:absolute after:inset-0 group-hover:underline group-hover:underline-offset-4">
+                  {j.data.titel}
+                </a>
+              </h2>
+              <p class="mt-2">
+                {[j.data.orte.map((o) => standorte[o].name).join(' und '), j.data.umfang].filter(Boolean).join(' · ')}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

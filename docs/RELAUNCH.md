@@ -90,6 +90,7 @@ Auf den Beratungs- und Empfehlungsseiten ist auf der alten Seite ein Buchungs-Wi
 - `/blog/physiotherapie/tendinopathie/`
 - `/blog/physiotherapie/rueckenschmerzen-und-training/`
 - `/blog/training/was-ist-crossfit/`
+- `/blog/training/crossfit-fuer-anfaenger/` (erschienen am 28.10.2026, fehlte bisher im Plan)
 - **Neu:** `/blog/ernaehrung/kreatin-guide/` (aus der bisherigen Seite `/newsletter-kreatin-guide/`)
 - **Neu:** `/blog/ernaehrung/protein-guide/` (aus der bisherigen Seite `/newsletter-protein-guide/`)
 
@@ -233,4 +234,10 @@ Vergleichswert für die Wochen nach dem Go-live. Quelle: Export von Manuel, Such
 - [ ] Nach dem Go-live (Manuel): Ziel-URL der Fitness-Check-Anzeigen auf `/fitness-check-mannheim/` umstellen. Die Lovable-Seite bleibt bis dahin online, der DNS-Eintrag für `ma.peakvitality.de` bleibt unverändert
 - [ ] Liste der Ab-Preise je Leistung von Manuel bestätigen lassen
 - [x] `/leistungen/medical/` leitet auf die Startseite (20.11.)
+- [x] Blog und Jobs übertragen, dazu `/wissen/` und `/karriere/` (14.12.). Inhalte liegen in `src/content/blog/` und `src/content/jobs/`
+- [ ] Weiterleitungsziel für zwei alte Seiten, die im Plan fehlten: `/foundingmember-heidelberg/` (Vorschlag: `/leistungen/standort-heidelberg/`) und `/beratungsgespraech-ernaehrungsberatung/` (Vorschlag: `/beratung-uebersicht/`)
+- [ ] Jobs (Manuel): Sind beide Stellen noch offen? Ist training@crossfit-peakvitality.de für Coach-Bewerbungen noch richtig? (Auf der alten Seite ging der Button an therapie@peakvitality.de)
+- [ ] Blutbild-Artikel (Manuel): Wird die dort beschriebene präventivmedizinische Beratung noch angeboten?
+- [ ] Kreatin- und Protein-Guide (Manuel): waren bisher nur nach Newsletter-Anmeldung erhältlich, sind jetzt frei lesbar. Gesundheitsaussagen im Kreatin-Guide (Parkinson, Alzheimer) und im Sauna-Artikel prüfen. Titelbilder und Autor fehlen
+- [ ] Drei Grafiken fehlen schon auf der alten Seite: zwei Schmerzskalen, eine CrossFit-Ablaufgrafik. Nachliefern, falls noch vorhanden
 - [ ] Zuständigkeit je Suchanfrage: Leistungsseite oder Stadtseite (vor allem Physiotherapie)
