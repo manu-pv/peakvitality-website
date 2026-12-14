@@ -123,6 +123,7 @@ Die gesamte Website richtet sich an genau einen Kunden-Avatar. Der Steckbrief st
 - Die Ads-Funnel-Seiten behalten ihren direkten Calendly-Kalender ohne Vorauswahl, weil der Standort dort schon feststeht. Sie nutzen die eigenen Meta-Kalender, damit Leads aus Meta Ads getrennt erfasst werden:
   - `/beratungsgespraech-fitness/` → `https://calendly.com/peak-vitality/unverbindliches-beratungsgesprach-mannheim-meta`
   - `/beratungsgespraech-fitness-heidelberg/` → `https://calendly.com/peak-vitality/unverbindliches-beratungsgesprach-heidelberg-klon`
+  - `/fitness-check-mannheim/` → `https://calendly.com/peak-vitality/fitness-check-mannheim` (kostenloser Fitness-Check, ca. 45 Minuten, nur Mannheim)
   - Die Meta-Kalender nirgends sonst auf der Website verwenden.
 - Weiterleitung nach der Buchung, eingestellt in Calendly (Manuel, 14.12.2026): Die beiden normalen Beratungskalender leiten auf `/danke/`, alle Kalender für Meta Ads (Mannheim Meta, Heidelberg Meta, Fitness-Check Mannheim) auf `/danke-m/`.
 - Ein gebuchter Termin ist erst nach dem Anruf vom Team bestätigt. Das steht auf `/danke/`, `/danke-m/` und `/danke-empfehlung/` (Manuel, 14.12.2026).

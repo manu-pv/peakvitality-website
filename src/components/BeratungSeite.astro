@@ -1,6 +1,8 @@
 ---
 // Funnel-Seite mit festem Standort und direktem Kalender
-// (Meta Ads, Beratungsgespräch Heidelberg, Empfehlungen).
+// (Meta Ads, Beratungsgespräch Heidelberg, Empfehlungen, Fitness-Check).
+// Weitere Abschnitte: slot "nach-termin" vor den Bewertungen, Standard-slot danach.
+import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import FunnelLayout from '../layouts/FunnelLayout.astro';
 import Kalender from './Kalender.astro';
@@ -17,15 +19,32 @@ interface Props {
   ueberschrift: string;
   text: string;
   /** Stichpunkte unter dem Einleitungstext */
-  punkte: string[];
+  punkte?: string[];
   /** Hinweis direkt über dem Kalender */
   kalenderHinweis?: string;
+  /** Worum es geht, für den Titel des Kalenders */
+  termin?: string;
+  /** Zeile unter dem Button */
+  info?: string;
+  heroBild?: ImageMetadata;
 }
 
-const { title, description, standort, kalender, ueberschrift, text, punkte, kalenderHinweis } = Astro.props;
+const {
+  title,
+  description,
+  standort,
+  kalender,
+  ueberschrift,
+  text,
+  punkte = [],
+  kalenderHinweis,
+  termin = 'Beratungsgespräch',
+  info = site.cta.info,
+  heroBild,
+} = Astro.props;
 const s = standorte[standort];
 const stimmen = bewertungen.filter((b) => b.standort === s.name).slice(0, 3);
-const bild = { mannheim: bildMannheim, heidelberg: bildHeidelberg }[standort];
+const bild = heroBild ?? { mannheim: bildMannheim, heidelberg: bildHeidelberg }[standort];
 const h2 = 'text-2xl leading-tight font-extrabold text-black sm:text-[32px]';
 ---
 
@@ -45,23 +64,25 @@ const h2 = 'text-2xl leading-tight font-extrabold text-black sm:text-[32px]';
       <p class="mb-4 text-xs font-semibold tracking-[0.16em] text-eisblau uppercase">Peak Vitality {s.name}</p>
       <h1 class="text-[32px] leading-[1.08] font-extrabold uppercase sm:text-5xl">{ueberschrift}</h1>
       <p class="mt-5 text-lg">{text}</p>
-      <ul class="mt-6 space-y-3">
-        {
-          punkte.map((p) => (
-            <li class="flex gap-3">
-              <span class="mt-[0.7em] h-0.5 w-4 shrink-0 bg-tuerkis" aria-hidden="true" />
-              {p}
-            </li>
-          ))
-        }
-      </ul>
+      {
+        punkte.length > 0 && (
+          <ul class="mt-6 space-y-3">
+            {punkte.map((p) => (
+              <li class="flex gap-3">
+                <span class="mt-[0.7em] h-0.5 w-4 shrink-0 bg-tuerkis" aria-hidden="true" />
+                {p}
+              </li>
+            ))}
+          </ul>
+        )
+      }
       <a
         href="#termin"
         class="mt-8 inline-block rounded-[2px] bg-tuerkis px-7 py-[18px] text-sm font-bold tracking-[0.08em] text-black uppercase transition hover:bg-white"
       >
         {site.cta.text}
       </a>
-      <p class="mt-4 text-sm">{site.cta.info}</p>
+      <p class="mt-4 text-sm">{info}</p>
       <p class="mt-2 flex items-center gap-2.5 text-sm">
         <span class="tracking-[0.1em] text-tuerkis" aria-hidden="true">★★★★★</span>
         <span><strong>{googleBewertungenGesamt}</strong> Google-Bewertungen</span>
@@ -69,13 +90,15 @@ const h2 = 'text-2xl leading-tight font-extrabold text-black sm:text-[32px]';
     </div>
   </section>
 
-  <section id="termin" class="mx-auto max-w-3xl scroll-mt-4 px-4 py-12 sm:py-16" data-funnel-termin data-standort={standort} data-url={kalender}>
+  <section id="termin" class="mx-auto max-w-3xl scroll-mt-4 px-4 py-12 sm:py-16" data-funnel-termin data-standort={standort} data-url={kalender} data-termin={termin}>
     <h2 class={h2}>Such Dir einen Termin aus</h2>
     <p class="mt-3 mb-6">
       {[`Wir treffen uns bei Peak Vitality ${s.name}, ${s.strasse}, ${s.plz} ${s.ort}.`, kalenderHinweis].filter(Boolean).join(' ')}
     </p>
     <Kalender url={kalender} />
   </section>
+
+  <slot name="nach-termin" />
 
   <section class="bg-eisblau">
     <div class="mx-auto max-w-3xl px-4 py-12 sm:py-16">
@@ -99,6 +122,8 @@ const h2 = 'text-2xl leading-tight font-extrabold text-black sm:text-[32px]';
       </p>
     </div>
   </section>
+
+  <slot />
 </FunnelLayout>
 
 <script>
@@ -118,6 +143,6 @@ const h2 = 'text-2xl leading-tight font-extrabold text-black sm:text-[32px]';
     });
 
   const setze = verbindeKalender(box, melde);
-  setze(mitKampagne(box.dataset.url!), `Termine für Dein Beratungsgespräch in ${standorte[standort].name}`);
+  setze(mitKampagne(box.dataset.url!), `Termine: ${box.dataset.termin} in ${standorte[standort].name}`);
   melde('terminweg_ziel_angezeigt', { terminweg_ziel: 'calendly' });
 </script>

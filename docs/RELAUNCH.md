@@ -69,6 +69,7 @@ Diese Seiten werden von Meta Ads, Newslettern und Empfehlungslinks angesteuert. 
 | `/beratungsgespraech-fitness/` | Meta Ads Mannheim: Beratungsgespräch buchen |
 | `/beratungsgespraech-fitness-heidelberg/` | Meta Ads Heidelberg |
 | `/beratungsgespraech-heidelberg/` | Beratungsgespräch Heidelberg |
+| `/fitness-check-mannheim/` | Neu: Meta Ads Mannheim, kostenloser Fitness-Check |
 | `/empfehlung/` | Empfehlung Mannheim |
 | `/empfehlung-heidelberg/` | Empfehlung Heidelberg |
 | `/empfehlung-standort/` | Empfehlung: Standortauswahl |
@@ -228,7 +229,8 @@ Vergleichswert für die Wochen nach dem Go-live. Quelle: Export von Manuel, Such
 - [ ] Google Ads: Die Conversion "Physio-Formular senden" hängt am alten WordPress-Formular und löst auf der neuen Seite nicht aus. Bis zur rechtlichen Prüfung so lassen. Für Kontaktanfragen bei Bedarf eine eigene Conversion auf `/danke-kontakt/` anlegen
 - [ ] Rechtliche Prüfung Tracking (zurückgestellt, Manuel, 14.12.): GA4 sieht auch die Adressen der Physio-Seiten
 - [ ] GTM-Entwurf erst zum Go-live veröffentlichen (Manuel), weil die alte Seite denselben Container nutzt
-- [ ] Fitness-Check Mannheim auf die Website holen (Entscheidung Manuel, 14.12.). Vorlage ist eine Lovable-Landingpage, Kalender `https://calendly.com/peak-vitality/fitness-check-mannheim`. TODO Manuel: Adresse der Landingpage
+- [x] Fitness-Check Mannheim als `/fitness-check-mannheim/` gebaut (14.12.), Vorlage `https://ma.peakvitality.de/fitness-check` (Lovable)
+- [ ] Nach dem Go-live (Manuel): Ziel-URL der Fitness-Check-Anzeigen auf `/fitness-check-mannheim/` umstellen. Die Lovable-Seite bleibt bis dahin online, der DNS-Eintrag für `ma.peakvitality.de` bleibt unverändert
 - [ ] Liste der Ab-Preise je Leistung von Manuel bestätigen lassen
 - [x] `/leistungen/medical/` leitet auf die Startseite (20.11.)
 - [ ] Zuständigkeit je Suchanfrage: Leistungsseite oder Stadtseite (vor allem Physiotherapie)

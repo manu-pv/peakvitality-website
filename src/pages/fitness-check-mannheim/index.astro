@@ -1,0 +1,174 @@
+---
+// Kostenloser Fitness-Check Mannheim (Meta Ads), noindex.
+// Vorlage: Lovable-Landingpage https://ma.peakvitality.de/fitness-check (14.12.2026)
+import { Image } from 'astro:assets';
+import BeratungSeite from '../../components/BeratungSeite.astro';
+import { fitnessCheck, site, standorte } from '../../data/site';
+import heroBild from '../../assets/images/mannheim/hoch/mannheim-training-skierg-bikeerg.jpg';
+import highFive from '../../assets/images/mannheim/hoch/mannheim-high-five-training.jpg';
+import patrick from '../../assets/images/mannheim/team/patrick.jpg';
+import matze from '../../assets/images/mannheim/team/matze.jpg';
+import manu from '../../assets/images/mannheim/team/manu.jpg';
+
+const s = standorte.mannheim;
+
+const ablauf = [
+  {
+    titel: 'Fitness-Test mit Polar und Messung der Griffkraft',
+    text: 'Wir messen in wenigen Minuten, wo Du gerade stehst.',
+  },
+  {
+    titel: 'Auswertung und persönliche Empfehlung',
+    text: 'Wir besprechen Dein Ergebnis und was es für Deine Ziele bedeutet.',
+  },
+  {
+    titel: 'Dein Weg',
+    text: 'Wir zeigen Dir, wie unser 8-Wochen-Programm funktioniert und ob es zu Dir passt.',
+  },
+];
+
+const vorteile = [
+  'Kleine Gruppen zu festen Zeiten, die Du flexibel wählst',
+  'Unsere Coaches begleiten Dich in jedem Training',
+  'Eine motivierte Community, die Dich mitzieht',
+];
+
+const team = [
+  { name: 'Patrick', bild: patrick },
+  { name: 'Matze', bild: matze },
+  { name: 'Manu', bild: manu },
+];
+
+const fragen = [
+  {
+    frage: 'Ist das Training auch für Anfänger geeignet?',
+    antwort:
+      'Ja. Jedes Workout lässt sich an Dein aktuelles Fitnessniveau anpassen. Unsere Coaches begleiten Dich und achten auf eine sichere Ausführung.',
+  },
+  {
+    frage: 'Bin ich überhaupt fit genug?',
+    antwort:
+      'Ja. Die Frage hören wir oft, und die meisten starten genau an diesem Punkt. Fitness ist bei uns keine Voraussetzung, sondern das Ergebnis eines sinnvollen Plans.',
+  },
+  {
+    frage: 'Was passiert im Fitness-Check?',
+    antwort: 'Wir machen gemeinsam den Fitness-Test mit Polar und finden heraus, wo Du gerade körperlich stehst.',
+  },
+  { frage: 'Was muss ich mitbringen?', antwort: 'Nichts. Komm einfach so, wie Du bist.' },
+  {
+    frage: 'Wo findet der Fitness-Check statt?',
+    antwort: `Bei Peak Vitality in der ${s.strasse}, ${s.plz} ${s.ort}. Deinen Termin wählst Du direkt über den Kalender.`,
+  },
+  { frage: 'Wo kann ich parken?', antwort: 'Parkplätze gibt es direkt bei uns auf dem Gelände.' },
+];
+
+const abschnitt = 'mx-auto max-w-3xl px-4 py-12 sm:py-16';
+const h2 = 'text-2xl leading-tight font-extrabold sm:text-[32px]';
+const knopf =
+  'inline-block rounded-[2px] bg-tuerkis px-7 py-[18px] text-sm font-bold tracking-[0.08em] text-black uppercase transition';
+---
+
+<BeratungSeite
+  title="Kostenloser Fitness-Check in Mannheim | Peak Vitality"
+  description="Buche Deinen kostenlosen Fitness-Check bei Peak Vitality Mannheim. Test, persönliche Auswertung und Dein nächster Schritt in ca. 45 Minuten."
+  standort="mannheim"
+  kalender={fitnessCheck.kalender}
+  termin="Fitness-Check"
+  info={fitnessCheck.info}
+  heroBild={heroBild}
+  ueberschrift="Fast geschafft. Jetzt fehlt nur noch Dein Termin."
+  text="Buch Dir direkt Deinen kostenlosen Fitness-Check in Mannheim. Du musst nicht fit sein, um anzufangen."
+>
+  <Fragment slot="nach-termin">
+    <section class="bg-black text-white">
+      <div class={abschnitt}>
+        <h2 class={h2}>Was Dich beim Fitness-Check erwartet</h2>
+        <ol class="mt-8">
+          {
+            ablauf.map((a, i) => (
+              <li class="flex gap-5 border-t border-anthrazit py-6 last:border-b">
+                <span class="min-w-12 text-[32px] leading-none font-extrabold text-tuerkis" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3 class="text-lg font-bold">{a.titel}</h3>
+                  <p class="mt-1 text-lichtgrau">{a.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <a href="#termin" class={`${knopf} mt-10 hover:bg-white`}>{site.cta.text}</a>
+        <p class="mt-4 text-sm text-lichtgrau">{fitnessCheck.info}</p>
+      </div>
+    </section>
+
+    <section class={`${abschnitt} grid items-center gap-8 sm:grid-cols-2`}>
+      <Image
+        src={highFive}
+        alt="Mitglieder geben sich beim Training in Mannheim ein High-Five"
+        widths={[400, 800]}
+        sizes="(min-width: 640px) 370px, 100vw"
+        class="aspect-4/5 w-full object-cover"
+      />
+      <div>
+        <h2 class={`${h2} text-black`}>Training, das wirklich zu Dir passt</h2>
+        <ul class="mt-6 space-y-3">
+          {
+            vorteile.map((v) => (
+              <li class="flex gap-3">
+                <span class="mt-[0.7em] h-0.5 w-4 shrink-0 bg-tuerkis" aria-hidden="true" />
+                {v}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+  </Fragment>
+
+  <section class={abschnitt}>
+    <h2 class={`${h2} text-black`}>Dein Trainerteam</h2>
+    <p class="mt-3">Unsere Coaches begleiten Dich in jedem Training.</p>
+    <ul class="mt-8 grid grid-cols-3 gap-3 sm:gap-5">
+      {
+        team.map((t) => (
+          <li>
+            <Image
+              src={t.bild}
+              alt={`${t.name}, Co-Founder und Coach bei Peak Vitality`}
+              widths={[240, 480]}
+              sizes="(min-width: 640px) 240px, 33vw"
+              class="aspect-4/5 w-full object-cover object-top"
+            />
+            <h3 class="mt-3 font-bold text-black">{t.name}</h3>
+            <p class="text-sm">Co-Founder &amp; Coach</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="border-t border-lichtgrau">
+    <div class={abschnitt}>
+      <h2 class={`${h2} text-black`}>Häufige Fragen</h2>
+      <div class="mt-8 space-y-7">
+        {
+          fragen.map((f) => (
+            <div>
+              <h3 class="text-lg font-bold text-black">{f.frage}</h3>
+              <p class="mt-1">{f.antwort}</p>
+            </div>
+          ))
+        }
+      </div>
+      <a href="#termin" class={`${knopf} mt-10 hover:bg-black hover:text-white`}>{site.cta.text}</a>
+      <p class="mt-4 text-sm">
+        {fitnessCheck.info} ·{' '}
+        <a href={s.googleMaps} target="_blank" rel="noopener" class="underline underline-offset-2">
+          Anfahrt<span class="sr-only"> (öffnet Google Maps)</span>
+        </a>
+      </p>
+    </div>
+  </section>
+</BeratungSeite>

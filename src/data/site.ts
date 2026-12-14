@@ -105,6 +105,13 @@ export const metaKalender = {
   heidelberg: 'https://calendly.com/peak-vitality/unverbindliches-beratungsgesprach-heidelberg-klon',
 } as const;
 
+// Kostenloser Fitness-Check, nur Mannheim, für Meta Ads (Manuel, 14.12.2026).
+// Dauert ca. 45 Minuten, anders als das Beratungsgespräch.
+export const fitnessCheck = {
+  kalender: 'https://calendly.com/peak-vitality/fitness-check-mannheim',
+  info: 'Kostenloser Fitness-Check · ca. 45 Minuten',
+} as const;
+
 /** Ziel nach der Auswahl im Terminweg. Physiotherapie geht ins Formular. */
 export function terminZiel(standort: StandortKey, interesse: InteresseKey): string {
   if (interesse === 'physiotherapie') {
@@ -166,6 +173,7 @@ export const noindexPfade = [
   '/beratungsgespraech-fitness/',
   '/beratungsgespraech-fitness-heidelberg/',
   '/beratungsgespraech-heidelberg/',
+  '/fitness-check-mannheim/',
   '/empfehlung/',
   '/empfehlung-heidelberg/',
   '/empfehlung-standort/',
