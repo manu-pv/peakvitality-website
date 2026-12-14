@@ -50,6 +50,9 @@ export function pruefe(typ: FormularTyp, d: FormData): Ergebnis {
   if (!geb || isNaN(geb.getTime()) || geb > new Date() || geb.getUTCFullYear() < 1900)
     return { ok: false, fehler: 'geburtsdatum' };
   if (!(standort in standortOptionen)) return { ok: false, fehler: 'standort' };
+  // Freiwillige Angabe
+  const wunschtermine = feld(d, 'wunschtermine');
+  if (wunschtermine.length > 500) return { ok: false, fehler: 'wunschtermine' };
 
   const ort = standortOptionen[standort];
   const gebDe = geburtsdatum.split('-').reverse().join('.');
@@ -57,7 +60,7 @@ export function pruefe(typ: FormularTyp, d: FormData): Ergebnis {
     ok: true,
     betreff: `Physiotherapie-Terminanfrage ${ort}: ${name}`,
     antwortAn: email,
-    text: `Neue Terminanfrage Physiotherapie über peakvitality.de\n\nStandort: ${ort}\nName: ${name}\nE-Mail: ${email}\nTelefon: ${telefon}\nGeburtsdatum: ${gebDe}\n`,
+    text: `Neue Terminanfrage Physiotherapie über peakvitality.de\n\nStandort: ${ort}\nName: ${name}\nE-Mail: ${email}\nTelefon: ${telefon}\nGeburtsdatum: ${gebDe}\n\nWunschtermine:\n${wunschtermine || 'keine Angabe'}\n`,
   };
 }
 

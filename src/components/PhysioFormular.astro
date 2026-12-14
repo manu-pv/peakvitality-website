@@ -43,6 +43,18 @@ const heute = new Date().toISOString().slice(0, 10);
     <label for={`${id}-geburtsdatum`} class={label}>Geburtsdatum</label>
     <input id={`${id}-geburtsdatum`} name="geburtsdatum" type="date" required min="1900-01-01" max={heute} autocomplete="bday" class={feld} />
   </div>
+  <div>
+    <label for={`${id}-wunschtermine`} class={label}>
+      Wunschtermine <span class="font-normal tracking-normal normal-case">(freiwillig)</span>
+    </label>
+    <textarea
+      id={`${id}-wunschtermine`}
+      name="wunschtermine"
+      rows="3"
+      maxlength="500"
+      placeholder="z. B. Dienstag vormittags oder Donnerstag nachmittags"
+      class={`${feld} placeholder:text-anthrazit/70`}></textarea>
+  </div>
   <FormularBasis typ="physio" />
   <div>
     <button

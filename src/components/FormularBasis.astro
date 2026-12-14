@@ -41,6 +41,7 @@ const zurueck = Astro.url.pathname;
     telefon: 'Bitte prüf Deine Telefonnummer.',
     geburtsdatum: 'Bitte gib Dein Geburtsdatum an.',
     standort: 'Bitte wähl einen Standort.',
+    wunschtermine: 'Bitte fass Deine Wunschtermine kürzer (höchstens 500 Zeichen).',
   };
   // Startzeit für den Spamschutz setzen
   document.querySelectorAll<HTMLInputElement>('[data-formular-zeit]').forEach((f) => (f.value = String(Date.now())));

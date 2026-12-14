@@ -96,7 +96,8 @@ Die gesamte Website richtet sich an genau einen Kunden-Avatar. Der Steckbrief st
 ## Formulare
 
 - Kontaktformular (Footer und `/kontakt/`): Felder Name, E-Mail, Nachricht. Versand an **hello@peakvitality.de**.
-- Physiotherapie-Formular (`/termin-physiotherapie/`): Felder Name, E-Mail, Telefon, Geburtsdatum, Standort (Mannheim/Heidelberg). Versand an **therapie@peakvitality.de**.
+- Physiotherapie-Formular (`/termin-physiotherapie/`): Felder Name, E-Mail, Telefon, Geburtsdatum, Standort (Mannheim/Heidelberg), Wunschtermine (freiwillig). Versand an **therapie@peakvitality.de**.
+- Antwortzeit auf Formularanfragen: innerhalb von 24 Stunden (Manuel, 14.12.2026). Steht so auf den Danke-Seiten.
 - Umsetzung: Astro-Endpoint auf Vercel, Spam-Schutz per Honeypot und serverseitiger Validierung (statt Rechenaufgabe), Versand per SMTP des bestehenden Mail-Postfachs. Zugangsdaten nur als Vercel-Umgebungsvariablen, nie im Repo. Alternative, falls Manuel das lieber will: Weiterleitung an einen Make-Webhook.
 - Nach dem Absenden auf die passende Danke-Seite weiterleiten (wichtig für Conversion-Tracking im GTM).
 - SMTP-Zugangsdaten stehen in Vercel als `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` (Namen von Manuel festgelegt, 11.12.2026).
