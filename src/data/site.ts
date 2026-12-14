@@ -38,6 +38,9 @@ export const tracking = {
     'https://cloud.ccm19.de/app.js?apiKey=3a0247c38e7b954e02dd046e9196f61e06d005b6ef214e2c&domain=6b1bee5fc054f860660ee0d5',
   gtmId: 'GTM-WQGNDRG3',
   gtmGruppe: 'google-tag-manager',
+  // Ebenso bei der Einbindung "Calendly". Sie darf dort nicht als technisch
+  // notwendig eingestuft sein, sonst lädt der Kalender ohne Einwilligung.
+  calendlyGruppe: 'calendly',
 };
 
 // Öffnungszeiten, gleich für beide Standorte (Manuel, 11.12.2026)
