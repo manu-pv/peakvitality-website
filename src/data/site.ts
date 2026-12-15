@@ -48,6 +48,10 @@ export const oeffnungszeiten = 'Mo bis Fr 6 bis 21 Uhr · Sa und So 8 bis 12 Uhr
 
 // Google-Bewertungen je Standort. Gesamtzahl wird berechnet.
 // Stand: 20.11.2026, aus CLAUDE.md.
+// Beide Standorte haben dieselbe Telefonnummer (Manuel, 15.12.2026)
+// TODO: Telefonnummer der Box (Manuel)
+const boxTelefon = null as string | null;
+
 export const standorte = {
   mannheim: {
     name: 'Mannheim',
@@ -55,9 +59,10 @@ export const standorte = {
     strasse: 'Rebhuhnstr. 17',
     plz: '68307',
     ort: 'Mannheim',
-    telefon: null as string | null, // TODO: Telefonnummer Mannheim
+    telefon: boxTelefon,
     oeffnungszeiten,
     googleBewertungen: 132,
+    googleSchnitt: null as number | null, // TODO: Google-Schnitt Mannheim (Manuel)
     // Google-Maps-Profil (CID aus der Karte auf der alten Website)
     googleMaps: 'https://www.google.com/maps?cid=9912543027534118555',
     stadtteil: 'Mannheim-Sandhofen',
@@ -68,9 +73,11 @@ export const standorte = {
     strasse: 'Henkel-Teroson-Strasse 30',
     plz: '69123',
     ort: 'Heidelberg',
-    telefon: null as string | null, // TODO: Telefonnummer Heidelberg
+    telefon: boxTelefon,
     oeffnungszeiten,
-    googleBewertungen: 57,
+    // Stand 15.12.2026 (Manuel)
+    googleBewertungen: 60,
+    googleSchnitt: 5.0 as number | null,
     googleMaps: 'https://www.google.com/maps?cid=6548496263146304598',
     stadtteil: 'Heidelberg',
   },

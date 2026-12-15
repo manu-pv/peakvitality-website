@@ -176,7 +176,7 @@ Rückmeldung eines Conversion-Experten zur alten Seite, mit Manuels Entscheidung
 |---|---|
 | Angebot mit Hero-Bild auf der Startseite kommunizieren | Hero-Text bleibt beim USP. Onramp (8 Wochen) wird in "So startest Du" erklärt und ist Einstieg auf den CrossFit-Seiten |
 | CTA-Button im Hero | Genau ein CTA: "Lass uns sprechen" |
-| Trust mit Bewertungen oben im Hero | "189 Google-Bewertungen" (beide Standorte zusammen) in der Infozeile im Hero |
+| Trust mit Bewertungen oben im Hero | "192 Google-Bewertungen" (beide Standorte zusammen, Stand 15.12.) in der Infozeile im Hero |
 | Klarer Weg zum Termin | Terminweg auf der eigenen Seite (Standort, Interesse, dann Calendly) |
 | SEO auf Stadt plus Leistung | Eigene Landingpages je Stadt (Abschnitt 1) |
 | FAQ für KI optimieren | FAQ-Blöcke je Seite, direkte Antworten, `FAQPage`-Schema, `llms.txt` |

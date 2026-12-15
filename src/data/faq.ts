@@ -157,7 +157,8 @@ export const faqStandortHeidelberg: Faq[] = [
   },
   {
     frage: 'Wo kann ich in Heidelberg parken?',
-    antwort: null, // TODO: Parken und Anfahrt mit Bus und Bahn (Manuel)
+    antwort:
+      'Direkt bei uns: Vor und neben der Halle gibt es viele Parkplätze. Du kannst auch gut mit dem Fahrrad kommen, und eine Bahn- und eine Bushaltestelle sind in der Nähe.',
   },
   {
     frage: 'Wie starte ich in Heidelberg?',

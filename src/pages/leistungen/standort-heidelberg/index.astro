@@ -14,6 +14,8 @@ import ringe from '../../../assets/images/heidelberg/quer/heidelberg-trainingsfl
 import sauna from '../../../assets/images/heidelberg/hoch/heidelberg-sauna-blick-halle.jpg';
 import glasdach from '../../../assets/images/heidelberg/quer/heidelberg-community-area-glasdach.jpg';
 import mooswand from '../../../assets/images/heidelberg/quer/heidelberg-community-area-mooswand.jpg';
+import manu from '../../../assets/images/mannheim/team/manu.jpg';
+import patrick from '../../../assets/images/mannheim/team/patrick.jpg';
 
 const s = standorte.heidelberg;
 const ctaHref = `${site.cta.href}?standort=heidelberg`;
@@ -37,7 +39,16 @@ const galerie = [
   { src: glasdach, alt: 'Community Area in Heidelberg unter dem Glasdach', titel: 'Community Area' },
 ];
 
-// TODO: aggregateRating ergänzen, sobald Manuel den Google-Schnitt für Heidelberg nennt
+// Coaches in Heidelberg (Manuel, 15.12.2026). TODO: Porträts von Fee und Chris
+const coaches = [
+  { name: 'Fee', rolle: 'Coach', bild: null },
+  { name: 'Chris', rolle: 'Coach', bild: null },
+  { name: 'Manuel', rolle: 'Coach und Gesellschafter', bild: manu },
+  { name: 'Patrick', rolle: 'Coach, ab und zu in Heidelberg', bild: patrick },
+];
+const aushilfen = ['Tanita', 'Sven', 'Klaus', 'Vivi', 'Luana', 'Vivien'];
+const aufzaehlung = (t: string[]) => `${t.slice(0, -1).join(', ')} und ${t.at(-1)}`;
+
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'ExerciseGym',
@@ -56,6 +67,14 @@ const schema = {
     { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '06:00', closes: '21:00' },
     { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Saturday', 'Sunday'], opens: '08:00', closes: '12:00' },
   ],
+  ...(s.googleSchnitt && {
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: s.googleSchnitt.toFixed(1),
+      reviewCount: s.googleBewertungen,
+      bestRating: '5',
+    },
+  }),
 };
 
 const eyebrow = 'mb-4 text-xs font-semibold tracking-[0.16em] uppercase';
@@ -189,7 +208,37 @@ const todo = 'text-cyanblau';
     <div class="mx-auto max-w-[1240px]">
       <p class={`${eyebrow} text-cyanblau`}>Team</p>
       <h2 class={`${h2} text-black`}>Deine Coaches in Heidelberg</h2>
-      <p class={`mt-6 text-lg ${todo}`}>TODO: Welche Coaches sind in Heidelberg? Namen, Rolle und Porträtfotos (Manuel)</p>
+      <p class="mt-6 max-w-[640px] text-lg">
+        Fee und Chris sind fest angestellt und coachen die meisten Kurse in Heidelberg. Dazu coachen Manuel und ab und zu
+        Patrick.
+      </p>
+      <ul class="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-8">
+        {
+          coaches.map((c) => (
+            <li>
+              {c.bild ? (
+                <Image
+                  src={c.bild}
+                  alt={`${c.name}, ${c.rolle.split(',')[0]} bei Peak Vitality`}
+                  widths={[320, 480, 640]}
+                  sizes="(min-width: 1024px) 300px, 50vw"
+                  class="aspect-4/5 w-full object-cover object-top"
+                />
+              ) : (
+                <div class="flex aspect-4/5 w-full flex-col items-center justify-center bg-anthrazit p-4 text-center">
+                  <span class="text-6xl font-extrabold text-tuerkis" aria-hidden="true">{c.name[0]}</span>
+                  <span class="mt-3 text-xs text-lichtgrau">TODO: Porträt {c.name}</span>
+                </div>
+              )}
+              <h3 class="mt-4 text-[22px] font-bold text-black">{c.name}</h3>
+              <p class="mt-1">{c.rolle}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-10 max-w-[760px] text-lg">
+        Dazu kommen {aufzaehlung(aushilfen)}, die als Aushilfen Kurse übernehmen.
+      </p>
       <p class="mt-6 text-lg">
         In der Physiotherapie behandelt Dich Lars, Sportphysiotherapeut:
         <a href="/physiotherapie-heidelberg/" class={link}>Physiotherapie Heidelberg</a>.
@@ -232,10 +281,23 @@ const todo = 'text-cyanblau';
       <p class={`${eyebrow} text-cyanblau`}>Anfahrt</p>
       <h2 class={`${h2} text-black`}>So kommst Du zu uns</h2>
       <p class="mt-6 max-w-[640px] text-lg">
-        {s.strasse}, {s.plz} {s.ort}.
+        {s.strasse}, {s.plz} {s.ort}.{' '}
         <a href={s.googleMaps} target="_blank" rel="noopener" class={link}>Route in Google Maps<span class="sr-only"> (öffnet Google Maps)</span></a>
       </p>
-      <p class={`mt-4 text-lg ${todo}`}>TODO: Parken, Bus und Bahn, Fahrrad (Manuel)</p>
+      <ul class="mt-8 grid gap-6 sm:grid-cols-3">
+        <li class="border-t-4 border-tuerkis bg-eisblau p-6">
+          <h3 class="text-lg font-bold text-black">Mit dem Auto</h3>
+          <p class="mt-2">Parkplätze gibt es reichlich, direkt vor und neben der Halle.</p>
+        </li>
+        <li class="border-t-4 border-tuerkis bg-eisblau p-6">
+          <h3 class="text-lg font-bold text-black">Mit dem Fahrrad</h3>
+          <p class="mt-2">Mit dem Rad kommst Du gut zu uns.</p>
+        </li>
+        <li class="border-t-4 border-tuerkis bg-eisblau p-6">
+          <h3 class="text-lg font-bold text-black">Mit Bus und Bahn</h3>
+          <p class="mt-2">Eine Bahn- und eine Bushaltestelle sind in der Nähe.</p>
+        </li>
+      </ul>
     </div>
   </section>
 
