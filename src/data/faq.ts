@@ -128,3 +128,40 @@ export const faqPreise: Faq[] = [
       'Ja, das Beratungsgespräch ist kostenlos und dauert 30 Minuten. Wir sprechen über Deine Ziele und darüber, welche Mitgliedschaft zu Dir passt.',
   },
 ];
+
+const hd = standorte.heidelberg;
+
+/** FAQ der Standortseite Heidelberg. null = Antwort fehlt noch (TODO Manuel) */
+export const faqStandortHeidelberg: Faq[] = [
+  {
+    frage: 'Wo ist Peak Vitality in Heidelberg?',
+    antwort: `In der ${hd.strasse}, ${hd.plz} ${hd.ort}. Trainingsfläche, Sauna, Community Area und die Praxis für Physiotherapie liegen dort unter einem Dach.`,
+  },
+  {
+    frage: 'Wann hat Peak Vitality Heidelberg geöffnet?',
+    antwort: `${hd.oeffnungszeiten.replace(' · ', ', ')}. Wann welche Kurse stattfinden, siehst Du im Kursplan.`,
+  },
+  {
+    frage: 'Muss ich fit sein, um in Heidelberg mit CrossFit anzufangen?',
+    antwort:
+      'Nein. Die meisten unserer Mitglieder starten ohne Erfahrung. Du beginnst mit dem Onramp, unserem 8-Wochen-Einstiegsprogramm, und lernst dort mit Deinem Coach die Grundlagen, parallel zum normalen Gruppentraining.',
+  },
+  {
+    frage: 'Welche Leistungen gibt es in Heidelberg?',
+    antwort:
+      'Dieselben wie in Mannheim: CrossFit mit Onramp als Einstieg, Personal Training, Physiotherapie, Leistungsdiagnostik, Stoffwechselanalyse, Ernährungsberatung und Regeneration mit Sauna und Eisbad.',
+  },
+  {
+    frage: 'Gelten in Heidelberg dieselben Preise wie in Mannheim?',
+    antwort: `Ja. Mitgliedschaften gibt es ${preise.liste[0].preis} ${preise.zeitraumMitgliedschaft} inkl. MwSt., an beiden Standorten.`,
+  },
+  {
+    frage: 'Wo kann ich in Heidelberg parken?',
+    antwort: null, // TODO: Parken und Anfahrt mit Bus und Bahn (Manuel)
+  },
+  {
+    frage: 'Wie starte ich in Heidelberg?',
+    antwort:
+      'Mit einem kostenlosen Beratungsgespräch vor Ort, 30 Minuten. Wir sprechen über Deine Ziele, zeigen Dir die Box und klären, wie Du am besten einsteigst.',
+  },
+];
