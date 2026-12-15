@@ -39,14 +39,26 @@ export const bewertungen: Bewertung[] = [
 ];
 
 // Bewertungen zum Preis-Leistungs-Verhältnis für die Preisseite (Manuel, 15.12.2026).
-// TODO: Standort beider Rezensionen von Manuel
+// Je zwei aus Mannheim und Heidelberg (Manuel, 15.12.2026)
 export const bewertungenPreis: Bewertung[] = [
   {
     name: 'Hasan Z.',
+    standort: 'Mannheim',
     text: 'Unfassbar schöne CrossFit Box mit Mega guten Coaches und einer sehr herzlichen Community!! […] Preis/Leistung ist einfach top […] Bin seit 6 Monaten hier und fühle mich einfach nur wohl !!',
   },
   {
     name: 'Anna Maria K.-W.',
+    standort: 'Mannheim',
     text: 'Die Coaches sind absolut kundenorientiert, gehen auf die individuellen Bedürfnisse ein […]. Die vielen Möglichkeiten die diese Crossfit Box bietet, sticht total raus und ist jeden einzelnen Cent wert. […] Absolute Herzensempfehlung!',
+  },
+  {
+    name: 'Naim S.',
+    standort: 'Heidelberg',
+    text: 'Preis-Leistungs-Verhältnis top! Tolle Coaches, die Kurse finden zu 100 % statt, Eisbad, Sauna, Open Gym, Klimaanlage und die beste Community – alles, was man sich wünschen kann!',
+  },
+  {
+    name: 'Diana G.',
+    standort: 'Heidelberg',
+    text: 'Eine hochqualitative CrossFit-Box wo man für Geld richtig etwas bekommt. Preis-Leistungs-Verhältnis ist hier bisher unschlagbar in Heidelberg. […] Alle Coaches sind äußerst kompetent und passen gut auf, dass die Bewegungen ordentlich ausgeführt werden.',
   },
 ];

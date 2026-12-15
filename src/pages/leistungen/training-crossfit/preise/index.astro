@@ -6,12 +6,12 @@ import LeistungHero from '../../../../components/LeistungHero.astro';
 import FaqBlock from '../../../../components/FaqBlock.astro';
 import { site, preise } from '../../../../data/site';
 import { faqPreise } from '../../../../data/faq';
-import { bewertungen, bewertungenPreis } from '../../../../data/bewertungen';
+import { bewertungenPreis } from '../../../../data/bewertungen';
 import heroBild from '../../../../assets/images/mannheim/hero/mannheim-trainingshalle-rigs-gegenlicht.jpg';
 
 const ctaHref = `${site.cta.href}?interesse=crossfit`;
-// Hasan und Anna Maria zum Preis, dazu Thorsten ("teuer, aber preiswert")
-const stimmen = [...bewertungenPreis, ...bewertungen.filter((b) => b.name === 'Thorsten G.')];
+// Vier Bewertungen zum Preis-Leistungs-Verhältnis, je zwei pro Standort
+const stimmen = bewertungenPreis;
 
 const eyebrow = 'mb-4 text-xs font-semibold tracking-[0.16em] uppercase';
 const h2 = 'text-[32px] leading-[1.08] font-extrabold sm:text-[40px] lg:text-5xl';
@@ -111,7 +111,7 @@ const h2 = 'text-[32px] leading-[1.08] font-extrabold sm:text-[40px] lg:text-5xl
     <div class="mx-auto max-w-[1240px]">
       <p class={`${eyebrow} text-tuerkis`}>Google-Bewertungen</p>
       <h2 class={h2}>Was unsere Mitglieder sagen</h2>
-      <ul class="mt-12 grid gap-10 lg:grid-cols-3 lg:gap-8">
+      <ul class="mt-12 grid gap-10 sm:grid-cols-2 lg:gap-x-16 lg:gap-y-12">
         {
           stimmen.map((bw) => (
             <li>
