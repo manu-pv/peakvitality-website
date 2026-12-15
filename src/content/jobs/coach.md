@@ -4,7 +4,7 @@ seitentitel: 'CrossFit Coach (m/w/d) in Mannheim und Heidelberg | Peak Vitality'
 beschreibung: 'Wir suchen CrossFit Coaches für unsere Boxen in Mannheim und Heidelberg, in Teilzeit oder als Aushilfe. Jetzt bewerben.'
 orte: [mannheim, heidelberg]
 umfang: 'Teilzeit oder Aushilfe'
-bewerbungAn: 'training@crossfit-peakvitality.de'
+bewerbungAn: 'hello@peakvitality.de'
 datum: 2025-12-01
 ---
 
@@ -26,6 +26,6 @@ Wir suchen engagierte und erfahrene Coaches für unsere Boxen in Mannheim und He
 
 ## So bewirbst Du Dich
 
-Hört sich das nach Deinem Traumjob an? Dann schick uns Deine Bewerbung an [training@crossfit-peakvitality.de](mailto:training@crossfit-peakvitality.de) und lass uns gemeinsam etwas bewegen!
+Hört sich das nach Deinem Traumjob an? Dann schick uns Deine Bewerbung an [hello@peakvitality.de](mailto:hello@peakvitality.de) und lass uns gemeinsam etwas bewegen!
 
 Wir können es kaum erwarten, Dich kennenzulernen!
