@@ -1,0 +1,21 @@
+---
+// Stadtseite Physiotherapie Mannheim. Zuständig für "physiotherapie mannheim"
+// und "physiotherapie mannheim sandhofen" (Entscheidung Manuel, 15.12.2026).
+import PhysioStadtSeite from '../../components/physio/PhysioStadtSeite.astro';
+import heroBild from '../../assets/images/mannheim/quer/mannheim-physiotherapie-behandlungsraum.jpg';
+import dachBild from '../../assets/images/mannheim/quer/mannheim-trainingshalle-uebersicht.jpg';
+---
+
+<PhysioStadtSeite
+  standort="mannheim"
+  title="Physiotherapie Mannheim-Sandhofen | Peak Vitality"
+  description="Physiotherapie in Mannheim-Sandhofen: Krankengymnastik, manuelle Therapie, Lymphdrainage und mehr. Für Kassen- und Privatpatienten."
+  heroText="Schmerzfrei zurück in Alltag und Sport. Daniel und Nico behandeln Dich in Sandhofen, im selben Haus wie unsere Box."
+  heroBild={heroBild}
+  heroBildAlt="Behandlungsraum der Physiotherapie in Mannheim"
+  intro="Unsere Physiotherapie in Mannheim liegt in Sandhofen, in der Rebhuhnstr. 17, im selben Gebäude wie unsere CrossFit Box. Wir behandeln Kassen- und Privatpatienten. Du brauchst ein Rezept, aber keine Mitgliedschaft. Samstags sind Termine nach Absprache möglich."
+  dachTitel="Von der Behandlung zurück ins Training"
+  dachText="In Mannheim liegen Praxis und Box unter einem Dach: Trainingsfläche auf zwei Etagen, Sauna und Eisbad. Mit der Trainingstherapie baust Du nach der Behandlung Kraft und Belastbarkeit gezielt wieder auf. Wenn Du so weit bist, kannst Du ins Gruppentraining wechseln, mit dem Onramp als Einstieg."
+  dachBild={dachBild}
+  dachBildAlt="Trainingshalle in Mannheim mit Rigs, Ringen und türkisem Licht"
+/>

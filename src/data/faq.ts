@@ -3,14 +3,38 @@
 // Regel: Die Antwort beginnt im ersten Satz mit der direkten Antwort.
 // antwort: null bedeutet, Manuel muss die Antwort noch liefern. Sie erscheint
 // dann als sichtbares TODO und fehlt im FAQPage-Schema.
-import { physio, standorte } from './site';
+import { physio, standorte, type StandortKey } from './site';
+import { behandlungenIn, therapeutenIn } from './physio';
 
 export type Faq = { frage: string; antwort: string | null };
 
-const zeitenText = (key: keyof typeof physio.praxen) =>
-  physio.praxen[key].zeiten
-    .map((z) => `${z.tag} ${z.hinweis ?? `${z.von} bis ${z.bis} Uhr`}`)
-    .join(', ');
+const zeitenText = (key: StandortKey) =>
+  physio.praxen[key].zeiten.map((z) => `${z.tag} ${z.hinweis ?? `${z.von} bis ${z.bis} Uhr`}`).join(', ');
+
+const aufzaehlung = (teile: string[]) =>
+  teile.length > 1 ? `${teile.slice(0, -1).join(', ')} und ${teile.at(-1)}` : (teile[0] ?? '');
+
+// Antworten von Manuel, 15.12.2026
+const physioAllgemein: Faq[] = [
+  {
+    frage: 'Brauche ich ein Rezept vom Arzt?',
+    antwort: 'Ja, für die Physiotherapie brauchst Du ein Rezept von Deiner Ärztin oder Deinem Arzt.',
+  },
+  {
+    frage: 'Werden Kassen- und Privatpatienten behandelt?',
+    antwort: 'Ja, wir behandeln Kassen- und Privatpatienten.',
+  },
+  {
+    frage: 'Muss ich Mitglied bei Peak Vitality sein, um zur Physiotherapie zu kommen?',
+    antwort: 'Nein, für die Physiotherapie brauchst Du keine Mitgliedschaft bei Peak Vitality.',
+  },
+];
+
+const physioTraining: Faq = {
+  frage: 'Kann ich nach der Physiotherapie bei Peak Vitality trainieren?',
+  antwort:
+    'Ja. Die Trainingstherapie gehört zu unseren Leistungen, und die Trainingsfläche liegt im selben Haus. Für den Einstieg ins Gruppentraining gibt es das Onramp, unser 8-Wochen-Einstiegsprogramm. Wie Du am besten startest, klären wir im kostenlosen Beratungsgespräch.',
+};
 
 export const faqPhysiotherapie: Faq[] = [
   {
@@ -30,12 +54,37 @@ export const faqPhysiotherapie: Faq[] = [
     frage: 'Wann hat die Physiotherapie geöffnet?',
     antwort: `Die Praxen haben eigene Zeiten. Mannheim: ${zeitenText('mannheim')}. Heidelberg: ${zeitenText('heidelberg')}.`,
   },
-  { frage: 'Brauche ich ein Rezept vom Arzt?', antwort: null },
-  { frage: 'Werden Kassen- und Privatpatienten behandelt?', antwort: null },
-  { frage: 'Muss ich Mitglied bei Peak Vitality sein, um zur Physiotherapie zu kommen?', antwort: null },
-  {
-    frage: 'Kann ich nach der Physiotherapie bei Peak Vitality trainieren?',
-    antwort:
-      'Ja. Die Trainingstherapie gehört zu unseren Leistungen, und die Trainingsfläche liegt im selben Haus. Für den Einstieg ins Gruppentraining gibt es das Onramp, unser 8-Wochen-Einstiegsprogramm. Wie Du am besten startest, klären wir im kostenlosen Beratungsgespräch.',
-  },
+  ...physioAllgemein,
+  physioTraining,
 ];
+
+/** FAQ der Stadtseiten /physiotherapie-mannheim/ und /physiotherapie-heidelberg/ */
+export function faqPhysioStadt(key: StandortKey): Faq[] {
+  const s = standorte[key];
+  const team = therapeutenIn(key);
+  const behandlungen = behandlungenIn(key).map((b) => b.titel);
+  const ohne = key === 'heidelberg' ? ' Krankengymnastik bei Erkrankungen des zentralen Nervensystems (KG-ZNS PNF) gibt es nur in unserer Praxis in Mannheim.' : '';
+  return [
+    {
+      frage: `Wo ist die Physiotherapie in ${s.name}?`,
+      antwort: `In der ${s.strasse}, ${s.plz} ${s.ort}${key === 'mannheim' ? ' (Sandhofen)' : ''}. Die Praxis liegt im selben Gebäude wie unsere Trainingsfläche.`,
+    },
+    {
+      frage: `Wann hat die Praxis in ${s.name} geöffnet?`,
+      antwort: `${zeitenText(key)}.`,
+    },
+    {
+      frage: `Wer behandelt mich in ${s.name}?`,
+      antwort: `${aufzaehlung(team.map((t) => `${t.name} (${t.rolle})`))}.`,
+    },
+    {
+      frage: `Welche Behandlungen gibt es in ${s.name}?`,
+      antwort: `${aufzaehlung(behandlungen)}.${ohne}`,
+    },
+    {
+      frage: 'Wie bekomme ich einen Termin?',
+      antwort: `Am schnellsten über unser Formular für einen Behandlungstermin in ${s.name}. Wir melden uns innerhalb von 24 Stunden bei Dir. Du kannst auch anrufen oder per WhatsApp schreiben (${physio.telefon}) oder eine E-Mail an ${physio.email} schicken.`,
+    },
+    ...physioAllgemein,
+  ];
+}

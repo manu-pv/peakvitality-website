@@ -1,0 +1,40 @@
+---
+// Adresse und Öffnungszeiten einer Physio-Praxis
+import { physio, standorte, type StandortKey } from '../../data/site';
+
+interface Props {
+  standort: StandortKey;
+  /** Link zur Stadtseite der Praxis (auf der Übersicht) */
+  seite?: string;
+}
+const { standort, seite } = Astro.props;
+const p = physio.praxen[standort];
+const s = standorte[standort];
+const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-offset-4 hover:decoration-current';
+---
+
+<div class="bg-white p-8 lg:p-10">
+  <h3 class="text-2xl font-extrabold text-black">{p.name}</h3>
+  <p class="mt-3">
+    {s.strasse}
+    <br />
+    {s.plz} {s.ort}
+  </p>
+  <h4 class="mt-6 text-xs font-bold tracking-[0.16em] text-black uppercase">Öffnungszeiten</h4>
+  <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5">
+    {
+      p.zeiten.map((z) => (
+        <>
+          <dt>{z.tag}</dt>
+          <dd>{z.hinweis ?? `${z.von?.replace(/^0/, '')} bis ${z.bis} Uhr`}</dd>
+        </>
+      ))
+    }
+  </dl>
+  <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px] tracking-[0.06em] uppercase">
+    {seite && <a href={seite} class={link}>Mehr zur Praxis {s.name} →</a>}
+    <a href={p.googleMaps} target="_blank" rel="noopener" class={link}>
+      Route in Google Maps ↗<span class="sr-only"> (öffnet Google Maps)</span>
+    </a>
+  </p>
+</div>

@@ -242,4 +242,7 @@ Vergleichswert für die Wochen nach dem Go-live. Quelle: Export von Manuel, Such
 - [x] Kreatin- und Protein-Guide frei lesbar, Autor Patrick Stratmann, Titelbilder aus den finalen Fotos (Manuel, 15.12.)
 - [ ] Gesundheitsaussagen im Kreatin-Guide (Parkinson, Alzheimer) und im Sauna-Artikel prüfen (Manuel)
 - [ ] Drei Grafiken fehlen schon auf der alten Seite: zwei Schmerzskalen, eine CrossFit-Ablaufgrafik. Aufgabe in Notion (Team-Aufgaben, KW 51)
-- [ ] Zuständigkeit je Suchanfrage: Leistungsseite oder Stadtseite (vor allem Physiotherapie)
+- [x] Physiotherapie aufgeteilt (Manuel, 15.12.): `/physiotherapie-mannheim/` (Daniel, Nico) und `/physiotherapie-heidelberg/` (Lars) sind für die Suchanfragen mit Stadt zuständig. `/leistungen/physiotherapie/` bleibt mit vollem Inhalt als Übersicht und verlinkt auf beide. Nach dem Go-live in der Search Console beobachten, ob die Klicks der Übersicht auf die Stadtseiten übergehen
+- [x] FAQ Physiotherapie: Rezept nötig, Kasse und privat, keine Mitgliedschaft nötig (Manuel, 15.12.)
+- [ ] Foto der Physio-Praxis Heidelberg (Hero von `/physiotherapie-heidelberg/` zeigt bis dahin die Community Area)
+- [ ] Zuständigkeit je Suchanfrage für CrossFit und Personal Training (Leistungsseite oder Stadtseite)

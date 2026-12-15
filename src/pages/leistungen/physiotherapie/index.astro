@@ -7,35 +7,19 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import LeistungHero from '../../../components/LeistungHero.astro';
 import FaqBlock from '../../../components/FaqBlock.astro';
 import ArtikelKarte from '../../../components/ArtikelKarte.astro';
+import Behandlungen from '../../../components/physio/Behandlungen.astro';
+import Therapeuten from '../../../components/physio/Therapeuten.astro';
+import PraxisKarte from '../../../components/physio/PraxisKarte.astro';
 import { site, standorte, physio, type StandortKey } from '../../../data/site';
+import { behandlungen, therapeuten } from '../../../data/physio';
 import { faqPhysiotherapie } from '../../../data/faq';
 import { alleArtikel } from '../../../lib/blog';
 
 import heroBild from '../../../assets/images/mannheim/quer/mannheim-physiotherapie-behandlungsraum.jpg';
 import anatomieBild from '../../../assets/images/mannheim/quer/mannheim-physiotherapie-anatomie-wand.jpg';
-import lars from '../../../assets/images/team/physio/lars.jpg';
-import daniel from '../../../assets/images/team/physio/daniel.jpg';
-import nico from '../../../assets/images/team/physio/nico.jpg';
 
 // Terminweg mit vorausgewähltem Interesse Physiotherapie
 const ctaHref = `${site.cta.href}?interesse=physiotherapie`;
-
-// Leistungen der alten Seite. Die Kurzbeschreibungen erklären die Begriffe.
-const behandlungen = [
-  { titel: 'Krankengymnastik', text: 'Aktive Übungen und Behandlung für mehr Kraft, Beweglichkeit und Koordination.' },
-  {
-    titel: 'Manuelle Lymphdrainage',
-    text: 'Sanfte Grifftechnik, die den Abfluss der Lymphe fördert, zum Beispiel bei Schwellungen nach Verletzungen oder Operationen.',
-  },
-  { titel: 'Manuelle Therapie', text: 'Gezielte Handgriffe an Gelenken, Muskeln und Nerven bei Bewegungseinschränkungen und Schmerzen.' },
-  { titel: 'CMD-Therapie', text: 'Behandlung von Beschwerden im Kiefergelenk und in der Kaumuskulatur.' },
-  { titel: 'Trainingstherapie', text: 'Training unter Anleitung, damit Du nach der Behandlung belastbar bleibst.' },
-  {
-    titel: 'KG-ZNS PNF',
-    hinweis: 'nur Mannheim',
-    text: 'Krankengymnastik bei Erkrankungen des zentralen Nervensystems nach dem PNF-Konzept.',
-  },
-];
 
 const ziele = [
   { titel: 'Schmerzlinderung', text: 'Reduktion oder Beseitigung von akuten Schmerzen, um die Lebensqualität zu verbessern.' },
@@ -50,12 +34,6 @@ const ziele = [
     titel: 'Prävention von Verletzungen',
     text: 'Entwicklung von Strategien zur Vermeidung von Verletzungen und langfristigen Beschwerden.',
   },
-];
-
-const therapeuten = [
-  { name: 'Lars', rolle: 'Physiotherapeut, Sportphysiotherapeut', bild: lars },
-  { name: 'Daniel', rolle: 'Physiotherapeut, Manualtherapeut, MLD, CMD', bild: daniel },
-  { name: 'Nico', rolle: 'Physiotherapeut, Manualtherapeut', bild: nico },
 ];
 
 const praxen = (Object.keys(physio.praxen) as StandortKey[]).map((key) => ({
@@ -111,24 +89,24 @@ const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-
     infos={['Mannheim-Sandhofen & Heidelberg']}
   />
 
-  <!-- LEISTUNGEN -->
-  <section class="px-4 py-20 sm:px-6 lg:py-28">
-    <div class="mx-auto max-w-[1240px]">
-      <p class={`${eyebrow} text-cyanblau`}>Unsere Leistungen</p>
-      <h2 class={`${h2} max-w-[760px] text-black`}>Behandlungen in unseren Praxen</h2>
-      <ul class="mt-12 grid border-t border-l border-lichtgrau sm:grid-cols-2 lg:grid-cols-3">
-        {
-          behandlungen.map((b) => (
-            <li class="border-r border-b border-lichtgrau p-8">
-              <h3 class="text-[22px] font-bold text-black">{b.titel}</h3>
-              {b.hinweis && <p class="mt-1 text-xs font-bold tracking-[0.12em] text-cyanblau uppercase">{b.hinweis}</p>}
-              <p class="mt-3 text-[15px] leading-relaxed">{b.text}</p>
-            </li>
-          ))
-        }
-      </ul>
+  <!-- PRAXIS WÄHLEN: Verweis auf die Stadtseiten -->
+  <section class="border-b border-lichtgrau px-4 py-12 sm:px-6">
+    <div class="mx-auto grid max-w-[1240px] gap-4 sm:grid-cols-2">
+      {
+        praxen.map((p) => (
+          <a href={`/physiotherapie-${p.key}/`} class="group flex items-center justify-between gap-6 bg-black p-7 text-white hover:bg-anthrazit">
+            <span>
+              <span class="block text-xs font-semibold tracking-[0.16em] text-tuerkis uppercase">{p.standort.stadtteil}</span>
+              <span class="mt-1 block text-2xl font-extrabold">{p.name}</span>
+            </span>
+            <span class="text-2xl text-tuerkis transition group-hover:translate-x-1" aria-hidden="true">→</span>
+          </a>
+        ))
+      }
     </div>
   </section>
+
+  <Behandlungen liste={behandlungen} titel="Behandlungen in unseren Praxen" mitHinweis />
 
   <!-- UNTER EINEM DACH -->
   <section class="bg-black text-white">
@@ -164,30 +142,12 @@ const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-
     </div>
   </section>
 
-  <!-- THERAPEUTEN -->
-  <section class="px-4 py-20 sm:px-6 lg:py-28">
-    <div class="mx-auto max-w-[1240px]">
-      <p class={`${eyebrow} text-cyanblau`}>Team</p>
-      <h2 class={`${h2} text-black`}>Unsere Therapeuten</h2>
-      <ul class="mt-12 grid gap-8 sm:grid-cols-3">
-        {
-          therapeuten.map((t) => (
-            <li>
-              <Image
-                src={t.bild}
-                alt={`${t.name}, ${t.rolle.split(',')[0]} bei Peak Vitality`}
-                widths={[320, 480, 640]}
-                sizes="(min-width: 640px) 33vw, 100vw"
-                class="aspect-4/5 w-full object-cover object-top"
-              />
-              <h3 class="mt-4 text-[22px] font-bold text-black">{t.name}</h3>
-              <p class="mt-1">{t.rolle}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
+  <Therapeuten
+    liste={therapeuten}
+    titel="Unsere Therapeuten"
+    text="Daniel und Nico behandeln Dich in Mannheim, Lars in Heidelberg."
+    mitStandort
+  />
 
   <!-- PRAXEN UND TERMINE -->
   <section id="termine" class="bg-eisblau px-4 py-20 sm:px-6 lg:py-28">
@@ -201,30 +161,7 @@ const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-
         oder per E-Mail an <a href={`mailto:${physio.email}`} class={link}>{physio.email}</a>.
       </p>
       <div class="mt-12 grid gap-6 md:grid-cols-2">
-        {
-          praxen.map((p) => (
-            <div class="bg-white p-8 lg:p-10">
-              <h3 class="text-2xl font-extrabold text-black">{p.name}</h3>
-              <p class="mt-3">
-                {p.standort.strasse}
-                <br />
-                {p.standort.plz} {p.standort.ort}
-              </p>
-              <h4 class="mt-6 text-xs font-bold tracking-[0.16em] text-black uppercase">Öffnungszeiten</h4>
-              <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5">
-                {p.zeiten.map((z) => (
-                  <>
-                    <dt>{z.tag}</dt>
-                    <dd>{z.hinweis ?? `${z.von.replace(/^0/, '')} bis ${z.bis} Uhr`}</dd>
-                  </>
-                ))}
-              </dl>
-              <a href={p.googleMaps} target="_blank" rel="noopener" class={`mt-6 inline-block text-[13px] tracking-[0.06em] uppercase ${link}`}>
-                Route in Google Maps ↗<span class="sr-only"> (öffnet Google Maps)</span>
-              </a>
-            </div>
-          ))
-        }
+        {praxen.map((p) => <PraxisKarte standort={p.key} seite={`/physiotherapie-${p.key}/`} />)}
       </div>
     </div>
   </section>

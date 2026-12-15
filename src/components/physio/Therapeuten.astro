@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import type { Therapeut } from '../../data/physio';
+import { standorte } from '../../data/site';
+
+interface Props {
+  liste: Therapeut[];
+  titel: string;
+  text?: string;
+  /** Standort unter dem Namen zeigen, mit Link zur Stadtseite (auf der Übersicht) */
+  mitStandort?: boolean;
+}
+const { liste, titel, text, mitStandort = false } = Astro.props;
+---
+
+<section class="px-4 py-20 sm:px-6 lg:py-28">
+  <div class="mx-auto max-w-[1240px]">
+    <p class="mb-4 text-xs font-semibold tracking-[0.16em] text-cyanblau uppercase">Team</p>
+    <h2 class="text-[32px] leading-[1.08] font-extrabold text-black sm:text-[40px] lg:text-5xl">{titel}</h2>
+    {text && <p class="mt-6 max-w-[640px] text-lg">{text}</p>}
+    <ul class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        liste.map((t) => (
+          <li>
+            <Image
+              src={t.bild}
+              alt={`${t.name}, ${t.rolle.split(',')[0]} bei Peak Vitality`}
+              widths={[320, 480, 640]}
+              sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+              class="aspect-4/5 w-full object-cover object-top"
+            />
+            <h3 class="mt-4 text-[22px] font-bold text-black">{t.name}</h3>
+            <p class="mt-1">{t.rolle}</p>
+            {mitStandort && (
+              <a
+                href={`/physiotherapie-${t.standort}/`}
+                class="mt-2 inline-block text-xs font-bold tracking-[0.12em] text-cyanblau uppercase hover:underline hover:underline-offset-4"
+              >
+                Praxis {standorte[t.standort].name} →
+              </a>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
