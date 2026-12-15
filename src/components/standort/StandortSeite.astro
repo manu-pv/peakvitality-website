@@ -1,0 +1,312 @@
+---
+// Gemeinsames Gerüst der Standortseiten. Texte, Bilder, Coaches und FAQ kommen von
+// der jeweiligen Seite, damit jede Stadt eigenen Inhalt hat (CLAUDE.md, Lokales SEO).
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeistungHero from '../LeistungHero.astro';
+import FaqBlock from '../FaqBlock.astro';
+import { site, standorte, boxTelefonHref, type StandortKey } from '../../data/site';
+import { bewertungen, bewertungenPreis } from '../../data/bewertungen';
+import type { Faq } from '../../data/faq';
+
+type Bild = { src: ImageMetadata; alt: string };
+type Coach = { name: string; rolle: string; bild: ImageMetadata };
+
+interface Props {
+  standort: StandortKey;
+  title: string;
+  description: string;
+  heroText: string;
+  heroBild: Bild;
+  introTitel: string;
+  /** Absätze der Einleitung, der erste nennt Stadt und Adresse */
+  intro: string[];
+  galerie: (Bild & { titel: string })[];
+  leistungsBild: Bild;
+  physioText: string;
+  regenerationText: string;
+  coachesText: string;
+  /** null: Coaches fehlen noch (TODO) */
+  coaches: Coach[] | null;
+  aushilfen?: string[];
+  /** text null: Angabe fehlt noch (TODO) */
+  anfahrt: { titel: string; text: string | null }[];
+  faqs: Faq[];
+  ctaTitel: string;
+}
+const p = Astro.props;
+const s = standorte[p.standort];
+const ctaHref = `${site.cta.href}?standort=${p.standort}`;
+const stimmen = [...bewertungen, ...bewertungenPreis].filter((b) => b.standort === s.name);
+const aufzaehlung = (t: string[]) => (t.length > 1 ? `${t.slice(0, -1).join(', ')} und ${t.at(-1)}` : (t[0] ?? ''));
+
+// Reihenfolge der Leistungen nach docs/AVATAR.md
+const leistungen = [
+  { titel: 'Training / CrossFit', text: 'Training in Kleingruppen mit Coach. Einstieg über das Onramp, 8 Wochen.', href: '/leistungen/training-crossfit/' },
+  { titel: 'Physiotherapie', text: p.physioText, href: `/physiotherapie-${p.standort}/` },
+  { titel: 'Personal Training', text: 'Training mit Deinem persönlichen Coach, nach Deinem Plan.', href: '/leistungen/personal-training/' },
+  { titel: 'Leistungsdiagnostik', text: 'Wo Du stehst, gemessen statt geschätzt.', href: '/leistungen/leistungsdiagnostik/' },
+  { titel: 'Stoffwechselanalyse', text: 'Wie Dein Körper Energie verbrennt, als Grundlage für Training und Ernährung.', href: '/leistungen/stoffwechselanalyse/' },
+  { titel: 'Ernährungsberatung', text: 'Ernährung, die zu Deinem Alltag und Deinen Zielen passt.', href: '/leistungen/ernaehrungsberatung/' },
+  { titel: 'Regeneration', text: p.regenerationText, href: '/leistungen/regeneration/' },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ExerciseGym',
+  name: `${site.name} ${s.name}`,
+  url: `${site.url}${s.seite}`,
+  email: 'hello@peakvitality.de',
+  ...(s.telefon && { telephone: s.telefon.replace(/^0/, '+49 ') }),
+  hasMap: s.googleMaps,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: s.strasse,
+    postalCode: s.plz,
+    addressLocality: s.ort,
+    addressCountry: 'DE',
+  },
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '06:00', closes: '21:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Saturday', 'Sunday'], opens: '08:00', closes: '12:00' },
+  ],
+  ...(s.googleSchnitt && {
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: s.googleSchnitt.toFixed(1),
+      reviewCount: s.googleBewertungen,
+      bestRating: '5',
+    },
+  }),
+};
+
+const eyebrow = 'mb-4 text-xs font-semibold tracking-[0.16em] uppercase';
+const h2 = 'text-[32px] leading-[1.08] font-extrabold sm:text-[40px] lg:text-5xl';
+const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-offset-4 hover:decoration-current';
+const todo = 'text-cyanblau';
+---
+
+<BaseLayout title={p.title} description={p.description} ctaBand={false}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+
+  <LeistungHero
+    eyebrow="CrossFit Box & Longevity Center"
+    titel={`Standort ${s.name}`}
+    text={p.heroText}
+    bild={p.heroBild.src}
+    bildAlt={p.heroBild.alt}
+    ctaHref={ctaHref}
+    infos={[`${s.strasse}, ${s.plz} ${s.ort}`]}
+  />
+
+  <!-- INTRO UND ADRESSE -->
+  <section class="bg-eisblau px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto grid max-w-[1240px] items-start gap-12 lg:grid-cols-2">
+      <div>
+        <p class={`${eyebrow} text-cyanblau`}>Peak Vitality {s.name}</p>
+        <h2 class={`${h2} text-black`}>{p.introTitel}</h2>
+        <div class="mt-6 space-y-5 text-lg leading-relaxed">
+          {p.intro.map((absatz) => <p>{absatz}</p>)}
+        </div>
+      </div>
+      <div class="bg-white p-8 lg:p-10">
+        <h3 class="text-2xl font-extrabold text-black">So findest Du uns</h3>
+        <p class="mt-3">
+          {s.strasse}
+          <br />
+          {s.plz} {s.ort}
+        </p>
+        {
+          s.telefon ? (
+            <p class="mt-2">
+              <a href={boxTelefonHref} class={link}>{s.telefon}</a>
+            </p>
+          ) : (
+            <p class={`mt-2 ${todo}`}>TODO: Telefonnummer {s.name}</p>
+          )
+        }
+        <h4 class="mt-6 text-xs font-bold tracking-[0.16em] text-black uppercase">Öffnungszeiten</h4>
+        <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5">
+          <dt>Montag bis Freitag</dt>
+          <dd>6 bis 21 Uhr</dd>
+          <dt>Samstag und Sonntag</dt>
+          <dd>8 bis 12 Uhr</dd>
+        </dl>
+        <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px] tracking-[0.06em] uppercase">
+          <a href="/leistungen/training-crossfit/stundenplan/" class={link}>Zum Kursplan →</a>
+          <a href={s.googleMaps} target="_blank" rel="noopener" class={link}>
+            Route in Google Maps ↗<span class="sr-only"> (öffnet Google Maps)</span>
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BILDER -->
+  <section class="px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-cyanblau`}>Einblicke</p>
+      <h2 class={`${h2} text-black`}>So sieht es bei uns aus</h2>
+      <ul class="mt-12 grid gap-4 sm:grid-cols-2">
+        {
+          p.galerie.map((b) => (
+            <li class="relative">
+              <Image
+                src={b.src}
+                alt={b.alt}
+                widths={[480, 800, 1200]}
+                sizes="(min-width: 640px) 50vw, 100vw"
+                class="aspect-4/3 w-full object-cover"
+              />
+              <p class="absolute bottom-0 left-0 bg-black px-4 py-2 text-xs font-bold tracking-[0.12em] text-white uppercase">
+                {b.titel}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- LEISTUNGEN -->
+  <section class="bg-black text-white">
+    <div class="flex flex-wrap">
+      <div class="relative min-h-[360px] flex-[1_1_420px]">
+        <Image
+          src={p.leistungsBild.src}
+          alt={p.leistungsBild.alt}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 1000px) 40vw, 100vw"
+          class="absolute inset-0 h-full w-full object-cover"
+        />
+      </div>
+      <div class="flex-[1_1_600px] px-4 py-20 sm:px-[clamp(24px,6vw,96px)] lg:py-24">
+        <p class={`${eyebrow} text-tuerkis`}>Leistungen in {s.name}</p>
+        <h2 class={h2}>Alles an einem Ort</h2>
+        <ul class="mt-10 divide-y divide-anthrazit border-y border-anthrazit">
+          {
+            leistungen.map((l) => (
+              <li>
+                <a href={l.href} class="group flex items-start justify-between gap-6 py-5">
+                  <span>
+                    <span class="block text-lg font-bold group-hover:text-tuerkis">{l.titel}</span>
+                    <span class="mt-1 block text-lichtgrau">{l.text}</span>
+                  </span>
+                  <span class="mt-1 text-tuerkis transition group-hover:translate-x-1" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- COACHES -->
+  <section class="px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-cyanblau`}>Team</p>
+      <h2 class={`${h2} text-black`}>Deine Coaches in {s.name}</h2>
+      <p class="mt-6 max-w-[640px] text-lg">{p.coachesText}</p>
+      {
+        p.coaches ? (
+          <ul class="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-8">
+            {p.coaches.map((c) => (
+              <li>
+                <Image
+                  src={c.bild}
+                  alt={`${c.name}, ${c.rolle.split(',')[0]} bei Peak Vitality`}
+                  widths={[320, 480, 640]}
+                  sizes="(min-width: 1024px) 300px, 50vw"
+                  class="aspect-4/5 w-full object-cover object-top"
+                />
+                <h3 class="mt-4 text-[22px] font-bold text-black">{c.name}</h3>
+                <p class="mt-1">{c.rolle}</p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class={`mt-6 text-lg ${todo}`}>TODO: Welche Coaches sind in {s.name}? (Manuel)</p>
+        )
+      }
+      {
+        p.aushilfen && p.aushilfen.length > 0 && (
+          <p class="mt-10 max-w-[760px] text-lg">Dazu kommen {aufzaehlung(p.aushilfen)}, die als Aushilfen Kurse übernehmen.</p>
+        )
+      }
+      <p class="mt-6 text-lg">
+        Das ganze Team findest Du auf der <a href="/team/" class={link}>Teamseite</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- STIMMEN -->
+  {
+    stimmen.length > 0 && (
+      <section class="bg-eisblau px-4 py-20 sm:px-6 lg:py-28">
+        <div class="mx-auto max-w-[1240px]">
+          <p class={`${eyebrow} text-cyanblau`}>Google-Bewertungen</p>
+          <h2 class={`${h2} text-black`}>Das sagen unsere Mitglieder in {s.name}</h2>
+          <p class="mt-4">
+            {s.googleBewertungen} Google-Bewertungen für Peak Vitality {s.name}
+          </p>
+          <ul class="mt-12 grid gap-10 sm:grid-cols-2 lg:gap-x-16 lg:gap-y-12">
+            {stimmen.map((bw) => (
+              <li>
+                <figure>
+                  <p class="mb-4 tracking-[0.1em] text-cyanblau" aria-hidden="true">★★★★★</p>
+                  <blockquote>
+                    <p class="text-lg leading-snug text-black">„{bw.text}“</p>
+                  </blockquote>
+                  <figcaption class="mt-5 text-sm font-semibold tracking-[0.06em] uppercase">
+                    {bw.name} · Google-Rezension {s.name}
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- ANFAHRT -->
+  <section class="px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-cyanblau`}>Anfahrt</p>
+      <h2 class={`${h2} text-black`}>So kommst Du zu uns</h2>
+      <p class="mt-6 max-w-[640px] text-lg">
+        {s.strasse}, {s.plz} {s.ort}.{' '}
+        <a href={s.googleMaps} target="_blank" rel="noopener" class={link}
+          >Route in Google Maps<span class="sr-only"> (öffnet Google Maps)</span></a
+        >
+      </p>
+      <ul class="mt-8 grid gap-6 sm:grid-cols-3">
+        {
+          p.anfahrt.map((a) => (
+            <li class="border-t-4 border-tuerkis bg-eisblau p-6">
+              <h3 class="text-lg font-bold text-black">{a.titel}</h3>
+              {a.text ? <p class="mt-2">{a.text}</p> : <p class={`mt-2 ${todo}`}>TODO: Angabe von Manuel</p>}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <FaqBlock faqs={p.faqs} titel={`Häufige Fragen zum Standort ${s.name}`} />
+
+  <section class="bg-tuerkis px-4 py-20 text-black sm:px-6 lg:py-24">
+    <div class="mx-auto max-w-[1240px]">
+      <h2 class="max-w-[760px] text-4xl leading-[1.02] font-extrabold sm:text-5xl">{p.ctaTitel}</h2>
+      <p class="mt-5 max-w-[560px] text-lg">{site.cta.info}, bei uns in {s.name}.</p>
+      <a
+        href={ctaHref}
+        class="mt-8 inline-block rounded-[2px] bg-black px-7 py-[18px] text-sm font-bold tracking-[0.08em] text-white uppercase transition hover:bg-anthrazit"
+      >
+        {site.cta.text}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

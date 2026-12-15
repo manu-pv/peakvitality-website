@@ -1,0 +1,43 @@
+---
+// Standort Mannheim. URL und Titel wie auf der alten Seite, die nur Bildergalerien hatte
+// (Trainingsfläche, Physiotherapie und Recovery, Community Bereich und Co-Working Space).
+import StandortSeite from '../../../components/standort/StandortSeite.astro';
+import { faqStandortMannheim } from '../../../data/faq';
+import heroBild from '../../../assets/images/mannheim/hero/mannheim-trainingshalle-rigs-gegenlicht.jpg';
+import halle from '../../../assets/images/mannheim/quer/mannheim-trainingshalle-uebersicht.jpg';
+import ringe from '../../../assets/images/mannheim/quer/mannheim-ringe-leuchtendes-p.jpg';
+import sauna from '../../../assets/images/mannheim/quer/mannheim-sauna.jpg';
+import community from '../../../assets/images/mannheim/quer/mannheim-community-bereich-holztisch.jpg';
+import mooswand from '../../../assets/images/mannheim/quer/mannheim-mooswand-logo.jpg';
+---
+
+<StandortSeite
+  standort="mannheim"
+  title="Standort Mannheim | Peak Vitality"
+  description="Peak Vitality in Mannheim-Sandhofen: CrossFit auf zwei Etagen, Personal Training, Physiotherapie, Sauna, Eisbad und Co-Working. Rebhuhnstr. 17."
+  heroText="Training auf zwei Etagen, Physiotherapie, Sauna und Eisbad unter einem Dach. In Sandhofen, mit Coaches, die Dich kennen."
+  heroBild={{ src: heroBild, alt: 'Trainingshalle in Mannheim mit Rigs im Gegenlicht' }}
+  introTitel="Deine CrossFit Box in Mannheim-Sandhofen"
+  intro={[
+    'Unsere Box in Mannheim findest Du in Sandhofen, in der Rebhuhnstr. 17. Trainiert wird auf zwei Etagen, in Kleingruppen mit Coach. Im selben Haus gibt es Physiotherapie, Sauna, Eisbad, eine Community Area und einen Co-Working Space, falls Du vor oder nach dem Training noch arbeiten willst.',
+    'Du musst nicht fit sein, um anzufangen. Die meisten starten bei uns ohne Erfahrung, mit dem Onramp, unserem 8-Wochen-Einstiegsprogramm. Mannheim bietet dieselben Leistungen wie unser Standort in Heidelberg.',
+  ]}
+  galerie={[
+    { src: halle, alt: 'Trainingshalle in Mannheim mit Rigs, Ringen und türkisem Licht', titel: 'Trainingsfläche' },
+    { src: ringe, alt: 'Ringe vor dem leuchtenden P-Logo in Mannheim', titel: 'Trainingsbereich' },
+    { src: sauna, alt: 'Sauna bei Peak Vitality in Mannheim', titel: 'Sauna' },
+    { src: community, alt: 'Community-Bereich in Mannheim mit Holztisch', titel: 'Community Area' },
+  ]}
+  leistungsBild={{ src: mooswand, alt: 'Mooswand mit Peak-Vitality-Logo in Mannheim' }}
+  physioText="Daniel und Nico behandeln Dich im selben Haus, Kassen- und Privatpatienten."
+  regenerationText="Sauna und Eisbad nach dem Training."
+  coachesText="Unsere Coaches begleiten Dich vom Onramp bis zu Deinen ersten Klimmzügen und darüber hinaus."
+  coaches={null}
+  anfahrt={[
+    { titel: 'Mit dem Auto', text: 'Parkplätze gibt es direkt bei uns auf dem Gelände.' },
+    { titel: 'Mit dem Fahrrad', text: null },
+    { titel: 'Mit Bus und Bahn', text: null },
+  ]}
+  faqs={faqStandortMannheim}
+  ctaTitel="Komm vorbei und lern uns kennen."
+/>

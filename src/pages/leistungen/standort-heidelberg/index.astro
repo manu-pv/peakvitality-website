@@ -1,13 +1,8 @@
 ---
 // Standort Heidelberg. Fünftstärkste Seite in der Suche (429 Klicks, Position 2,8):
 // URL und Titel unverändert. Die alte Seite hatte nur 3D-Renderings, der Inhalt hier ist neu.
-import { Image } from 'astro:assets';
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import LeistungHero from '../../../components/LeistungHero.astro';
-import FaqBlock from '../../../components/FaqBlock.astro';
-import { site, standorte, physio, boxTelefonHref } from '../../../data/site';
+import StandortSeite from '../../../components/standort/StandortSeite.astro';
 import { faqStandortHeidelberg } from '../../../data/faq';
-import { bewertungen, bewertungenPreis } from '../../../data/bewertungen';
 import heroBild from '../../../assets/images/heidelberg/hero/heidelberg-trainingshalle-holzkubus.jpg';
 import rigs from '../../../assets/images/heidelberg/quer/heidelberg-rigs-kletterseile.jpg';
 import ringe from '../../../assets/images/heidelberg/quer/heidelberg-trainingsflaeche-ringe.jpg';
@@ -18,303 +13,41 @@ import fee from '../../../assets/images/heidelberg/team/fee.jpg';
 import chris from '../../../assets/images/heidelberg/team/chris.jpg';
 import manu from '../../../assets/images/mannheim/team/manu.jpg';
 import patrick from '../../../assets/images/mannheim/team/patrick.jpg';
-
-const s = standorte.heidelberg;
-const ctaHref = `${site.cta.href}?standort=heidelberg`;
-const stimmen = [...bewertungen, ...bewertungenPreis].filter((b) => b.standort === 'Heidelberg');
-
-// Reihenfolge der Leistungen nach docs/AVATAR.md
-const leistungen = [
-  { titel: 'Training / CrossFit', text: 'Training in Kleingruppen mit Coach. Einstieg über das Onramp, 8 Wochen.', href: '/leistungen/training-crossfit/' },
-  { titel: 'Physiotherapie', text: 'Lars ist Sportphysiotherapeut und behandelt Dich im selben Haus.', href: '/physiotherapie-heidelberg/' },
-  { titel: 'Personal Training', text: 'Training mit Deinem persönlichen Coach, nach Deinem Plan.', href: '/leistungen/personal-training/' },
-  { titel: 'Leistungsdiagnostik', text: 'Wo Du stehst, gemessen statt geschätzt.', href: '/leistungen/leistungsdiagnostik/' },
-  { titel: 'Stoffwechselanalyse', text: 'Wie Dein Körper Energie verbrennt, als Grundlage für Training und Ernährung.', href: '/leistungen/stoffwechselanalyse/' },
-  { titel: 'Ernährungsberatung', text: 'Ernährung, die zu Deinem Alltag und Deinen Zielen passt.', href: '/leistungen/ernaehrungsberatung/' },
-  { titel: 'Regeneration', text: 'Sauna mit Blick in die Halle und Eisbad nach dem Training.', href: '/leistungen/regeneration/' },
-];
-
-const galerie = [
-  { src: rigs, alt: 'Rigs und Kletterseile unter türkisem Licht in Heidelberg', titel: 'Trainingsbereich' },
-  { src: ringe, alt: 'Trainingsfläche in Heidelberg mit Ringen und Hantelregalen', titel: 'Trainingsfläche' },
-  { src: sauna, alt: 'Sauna in Heidelberg mit Fenster zur Trainingshalle', titel: 'Sauna' },
-  { src: glasdach, alt: 'Community Area in Heidelberg unter dem Glasdach', titel: 'Community Area' },
-];
-
-// Coaches in Heidelberg (Manuel, 15.12.2026)
-const coaches = [
-  { name: 'Fee', rolle: 'Coach', bild: fee },
-  { name: 'Chris', rolle: 'Coach', bild: chris },
-  { name: 'Manuel', rolle: 'Coach und Gesellschafter', bild: manu },
-  { name: 'Patrick', rolle: 'Coach, ab und zu in Heidelberg', bild: patrick },
-];
-const aushilfen = ['Tanita', 'Sven', 'Klaus', 'Vivi', 'Luana', 'Vivien'];
-const aufzaehlung = (t: string[]) => `${t.slice(0, -1).join(', ')} und ${t.at(-1)}`;
-
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'ExerciseGym',
-  name: `${site.name} ${s.name}`,
-  url: `${site.url}${s.seite}`,
-  email: 'hello@peakvitality.de',
-  ...(s.telefon && { telephone: '+49 621 33689476' }),
-  hasMap: s.googleMaps,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: s.strasse,
-    postalCode: s.plz,
-    addressLocality: s.ort,
-    addressCountry: 'DE',
-  },
-  openingHoursSpecification: [
-    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '06:00', closes: '21:00' },
-    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Saturday', 'Sunday'], opens: '08:00', closes: '12:00' },
-  ],
-  ...(s.googleSchnitt && {
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: s.googleSchnitt.toFixed(1),
-      reviewCount: s.googleBewertungen,
-      bestRating: '5',
-    },
-  }),
-};
-
-const eyebrow = 'mb-4 text-xs font-semibold tracking-[0.16em] uppercase';
-const h2 = 'text-[32px] leading-[1.08] font-extrabold sm:text-[40px] lg:text-5xl';
-const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-offset-4 hover:decoration-current';
-const todo = 'text-cyanblau';
 ---
 
-<BaseLayout
+<StandortSeite
+  standort="heidelberg"
   title="Standort Heidelberg | Peak Vitality"
   description="Peak Vitality in Heidelberg: CrossFit, Personal Training, Physiotherapie, Diagnostik, Sauna und Eisbad unter einem Dach. Henkel-Teroson-Strasse 30."
-  ctaBand={false}
->
-  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
-
-  <LeistungHero
-    eyebrow="CrossFit Box & Longevity Center"
-    titel="Standort Heidelberg"
-    text="Training, Physiotherapie und Regeneration unter einem Dach. Mit Coaches, die Dich kennen, und einer Community, in der Du dranbleibst."
-    bild={heroBild}
-    bildAlt="Trainingshalle in Heidelberg mit Rigs und Holzkubus"
-    ctaHref={ctaHref}
-    infos={[`${s.strasse}, ${s.plz} ${s.ort}`]}
-  />
-
-  <!-- INTRO UND ADRESSE -->
-  <section class="bg-eisblau px-4 py-20 sm:px-6 lg:py-28">
-    <div class="mx-auto grid max-w-[1240px] items-start gap-12 lg:grid-cols-2">
-      <div>
-        <p class={`${eyebrow} text-cyanblau`}>Peak Vitality Heidelberg</p>
-        <h2 class={`${h2} text-black`}>Deine CrossFit Box in Heidelberg</h2>
-        <div class="mt-6 space-y-5 text-lg leading-relaxed">
-          <p>
-            Unsere Box in Heidelberg findest Du in der {s.strasse}. Hier trainierst Du in Kleingruppen mit Coach, und
-            gleich nebenan gibt es Physiotherapie, Sauna, Eisbad und eine Community Area, in der man nach dem Training gern
-            noch bleibt.
-          </p>
-          <p>
-            Du musst nicht fit sein, um anzufangen. Die meisten starten bei uns ohne Erfahrung, mit dem Onramp, unserem
-            8-Wochen-Einstiegsprogramm. Heidelberg bietet dieselben Leistungen wie unser Standort in Mannheim.
-          </p>
-        </div>
-      </div>
-      <div class="bg-white p-8 lg:p-10">
-        <h3 class="text-2xl font-extrabold text-black">So findest Du uns</h3>
-        <p class="mt-3">
-          {s.strasse}
-          <br />
-          {s.plz} {s.ort}
-        </p>
-        {s.telefon ? (
-          <p class="mt-2">
-            <a href={boxTelefonHref} class={link}>{s.telefon}</a>
-          </p>
-        ) : (
-          <p class={`mt-2 ${todo}`}>TODO: Telefonnummer Heidelberg</p>
-        )}
-        <h4 class="mt-6 text-xs font-bold tracking-[0.16em] text-black uppercase">Öffnungszeiten</h4>
-        <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5">
-          <dt>Montag bis Freitag</dt>
-          <dd>6 bis 21 Uhr</dd>
-          <dt>Samstag und Sonntag</dt>
-          <dd>8 bis 12 Uhr</dd>
-        </dl>
-        <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px] tracking-[0.06em] uppercase">
-          <a href="/leistungen/training-crossfit/stundenplan/" class={link}>Zum Kursplan →</a>
-          <a href={s.googleMaps} target="_blank" rel="noopener" class={link}>
-            Route in Google Maps ↗<span class="sr-only"> (öffnet Google Maps)</span>
-          </a>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- BILDER -->
-  <section class="px-4 py-20 sm:px-6 lg:py-28">
-    <div class="mx-auto max-w-[1240px]">
-      <p class={`${eyebrow} text-cyanblau`}>Einblicke</p>
-      <h2 class={`${h2} text-black`}>So sieht es bei uns aus</h2>
-      <ul class="mt-12 grid gap-4 sm:grid-cols-2">
-        {
-          galerie.map((b) => (
-            <li class="relative">
-              <Image
-                src={b.src}
-                alt={b.alt}
-                widths={[480, 800, 1200]}
-                sizes="(min-width: 640px) 50vw, 100vw"
-                class="aspect-4/3 w-full object-cover"
-              />
-              <p class="absolute bottom-0 left-0 bg-black px-4 py-2 text-xs font-bold tracking-[0.12em] text-white uppercase">
-                {b.titel}
-              </p>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <!-- LEISTUNGEN -->
-  <section class="bg-black text-white">
-    <div class="flex flex-wrap">
-      <div class="relative min-h-[360px] flex-[1_1_420px]">
-        <Image
-          src={mooswand}
-          alt="Community Area in Heidelberg mit Mooswand und Sitzecke"
-          widths={[480, 800, 1200]}
-          sizes="(min-width: 1000px) 40vw, 100vw"
-          class="absolute inset-0 h-full w-full object-cover"
-        />
-      </div>
-      <div class="flex-[1_1_600px] px-4 py-20 sm:px-[clamp(24px,6vw,96px)] lg:py-24">
-        <p class={`${eyebrow} text-tuerkis`}>Leistungen in Heidelberg</p>
-        <h2 class={h2}>Alles an einem Ort</h2>
-        <ul class="mt-10 divide-y divide-anthrazit border-y border-anthrazit">
-          {
-            leistungen.map((l) => (
-              <li>
-                <a href={l.href} class="group flex items-start justify-between gap-6 py-5">
-                  <span>
-                    <span class="block text-lg font-bold group-hover:text-tuerkis">{l.titel}</span>
-                    <span class="mt-1 block text-lichtgrau">{l.text}</span>
-                  </span>
-                  <span class="mt-1 text-tuerkis transition group-hover:translate-x-1" aria-hidden="true">→</span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- COACHES -->
-  <section class="px-4 py-20 sm:px-6 lg:py-28">
-    <div class="mx-auto max-w-[1240px]">
-      <p class={`${eyebrow} text-cyanblau`}>Team</p>
-      <h2 class={`${h2} text-black`}>Deine Coaches in Heidelberg</h2>
-      <p class="mt-6 max-w-[640px] text-lg">
-        Fee und Chris sind fest angestellt und coachen die meisten Kurse in Heidelberg. Dazu coachen Manuel und ab und zu
-        Patrick.
-      </p>
-      <ul class="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-8">
-        {
-          coaches.map((c) => (
-            <li>
-              <Image
-                  src={c.bild}
-                  alt={`${c.name}, ${c.rolle.split(',')[0]} bei Peak Vitality`}
-                  widths={[320, 480, 640]}
-                  sizes="(min-width: 1024px) 300px, 50vw"
-                  class="aspect-4/5 w-full object-cover object-top"
-                />
-              <h3 class="mt-4 text-[22px] font-bold text-black">{c.name}</h3>
-              <p class="mt-1">{c.rolle}</p>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="mt-10 max-w-[760px] text-lg">
-        Dazu kommen {aufzaehlung(aushilfen)}, die als Aushilfen Kurse übernehmen.
-      </p>
-      <p class="mt-6 text-lg">
-        In der Physiotherapie behandelt Dich Lars, Sportphysiotherapeut:
-        <a href="/physiotherapie-heidelberg/" class={link}>Physiotherapie Heidelberg</a>.
-        Das ganze Team findest Du auf der <a href="/team/" class={link}>Teamseite</a>.
-      </p>
-    </div>
-  </section>
-
-  <!-- STIMMEN -->
-  {
-    stimmen.length > 0 && (
-      <section class="bg-eisblau px-4 py-20 sm:px-6 lg:py-28">
-        <div class="mx-auto max-w-[1240px]">
-          <p class={`${eyebrow} text-cyanblau`}>Google-Bewertungen</p>
-          <h2 class={`${h2} text-black`}>Das sagen unsere Mitglieder in Heidelberg</h2>
-          <p class="mt-4">{s.googleBewertungen} Google-Bewertungen für Peak Vitality Heidelberg</p>
-          <ul class="mt-12 grid gap-10 sm:grid-cols-2 lg:gap-x-16 lg:gap-y-12">
-            {stimmen.map((bw) => (
-              <li>
-                <figure>
-                  <p class="mb-4 tracking-[0.1em] text-cyanblau" aria-hidden="true">★★★★★</p>
-                  <blockquote>
-                    <p class="text-lg leading-snug text-black">„{bw.text}“</p>
-                  </blockquote>
-                  <figcaption class="mt-5 text-sm font-semibold tracking-[0.06em] uppercase">
-                    {bw.name} · Google-Rezension Heidelberg
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    )
-  }
-
-  <!-- ANFAHRT -->
-  <section class="px-4 py-20 sm:px-6 lg:py-28">
-    <div class="mx-auto max-w-[1240px]">
-      <p class={`${eyebrow} text-cyanblau`}>Anfahrt</p>
-      <h2 class={`${h2} text-black`}>So kommst Du zu uns</h2>
-      <p class="mt-6 max-w-[640px] text-lg">
-        {s.strasse}, {s.plz} {s.ort}.{' '}
-        <a href={s.googleMaps} target="_blank" rel="noopener" class={link}>Route in Google Maps<span class="sr-only"> (öffnet Google Maps)</span></a>
-      </p>
-      <ul class="mt-8 grid gap-6 sm:grid-cols-3">
-        <li class="border-t-4 border-tuerkis bg-eisblau p-6">
-          <h3 class="text-lg font-bold text-black">Mit dem Auto</h3>
-          <p class="mt-2">Parkplätze gibt es reichlich, direkt vor und neben der Halle.</p>
-        </li>
-        <li class="border-t-4 border-tuerkis bg-eisblau p-6">
-          <h3 class="text-lg font-bold text-black">Mit dem Fahrrad</h3>
-          <p class="mt-2">Mit dem Rad kommst Du gut zu uns.</p>
-        </li>
-        <li class="border-t-4 border-tuerkis bg-eisblau p-6">
-          <h3 class="text-lg font-bold text-black">Mit Bus und Bahn</h3>
-          <p class="mt-2">Eine Bahn- und eine Bushaltestelle sind in der Nähe.</p>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <FaqBlock faqs={faqStandortHeidelberg} titel="Häufige Fragen zum Standort Heidelberg" />
-
-  <section class="bg-tuerkis px-4 py-20 text-black sm:px-6 lg:py-24">
-    <div class="mx-auto max-w-[1240px]">
-      <h2 class="max-w-[760px] text-4xl leading-[1.02] font-extrabold sm:text-5xl">Komm vorbei und lern uns kennen.</h2>
-      <p class="mt-5 max-w-[560px] text-lg">{site.cta.info}, bei uns in Heidelberg.</p>
-      <a
-        href={ctaHref}
-        class="mt-8 inline-block rounded-[2px] bg-black px-7 py-[18px] text-sm font-bold tracking-[0.08em] text-white uppercase transition hover:bg-anthrazit"
-      >
-        {site.cta.text}
-      </a>
-    </div>
-  </section>
-</BaseLayout>
+  heroText="Training, Physiotherapie und Regeneration unter einem Dach. Mit Coaches, die Dich kennen, und einer Community, in der Du dranbleibst."
+  heroBild={{ src: heroBild, alt: 'Trainingshalle in Heidelberg mit Rigs und Holzkubus' }}
+  introTitel="Deine CrossFit Box in Heidelberg"
+  intro={[
+    'Unsere Box in Heidelberg findest Du in der Henkel-Teroson-Strasse 30. Hier trainierst Du in Kleingruppen mit Coach, und gleich nebenan gibt es Physiotherapie, Sauna, Eisbad und eine Community Area, in der man nach dem Training gern noch bleibt.',
+    'Du musst nicht fit sein, um anzufangen. Die meisten starten bei uns ohne Erfahrung, mit dem Onramp, unserem 8-Wochen-Einstiegsprogramm. Heidelberg bietet dieselben Leistungen wie unser Standort in Mannheim.',
+  ]}
+  galerie={[
+    { src: rigs, alt: 'Rigs und Kletterseile unter türkisem Licht in Heidelberg', titel: 'Trainingsbereich' },
+    { src: ringe, alt: 'Trainingsfläche in Heidelberg mit Ringen und Hantelregalen', titel: 'Trainingsfläche' },
+    { src: sauna, alt: 'Sauna in Heidelberg mit Fenster zur Trainingshalle', titel: 'Sauna' },
+    { src: glasdach, alt: 'Community Area in Heidelberg unter dem Glasdach', titel: 'Community Area' },
+  ]}
+  leistungsBild={{ src: mooswand, alt: 'Community Area in Heidelberg mit Mooswand und Sitzecke' }}
+  physioText="Lars ist Sportphysiotherapeut und behandelt Dich im selben Haus."
+  regenerationText="Sauna mit Blick in die Halle und Eisbad nach dem Training."
+  coachesText="Fee und Chris sind fest angestellt und coachen die meisten Kurse in Heidelberg. Dazu coachen Manuel und ab und zu Patrick."
+  coaches={[
+    { name: 'Fee', rolle: 'Coach', bild: fee },
+    { name: 'Chris', rolle: 'Coach', bild: chris },
+    { name: 'Manuel', rolle: 'Coach und Gesellschafter', bild: manu },
+    { name: 'Patrick', rolle: 'Coach, ab und zu in Heidelberg', bild: patrick },
+  ]}
+  aushilfen={['Tanita', 'Sven', 'Klaus', 'Vivi', 'Luana', 'Vivien']}
+  anfahrt={[
+    { titel: 'Mit dem Auto', text: 'Parkplätze gibt es reichlich, direkt vor und neben der Halle.' },
+    { titel: 'Mit dem Fahrrad', text: 'Mit dem Rad kommst Du gut zu uns.' },
+    { titel: 'Mit Bus und Bahn', text: 'Eine Bahn- und eine Bushaltestelle sind in der Nähe.' },
+  ]}
+  faqs={faqStandortHeidelberg}
+  ctaTitel="Komm vorbei und lern uns kennen."
+/>
