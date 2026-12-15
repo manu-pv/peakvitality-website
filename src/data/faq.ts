@@ -3,7 +3,7 @@
 // Regel: Die Antwort beginnt im ersten Satz mit der direkten Antwort.
 // antwort: null bedeutet, Manuel muss die Antwort noch liefern. Sie erscheint
 // dann als sichtbares TODO und fehlt im FAQPage-Schema.
-import { physio, standorte, type StandortKey } from './site';
+import { physio, preise, standorte, type StandortKey } from './site';
 import { behandlungenIn, therapeutenIn } from './physio';
 
 export type Faq = { frage: string; antwort: string | null };
@@ -88,3 +88,43 @@ export function faqPhysioStadt(key: StandortKey): Faq[] {
     ...physioAllgemein,
   ];
 }
+
+const preis = (titel: string) => preise.liste.find((p) => p.titel === titel)!.preis;
+
+export const faqPreise: Faq[] = [
+  {
+    frage: 'Was kostet CrossFit bei Peak Vitality?',
+    antwort: `Mitgliedschaften gibt es ${preis('Mitgliedschaften')}, die 10er-Karte kostet ${preis('10er-Karte')}. Alle Preise verstehen sich inkl. MwSt. Welche Mitgliedschaft zu Dir passt, klären wir im kostenlosen Beratungsgespräch.`,
+  },
+  {
+    frage: 'Wie lange läuft der Vertrag?',
+    antwort: `Unsere Mitgliedschaften laufen ${preise.laufzeit}.`,
+  },
+  {
+    frage: 'Wie oft kann ich trainieren?',
+    antwort:
+      'Je nach Mitgliedschaft unbegrenzt oder dreimal pro Woche. Unser Konzept ist darauf ausgelegt, dass Du mindestens zwei- bis dreimal pro Woche trainierst.',
+  },
+  {
+    frage: 'Was kostet Personal Training?',
+    antwort: `Personal Training gibt es ${preis('Personal Training')} inkl. MwSt.`,
+  },
+  {
+    frage: 'Was kostet das Onramp?',
+    antwort:
+      'Den Preis für das Onramp, unser 8-Wochen-Einstiegsprogramm, besprechen wir mit Dir im kostenlosen Beratungsgespräch.',
+  },
+  {
+    frage: 'Gibt es einen Rabatt für Familien?',
+    antwort: `Ja, den Familienbonus: ${preise.familienbonus}`,
+  },
+  {
+    frage: 'Gelten die Preise in Mannheim und Heidelberg?',
+    antwort: 'Ja, die Preise gelten an beiden Standorten.',
+  },
+  {
+    frage: 'Ist das Beratungsgespräch kostenlos?',
+    antwort:
+      'Ja, das Beratungsgespräch ist kostenlos und dauert 30 Minuten. Wir sprechen über Deine Ziele und darüber, welche Mitgliedschaft zu Dir passt.',
+  },
+];

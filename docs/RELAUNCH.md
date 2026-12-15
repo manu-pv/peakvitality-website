@@ -232,7 +232,8 @@ Vergleichswert für die Wochen nach dem Go-live. Quelle: Export von Manuel, Such
 - [ ] GTM-Entwurf erst zum Go-live veröffentlichen (Manuel), weil die alte Seite denselben Container nutzt
 - [x] Fitness-Check Mannheim als `/fitness-check-mannheim/` gebaut (14.12.), Vorlage `https://ma.peakvitality.de/fitness-check` (Lovable)
 - [ ] Nach dem Go-live (Manuel): Ziel-URL der Fitness-Check-Anzeigen auf `/fitness-check-mannheim/` umstellen. Die Lovable-Seite bleibt bis dahin online, der DNS-Eintrag für `ma.peakvitality.de` bleibt unverändert
-- [ ] Liste der Ab-Preise je Leistung von Manuel bestätigen lassen
+- [x] Ab-Preise bestätigt (Manuel, 15.12.): Mitgliedschaften ab 139 €, Personal Training ab 65 €, 10er-Karte 189 €, Laufzeit 52 Wochen, Familienbonus
+- [ ] Preisseite: Gilt "ab 139 €" pro Monat oder pro 4 Wochen?
 - [x] `/leistungen/medical/` leitet auf die Startseite (20.11.)
 - [x] Blog und Jobs übertragen, dazu `/wissen/` und `/karriere/` (14.12.). Inhalte liegen in `src/content/blog/` und `src/content/jobs/`
 - [ ] Weiterleitungsziel für zwei alte Seiten, die im Plan fehlten: `/foundingmember-heidelberg/` (Vorschlag: `/leistungen/standort-heidelberg/`) und `/beratungsgespraech-ernaehrungsberatung/` (Vorschlag: `/beratung-uebersicht/`)

@@ -1,0 +1,149 @@
+---
+// Preise. Viertstärkste Seite in der Suche (466 Klicks): Inhalt der alten Seite
+// vollständig erhalten. Nur Ab-Preise, bestätigt von Manuel (15.12.2026).
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import LeistungHero from '../../../../components/LeistungHero.astro';
+import FaqBlock from '../../../../components/FaqBlock.astro';
+import { site, preise } from '../../../../data/site';
+import { faqPreise } from '../../../../data/faq';
+import { bewertungen } from '../../../../data/bewertungen';
+import heroBild from '../../../../assets/images/mannheim/hero/mannheim-trainingshalle-rigs-gegenlicht.jpg';
+
+const ctaHref = `${site.cta.href}?interesse=crossfit`;
+const stimmen = bewertungen.slice(0, 3);
+
+const eyebrow = 'mb-4 text-xs font-semibold tracking-[0.16em] uppercase';
+const h2 = 'text-[32px] leading-[1.08] font-extrabold sm:text-[40px] lg:text-5xl';
+---
+
+<BaseLayout
+  title="CrossFit Preise | Peak Vitality"
+  description="CrossFit Preise bei Peak Vitality in Mannheim und Heidelberg: Mitgliedschaften ab 139 €, Personal Training ab 65 €, 10er-Karte 189 €. Inkl. MwSt."
+  ctaBand={false}
+>
+  <LeistungHero
+    eyebrow="Preise"
+    titel="CrossFit Preise"
+    text="Training in Kleingruppen, mit einem Coach, der Dich kennt. Hier siehst Du, was das bei uns kostet, in Mannheim und Heidelberg."
+    bild={heroBild}
+    bildAlt="Trainingshalle in Mannheim mit Rigs im Gegenlicht"
+    ctaHref={ctaHref}
+    infos={['Mannheim & Heidelberg']}
+  />
+
+  <!-- PREISE -->
+  <section class="px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-cyanblau`}>Preise bei Peak Vitality</p>
+      <h2 class={`${h2} max-w-[760px] text-black`}>Mitgliedschaften, Personal Training und 10er-Karte</h2>
+      <ul class="mt-12 grid gap-6 lg:grid-cols-3">
+        {
+          preise.liste.map((p) => (
+            <li class="flex flex-col bg-black p-8 text-white lg:p-10">
+              <h3 class="text-xs font-bold tracking-[0.16em] text-tuerkis uppercase">{p.titel}</h3>
+              <p class="mt-4 text-5xl font-extrabold">{p.preis}</p>
+              {p.titel === 'Mitgliedschaften' && preise.zeitraumMitgliedschaft === null && (
+                <p class="mt-2 text-sm text-tuerkis">TODO: pro Monat oder pro 4 Wochen? (Manuel)</p>
+              )}
+              <p class="mt-5 leading-relaxed text-lichtgrau">{p.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-6 text-sm">{preise.hinweis}</p>
+
+      <div class="mt-12 border-l-4 border-tuerkis bg-eisblau px-6 py-5 lg:px-8">
+        <p class="font-bold text-black">Familienbonus</p>
+        <p class="mt-1">{preise.familienbonus}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONZEPT -->
+  <section class="bg-eisblau px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-2">
+      <div>
+        <p class={`${eyebrow} text-cyanblau`}>Unser Konzept</p>
+        <h2 class={`${h2} text-black`}>Zwei- bis dreimal pro Woche, immer mit Coach</h2>
+      </div>
+      <div class="space-y-5 text-lg leading-relaxed">
+        <p>
+          Unser Konzept ist darauf ausgelegt, dass Du mindestens zwei- bis dreimal pro Woche zu uns ins Training kommst. So
+          bleibst Du dran, und Fortschritt wird im Alltag spürbar.
+        </p>
+        <p>
+          Das Training findet in Kleingruppen statt, unter Anleitung eines professionellen Coaches. Alle unsere Coaches haben
+          ein CrossFit-Level-2-Zertifikat oder höher. So bist Du immer gut betreut, auch wenn Du ohne Vorerfahrung startest.
+        </p>
+        <p>
+          Neu bei CrossFit? Dann startest Du mit dem Onramp, unserem 8-Wochen-Einstiegsprogramm. Dort lernst Du mit Deinem
+          Coach die Grundlagen, parallel zum normalen Gruppentraining.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAS KOSTET CROSSFIT -->
+  <section class="px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-2">
+      <div>
+        <p class={`${eyebrow} text-cyanblau`}>Einordnung</p>
+        <h2 class={`${h2} text-black`}>Was kostet CrossFit?</h2>
+      </div>
+      <div class="space-y-5 text-lg leading-relaxed">
+        <p>
+          Die Kosten für eine CrossFit-Mitgliedschaft in Deutschland hängen vom Standort, von der Einrichtung, der
+          Ausstattung und den Leistungen ab. Im Durchschnitt liegen sie zwischen 80 € und 190 € pro Monat.
+        </p>
+        <p>Viele Boxen bieten verschiedene Modelle an, etwa Monatsabos, 10er-Karten oder Jahresmitgliedschaften.</p>
+        <p>
+          Bei Peak Vitality gibt es verschiedene Mitgliedschaften, Services und Add-ons. So bleibst Du flexibel. Bei den
+          Mitgliedschaften wählst Du zwischen unbegrenztem Training und dreimal pro Woche. Die Laufzeit beträgt jeweils
+          {' '}{preise.laufzeit}.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STIMMEN -->
+  <section class="bg-black px-4 py-20 text-white sm:px-6 lg:py-28">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-tuerkis`}>Google-Bewertungen</p>
+      <h2 class={h2}>Was unsere Mitglieder sagen</h2>
+      <ul class="mt-12 grid gap-10 lg:grid-cols-3 lg:gap-8">
+        {
+          stimmen.map((bw) => (
+            <li>
+              <figure>
+                <p class="mb-4 tracking-[0.1em] text-tuerkis" aria-hidden="true">★★★★★</p>
+                <blockquote>
+                  <p class="text-lg leading-snug">„{bw.text}“</p>
+                </blockquote>
+                <figcaption class="mt-5 text-sm font-semibold tracking-[0.06em] text-lichtgrau uppercase">
+                  {bw.name} · Google-Rezension {bw.standort}
+                </figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <FaqBlock faqs={faqPreise} titel="Häufige Fragen zu den Preisen" />
+
+  <section class="bg-tuerkis px-4 py-20 text-black sm:px-6 lg:py-24">
+    <div class="mx-auto max-w-[1240px]">
+      <h2 class="max-w-[760px] text-4xl leading-[1.02] font-extrabold sm:text-5xl">Welche Mitgliedschaft passt zu Dir?</h2>
+      <p class="mt-5 max-w-[560px] text-lg">
+        Das klären wir gemeinsam. {site.cta.info}.
+      </p>
+      <a
+        href={ctaHref}
+        class="mt-8 inline-block rounded-[2px] bg-black px-7 py-[18px] text-sm font-bold tracking-[0.08em] text-white uppercase transition hover:bg-anthrazit"
+      >
+        {site.cta.text}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

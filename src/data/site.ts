@@ -83,6 +83,21 @@ export const googleBewertungenGesamt = Object.values(standorte).reduce(
   0,
 );
 
+// Preise: nur Ab-Preise, alle inkl. MwSt. Von Manuel bestätigt (15.12.2026).
+// Der Onramp-Preis steht nicht auf der Website (Entscheidung Manuel, 20.11.2026).
+export const preise = {
+  hinweis: 'Alle Preise inkl. MwSt.',
+  liste: [
+    { titel: 'Mitgliedschaften', preis: 'ab 139 €', text: 'Unbegrenzt oder dreimal pro Woche trainieren. Laufzeit 52 Wochen ab Startdatum.' },
+    { titel: 'Personal Training', preis: 'ab 65 €', text: 'Training mit Deinem persönlichen Coach, nach Deinem individuellen Plan.' },
+    { titel: '10er-Karte', preis: '189 €', text: 'Zehn Trainings in der Gruppe, ohne Mitgliedschaft.' },
+  ],
+  // TODO: Gilt "ab 139 €" pro Monat oder pro 4 Wochen? Frage an Manuel (15.12.2026)
+  zeitraumMitgliedschaft: null as string | null,
+  laufzeit: '52 Wochen ab Startdatum',
+  familienbonus: 'Sind beide Eltern Mitglied, trainieren ihre Kinder unter 18 Jahren kostenlos.',
+};
+
 // Physiotherapie: eigene Kontaktwege und Öffnungszeiten je Praxis
 // (von der alten Seite /leistungen/physiotherapie/, Stand 15.12.2026)
 export type Oeffnung = { tag: string; schema?: string; von?: string; bis?: string; hinweis?: string };
