@@ -49,8 +49,8 @@ export const oeffnungszeiten = 'Mo bis Fr 6 bis 21 Uhr · Sa und So 8 bis 12 Uhr
 // Google-Bewertungen je Standort. Gesamtzahl wird berechnet.
 // Stand: 20.11.2026, aus CLAUDE.md.
 // Beide Standorte haben dieselbe Telefonnummer (Manuel, 15.12.2026)
-// TODO: Telefonnummer der Box (Manuel)
-const boxTelefon = null as string | null;
+const boxTelefon = '0621 33689476' as string | null;
+export const boxTelefonHref = 'tel:+4962133689476';
 
 export const standorte = {
   mannheim: {

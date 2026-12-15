@@ -1,7 +1,7 @@
 ---
 import LogoP from '../assets/logo/peak-vitality-p.svg';
 import Kontaktformular from './Kontaktformular.astro';
-import { site, standorte, footerLinks, rechtLinks, hauptmenue, oeffnungszeiten } from '../data/site';
+import { site, standorte, footerLinks, rechtLinks, hauptmenue, oeffnungszeiten, boxTelefonHref } from '../data/site';
 
 interface Props {
   /** Türkises CTA-Band über dem Footer. Aus, wenn die Seite selbst mit einem Terminblock endet. */
@@ -111,7 +111,13 @@ const ueberschrift = 'mb-4 text-xs font-bold tracking-[0.16em] text-white upperc
               <br />
               {s.plz} {s.ort}
             </address>
-            <p>{s.telefon ?? 'TODO: Telefonnummer'}</p>
+            {s.telefon ? (
+              <p>
+                <a href={boxTelefonHref} class="hover:text-tuerkis">{s.telefon}</a>
+              </p>
+            ) : (
+              <p>TODO: Telefonnummer</p>
+            )}
           </div>
         ))
       }
