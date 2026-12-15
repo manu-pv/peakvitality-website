@@ -92,8 +92,8 @@ export const preise = {
     { titel: 'Personal Training', preis: 'ab 65 €', text: 'Training mit Deinem persönlichen Coach, nach Deinem individuellen Plan.' },
     { titel: '10er-Karte', preis: '189 €', text: 'Zehn Trainings in der Gruppe, ohne Mitgliedschaft.' },
   ],
-  // TODO: Gilt "ab 139 €" pro Monat oder pro 4 Wochen? Frage an Manuel (15.12.2026)
-  zeitraumMitgliedschaft: null as string | null,
+  // Mitgliedsbeiträge werden alle 4 Wochen berechnet (Manuel, 15.12.2026)
+  zeitraumMitgliedschaft: 'pro 4 Wochen',
   laufzeit: '52 Wochen ab Startdatum',
   familienbonus: 'Sind beide Eltern Mitglied, trainieren ihre Kinder unter 18 Jahren kostenlos.',
 };

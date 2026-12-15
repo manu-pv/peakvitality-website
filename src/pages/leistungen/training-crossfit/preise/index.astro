@@ -6,11 +6,12 @@ import LeistungHero from '../../../../components/LeistungHero.astro';
 import FaqBlock from '../../../../components/FaqBlock.astro';
 import { site, preise } from '../../../../data/site';
 import { faqPreise } from '../../../../data/faq';
-import { bewertungen } from '../../../../data/bewertungen';
+import { bewertungen, bewertungenPreis } from '../../../../data/bewertungen';
 import heroBild from '../../../../assets/images/mannheim/hero/mannheim-trainingshalle-rigs-gegenlicht.jpg';
 
 const ctaHref = `${site.cta.href}?interesse=crossfit`;
-const stimmen = bewertungen.slice(0, 3);
+// Hasan und Anna Maria zum Preis, dazu Thorsten ("teuer, aber preiswert")
+const stimmen = [...bewertungenPreis, ...bewertungen.filter((b) => b.name === 'Thorsten G.')];
 
 const eyebrow = 'mb-4 text-xs font-semibold tracking-[0.16em] uppercase';
 const h2 = 'text-[32px] leading-[1.08] font-extrabold sm:text-[40px] lg:text-5xl';
@@ -42,8 +43,8 @@ const h2 = 'text-[32px] leading-[1.08] font-extrabold sm:text-[40px] lg:text-5xl
             <li class="flex flex-col bg-black p-8 text-white lg:p-10">
               <h3 class="text-xs font-bold tracking-[0.16em] text-tuerkis uppercase">{p.titel}</h3>
               <p class="mt-4 text-5xl font-extrabold">{p.preis}</p>
-              {p.titel === 'Mitgliedschaften' && preise.zeitraumMitgliedschaft === null && (
-                <p class="mt-2 text-sm text-tuerkis">TODO: pro Monat oder pro 4 Wochen? (Manuel)</p>
+              {p.titel === 'Mitgliedschaften' && (
+                <p class="mt-2 text-sm font-semibold text-tuerkis">{preise.zeitraumMitgliedschaft}</p>
               )}
               <p class="mt-5 leading-relaxed text-lichtgrau">{p.text}</p>
             </li>
@@ -120,7 +121,7 @@ const h2 = 'text-[32px] leading-[1.08] font-extrabold sm:text-[40px] lg:text-5xl
                   <p class="text-lg leading-snug">„{bw.text}“</p>
                 </blockquote>
                 <figcaption class="mt-5 text-sm font-semibold tracking-[0.06em] text-lichtgrau uppercase">
-                  {bw.name} · Google-Rezension {bw.standort}
+                  {bw.name} · Google-Rezension{bw.standort && ` ${bw.standort}`}
                 </figcaption>
               </figure>
             </li>

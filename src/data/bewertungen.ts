@@ -3,7 +3,7 @@
 // Heidelberg von Manuel geliefert (11.12.2026).
 // Zitieren freigegeben von Manuel (11.12.2026). Nachnamen abgekürzt.
 
-export type Bewertung = { name: string; standort: 'Mannheim' | 'Heidelberg'; text: string };
+export type Bewertung = { name: string; standort?: 'Mannheim' | 'Heidelberg'; text: string };
 
 export const bewertungen: Bewertung[] = [
   {
@@ -35,5 +35,18 @@ export const bewertungen: Bewertung[] = [
     name: 'Ahmed R.',
     standort: 'Mannheim',
     text: 'Ich bin jetzt seit zwei Monaten dabei und ich bereue es nicht. […] Die Trainingszeiten finde ich ebenfalls super, da ich ein Frühaufsteher bin, gehe ich schon um 6 Uhr ins Training.',
+  },
+];
+
+// Bewertungen zum Preis-Leistungs-Verhältnis für die Preisseite (Manuel, 15.12.2026).
+// TODO: Standort beider Rezensionen von Manuel
+export const bewertungenPreis: Bewertung[] = [
+  {
+    name: 'Hasan Z.',
+    text: 'Unfassbar schöne CrossFit Box mit Mega guten Coaches und einer sehr herzlichen Community!! […] Preis/Leistung ist einfach top […] Bin seit 6 Monaten hier und fühle mich einfach nur wohl !!',
+  },
+  {
+    name: 'Anna Maria K.-W.',
+    text: 'Die Coaches sind absolut kundenorientiert, gehen auf die individuellen Bedürfnisse ein […]. Die vielen Möglichkeiten die diese Crossfit Box bietet, sticht total raus und ist jeden einzelnen Cent wert. […] Absolute Herzensempfehlung!',
   },
 ];

@@ -94,7 +94,7 @@ const preis = (titel: string) => preise.liste.find((p) => p.titel === titel)!.pr
 export const faqPreise: Faq[] = [
   {
     frage: 'Was kostet CrossFit bei Peak Vitality?',
-    antwort: `Mitgliedschaften gibt es ${preis('Mitgliedschaften')}, die 10er-Karte kostet ${preis('10er-Karte')}. Alle Preise verstehen sich inkl. MwSt. Welche Mitgliedschaft zu Dir passt, klären wir im kostenlosen Beratungsgespräch.`,
+    antwort: `Mitgliedschaften gibt es ${preis('Mitgliedschaften')} ${preise.zeitraumMitgliedschaft}, die 10er-Karte kostet ${preis('10er-Karte')}. Alle Preise verstehen sich inkl. MwSt. Welche Mitgliedschaft zu Dir passt, klären wir im kostenlosen Beratungsgespräch.`,
   },
   {
     frage: 'Wie lange läuft der Vertrag?',
