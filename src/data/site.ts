@@ -83,6 +83,45 @@ export const googleBewertungenGesamt = Object.values(standorte).reduce(
   0,
 );
 
+// Physiotherapie: eigene Kontaktwege und Öffnungszeiten je Praxis
+// (von der alten Seite /leistungen/physiotherapie/, Stand 15.12.2026)
+export type Oeffnung = { tag: string; schema?: string; von?: string; bis?: string; hinweis?: string };
+
+export const physio = {
+  telefon: '0157 30681114',
+  telefonHref: 'tel:+4915730681114',
+  whatsapp: 'https://wa.me/4915730681114',
+  email: 'therapie@peakvitality.de',
+  formular: '/termin-physiotherapie/',
+  info: 'Behandlungstermin anfragen · Antwort innerhalb von 24 Stunden',
+  praxen: {
+    mannheim: {
+      name: 'Physiotherapie Mannheim',
+      // Google-Profil der Praxis (CID aus der Karte auf der alten Seite)
+      googleMaps: 'https://www.google.com/maps?cid=11247192040155817216',
+      zeiten: [
+        { tag: 'Montag', schema: 'Monday', von: '07:30', bis: '18:00' },
+        { tag: 'Dienstag', schema: 'Tuesday', von: '07:30', bis: '17:00' },
+        { tag: 'Mittwoch', schema: 'Wednesday', von: '07:30', bis: '18:00' },
+        { tag: 'Donnerstag', schema: 'Thursday', von: '07:30', bis: '16:00' },
+        { tag: 'Freitag', schema: 'Friday', von: '07:30', bis: '17:30' },
+        { tag: 'Samstag', hinweis: 'nach Absprache' },
+      ] as Oeffnung[],
+    },
+    heidelberg: {
+      name: 'Physiotherapie Heidelberg',
+      googleMaps: 'https://www.google.com/maps?cid=15328968563802107175',
+      zeiten: [
+        { tag: 'Montag', schema: 'Monday', von: '08:00', bis: '17:30' },
+        { tag: 'Dienstag', schema: 'Tuesday', von: '07:30', bis: '16:30' },
+        { tag: 'Mittwoch', schema: 'Wednesday', von: '08:00', bis: '17:30' },
+        { tag: 'Donnerstag', schema: 'Thursday', von: '07:30', bis: '16:30' },
+        { tag: 'Freitag', hinweis: 'geschlossen' },
+      ] as Oeffnung[],
+    },
+  } satisfies Record<StandortKey, unknown>,
+};
+
 // Terminweg auf /beratung-uebersicht/ (Stand 20.11.2026)
 export const interessen = [
   { key: 'crossfit', label: 'CrossFit & Onramp' },

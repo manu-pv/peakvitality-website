@@ -1,0 +1,61 @@
+---
+// Hero für Leistungs- und Stadtseiten: genau ein CTA "Lass uns sprechen",
+// darunter die Infozeile mit den Google-Bewertungen (siehe CLAUDE.md).
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { site, googleBewertungenGesamt } from '../data/site';
+
+interface Props {
+  eyebrow: string;
+  titel: string;
+  text: string;
+  bild: ImageMetadata;
+  bildAlt: string;
+  /** Ziel des CTA, Standard ist der Terminweg */
+  ctaHref?: string;
+  /** Zeile unter dem Button */
+  ctaInfo?: string;
+  /** Weitere Angaben für die Infozeile, z. B. Standorte */
+  infos?: string[];
+}
+const { eyebrow, titel, text, bild, bildAlt, ctaHref = site.cta.href, ctaInfo = site.cta.info, infos = [] } = Astro.props;
+---
+
+<section class="relative overflow-hidden bg-black text-white">
+  <Image
+    src={bild}
+    alt={bildAlt}
+    widths={[640, 960, 1280, 1920]}
+    sizes="100vw"
+    loading="eager"
+    fetchpriority="high"
+    class="absolute inset-0 h-full w-full object-cover opacity-45"
+  />
+  <div class="absolute inset-0 bg-linear-to-b from-black/20 to-black/90"></div>
+  <div class="relative mx-auto max-w-[1240px] px-4 pt-24 pb-10 sm:px-6 sm:pt-40 sm:pb-16 lg:pt-48">
+    <div class="mb-5 flex items-center gap-3">
+      <span class="block h-0.5 w-8 shrink-0 bg-tuerkis"></span>
+      <p class="text-xs font-semibold tracking-[0.16em] text-eisblau uppercase">{eyebrow}</p>
+    </div>
+    <h1 class="max-w-[900px] text-[36px] leading-[1.02] font-extrabold uppercase hyphens-auto sm:text-[56px] lg:text-[72px]">
+      {titel}
+    </h1>
+    <p class="mt-6 max-w-[640px] text-lg leading-normal text-lichtgrau sm:text-xl">{text}</p>
+    <div class="mt-8 sm:mt-10">
+      <a
+        href={ctaHref}
+        class="inline-block rounded-[2px] bg-tuerkis px-7 py-[18px] text-sm font-bold tracking-[0.08em] text-black uppercase transition hover:bg-white"
+      >
+        {site.cta.text}
+      </a>
+      <p class="mt-4 text-sm text-lichtgrau">{ctaInfo}</p>
+    </div>
+    <div class="mt-10 flex flex-wrap gap-x-12 gap-y-3 border-t border-anthrazit pt-5 text-sm text-lichtgrau sm:mt-16">
+      <p class="flex items-center gap-2.5">
+        <span class="tracking-[0.1em] text-tuerkis" aria-hidden="true">★★★★★</span>
+        <span><strong class="text-white">{googleBewertungenGesamt}</strong> Google-Bewertungen</span>
+      </p>
+      {infos.map((i) => <p>{i}</p>)}
+    </div>
+  </div>
+</section>

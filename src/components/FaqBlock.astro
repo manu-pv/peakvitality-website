@@ -1,0 +1,46 @@
+---
+// FAQ-Block mit FAQPage-Schema. Fragen ohne Antwort erscheinen als TODO
+// und bleiben aus dem Schema, bis Manuel sie beantwortet.
+import type { Faq } from '../data/faq';
+
+interface Props {
+  faqs: Faq[];
+  titel?: string;
+}
+const { faqs, titel = 'Häufige Fragen' } = Astro.props;
+const beantwortet = faqs.filter((f) => f.antwort);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: beantwortet.map((f) => ({
+    '@type': 'Question',
+    name: f.frage,
+    acceptedAnswer: { '@type': 'Answer', text: f.antwort },
+  })),
+};
+---
+
+<section class="px-4 py-20 sm:px-6 lg:py-28" aria-labelledby="faq-titel">
+  {beantwortet.length > 0 && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
+  <div class="mx-auto max-w-[860px]">
+    <p class="mb-4 text-xs font-semibold tracking-[0.16em] text-cyanblau uppercase">FAQ</p>
+    <h2 id="faq-titel" class="text-[32px] leading-[1.08] font-extrabold text-black sm:text-[40px]">{titel}</h2>
+    <div class="mt-10 border-t border-lichtgrau">
+      {
+        faqs.map((f) => (
+          <details class="group border-b border-lichtgrau">
+            <summary class="flex cursor-pointer list-none items-start justify-between gap-6 py-6 text-lg font-bold text-black [&::-webkit-details-marker]:hidden">
+              <h3>{f.frage}</h3>
+              <span class="mt-0.5 shrink-0 text-2xl leading-none text-cyanblau transition group-open:rotate-45" aria-hidden="true">
+                +
+              </span>
+            </summary>
+            <div class="pb-6 text-[17px] leading-relaxed">
+              {f.antwort ?? <p class="font-bold text-cyanblau">TODO: Antwort von Manuel fehlt noch.</p>}
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
