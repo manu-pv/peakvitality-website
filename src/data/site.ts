@@ -24,8 +24,7 @@ export const site = {
     { name: 'LinkedIn', href: 'https://www.linkedin.com/company/crossfit-peak-vitality' },
     { name: 'Facebook', href: 'https://www.facebook.com/p/Peak-Vitality-61551896177434/' },
     { name: 'YouTube', href: 'https://www.youtube.com/@PeakVitalityOfficial' },
-    // TODO: TikTok-Link von Manuel
-    { name: 'TikTok', href: null },
+    { name: 'TikTok', href: 'https://www.tiktok.com/@peakvitality1' },
   ] as { name: string; href: string | null }[],
 };
 
