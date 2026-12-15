@@ -75,6 +75,9 @@
     img {
       @apply h-auto w-full;
     }
+    blockquote {
+      @apply border-l-4 border-tuerkis bg-eisblau px-5 py-4;
+    }
     /* Quellenliste etwas kleiner */
     #quellen ~ ul {
       @apply text-sm leading-relaxed;

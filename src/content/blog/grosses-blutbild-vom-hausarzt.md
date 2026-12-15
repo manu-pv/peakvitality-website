@@ -34,7 +34,7 @@ Oft werden immerhin meist noch Nieren- und Leberwerte zusätzlich zum großen Bl
 - Wie sieht die Versorgung mit Vitaminen aus?
 - Wie ist es um den Fettsäurestoffwechsel bestellt?
 
-Unsere präventivmedizinische Sprechstunde soll den Hausarzt bzw. das große Blutbild nicht ersetzen, sondern geht darüber hinaus und ergänzt es um wichtige Longevity- und Performance Marker.
+Eine präventivmedizinische Sprechstunde soll den Hausarzt bzw. das große Blutbild nicht ersetzen, sondern geht darüber hinaus und ergänzt es um wichtige Longevity- und Performance Marker.
 
 ## Der Fehler im System
 
@@ -54,6 +54,8 @@ Immerhin zahlen wir die teuren Inspektionen unserer Autos, obwohl wir theoretisc
 Mit den erhobenen Werten können wir beispielsweise Mängel aufdecken und diese gezielt ausgleichen. Dies ist meiner Meinung nach viel sinnvoller, als „blind“ ein Multivitamin-Präparat oder eine „all-in-one-Lösung“ einzunehmen. Oftmals sind die einzelnen Dosierungen nicht passend oder die Kombination der verschiedenen Wirkstoffe nicht besonders sinnvoll.
 
 Zusätzlich besteht die Möglichkeit durch einen checkup, nach einigen Monaten zu kontrollieren, ob die Einnahme eines Präparates die Blutwerte auch wirklich verbessert hat.
+
+> **Hinweis:** Die präventivmedizinische Sprechstunde mit Basic und Premium Check bieten wir aktuell nicht an. Für 2027 planen wir ein neues Angebot. Die folgenden Abschnitte beschreiben das bisherige Angebot.
 
 ## Welche Werte werden gecheckt?
 
@@ -85,4 +87,4 @@ Andere Werte – wie beispielsweise der Vitamin D-Spiegel – sind in beiden Pak
 
 Zusätzlich besteht die Möglichkeit, ausgewählte Werte **nach drei bis sechs Monaten** im Rahmen eines **Checkups** zu kontrollieren. So weißt Du dann auch ob die Therapie erfolgreich war und sich Deine Werte gebessert haben.
 
-Möchtest Du mehr über Deine Blutwerte erfahren? Dann [lass uns sprechen](/beratung-uebersicht/).
+Für 2027 planen wir ein neues Angebot rund um Deine Blutwerte. Bis dahin gilt: Wenn Du wissen willst, was Training, Ernährung und Regeneration für Deine Gesundheit tun können, [lass uns sprechen](/beratung-uebersicht/).

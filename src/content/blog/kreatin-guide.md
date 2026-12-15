@@ -3,7 +3,9 @@ titel: 'Kreatin: der ultimative Guide'
 seitentitel: 'Kreatin Guide: Wirkung, Einnahme, Nebenwirkungen | Peak Vitality'
 beschreibung: 'Was ist Kreatin, was bringt es und wie nimmst Du es ein? Wirkung, Dosierung, Formen und Nebenwirkungen im Überblick.'
 kategorie: ernaehrung
-autor: 'Peak Vitality'
+autor: 'Patrick Stratmann'
+bild: ../../assets/images/mannheim/hoch/mannheim-training-skierg-bikeerg.jpg
+bildAlt: 'Training an SkiErg und BikeErg in der Box in Mannheim'
 datum: 2024-12-10
 ---
 

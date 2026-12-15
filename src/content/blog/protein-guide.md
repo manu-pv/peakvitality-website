@@ -3,7 +3,9 @@ titel: 'Protein: der ultimative Guide'
 seitentitel: 'Protein Guide: Bedarf, Quellen, Supplements | Peak Vitality'
 beschreibung: 'Wie viel Protein brauchst Du am Tag, welche Quellen sind gut und wann sind Supplements sinnvoll? Alles Wichtige in einem Guide.'
 kategorie: ernaehrung
-autor: 'Peak Vitality'
+autor: 'Patrick Stratmann'
+bild: ../../assets/images/mannheim/quer/mannheim-community-bereich-holztisch.jpg
+bildAlt: 'Community-Bereich mit langem Holztisch bei Peak Vitality in Mannheim'
 datum: 2024-11-26
 ---
 

@@ -236,8 +236,10 @@ Vergleichswert für die Wochen nach dem Go-live. Quelle: Export von Manuel, Such
 - [x] `/leistungen/medical/` leitet auf die Startseite (20.11.)
 - [x] Blog und Jobs übertragen, dazu `/wissen/` und `/karriere/` (14.12.). Inhalte liegen in `src/content/blog/` und `src/content/jobs/`
 - [ ] Weiterleitungsziel für zwei alte Seiten, die im Plan fehlten: `/foundingmember-heidelberg/` (Vorschlag: `/leistungen/standort-heidelberg/`) und `/beratungsgespraech-ernaehrungsberatung/` (Vorschlag: `/beratung-uebersicht/`)
-- [ ] Jobs (Manuel): Sind beide Stellen noch offen? Ist training@crossfit-peakvitality.de für Coach-Bewerbungen noch richtig? (Auf der alten Seite ging der Button an therapie@peakvitality.de)
-- [ ] Blutbild-Artikel (Manuel): Wird die dort beschriebene präventivmedizinische Beratung noch angeboten?
-- [ ] Kreatin- und Protein-Guide (Manuel): waren bisher nur nach Newsletter-Anmeldung erhältlich, sind jetzt frei lesbar. Gesundheitsaussagen im Kreatin-Guide (Parkinson, Alzheimer) und im Sauna-Artikel prüfen. Titelbilder und Autor fehlen
-- [ ] Drei Grafiken fehlen schon auf der alten Seite: zwei Schmerzskalen, eine CrossFit-Ablaufgrafik. Nachliefern, falls noch vorhanden
+- [x] Beide Jobs sind noch offen (Manuel, 15.12.)
+- [ ] Jobs (Manuel): Ist training@crossfit-peakvitality.de für Coach-Bewerbungen noch richtig? (Auf der alten Seite ging der Button an therapie@peakvitality.de)
+- [x] Blutbild-Artikel: Präventivmedizinische Beratung wird aktuell nicht angeboten, für 2027 neu geplant (Manuel, 15.12.). Artikel hat einen Hinweis, Inhalt bleibt
+- [x] Kreatin- und Protein-Guide frei lesbar, Autor Patrick Stratmann, Titelbilder aus den finalen Fotos (Manuel, 15.12.)
+- [ ] Gesundheitsaussagen im Kreatin-Guide (Parkinson, Alzheimer) und im Sauna-Artikel prüfen (Manuel)
+- [ ] Drei Grafiken fehlen schon auf der alten Seite: zwei Schmerzskalen, eine CrossFit-Ablaufgrafik. Aufgabe in Notion (Team-Aufgaben, KW 51)
 - [ ] Zuständigkeit je Suchanfrage: Leistungsseite oder Stadtseite (vor allem Physiotherapie)
