@@ -11,7 +11,7 @@ export const einstieg = [
   },
   {
     titel: 'Dein Einstieg',
-    text: 'Im Onramp, unserem 8-Wochen-Einstiegsprogramm, lernst Du mit Deinem Coach die Grundlagen der Bewegungen. Parallel trainierst Du schon in der Gruppe mit.',
+    text: 'Im Onramp, unserem 8-Wochen-Einstiegsprogramm, lernst Du in der Fundamental Class mit Deinem Coach die Grundlagen der Bewegungen. Parallel trainierst Du schon in den normalen Kursen mit.',
   },
   {
     titel: 'Teil der Community',

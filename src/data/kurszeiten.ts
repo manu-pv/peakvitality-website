@@ -27,6 +27,22 @@ export const crossfitKurse: Record<StandortKey, Record<Tag, string[]>> = {
   },
 };
 
+/**
+ * Fundamental Class: Teil des Onramps. In den ersten 8 Wochen besuchen neue Mitglieder
+ * sie begleitend zu den normalen Kursen (Manuel, 16.12.2026). Zeiten aus Wodify.
+ */
+export const fundamentalKurse: Record<StandortKey, { tag: Tag; zeit: string }[]> = {
+  mannheim: [
+    { tag: 'Mo', zeit: '16:30' },
+    { tag: 'Mi', zeit: '16:30' },
+    { tag: 'Fr', zeit: '17:30' },
+  ],
+  heidelberg: [
+    { tag: 'Mo', zeit: '16:00' },
+    { tag: 'Do', zeit: '17:30' },
+  ],
+};
+
 /** Weitere regelmäßige Kurse laut Wodify, ohne Kinderkurse */
 export const weitereKurse: Record<StandortKey, string[]> = {
   mannheim: ['Endurance (Zone 2) am Sonntag', 'Olympic Weightlifting', 'Hybrid Training', 'Mobility'],

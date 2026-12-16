@@ -185,7 +185,7 @@ export const faqCrossfit: Faq[] = [
   {
     frage: 'Was ist das Onramp?',
     antwort:
-      'Das Onramp ist unser 8-Wochen-Einstiegsprogramm. Du lernst mit Deinem Coach die Grundlagen der Bewegungen, parallel zum normalen Gruppentraining.',
+      'Das Onramp ist unser 8-Wochen-Einstiegsprogramm. In dieser Zeit besuchst Du die Fundamental Class, in der Du mit Deinem Coach die Grundlagen der Bewegungen lernst, und trainierst parallel in den normalen Kursen mit.',
   },
   {
     frage: 'Wie läuft eine CrossFit-Stunde ab?',
@@ -231,7 +231,7 @@ export const faqCrossfitMannheim: Faq[] = [
   {
     frage: 'Kann ich in Mannheim ohne Erfahrung mit CrossFit anfangen?',
     antwort:
-      'Ja. Die meisten starten bei uns ohne Vorerfahrung. Im Onramp, unserem 8-Wochen-Einstiegsprogramm, lernst Du mit Deinem Coach die Grundlagen und trainierst parallel schon in der Gruppe mit.',
+      'Ja. Die meisten starten bei uns ohne Vorerfahrung. Im Onramp, unserem 8-Wochen-Einstiegsprogramm, lernst Du in der Fundamental Class die Grundlagen und trainierst parallel schon in den normalen Kursen mit. Die Fundamental Class läuft in Mannheim montags und mittwochs um 16:30 Uhr und freitags um 17:30 Uhr.',
   },
   {
     frage: 'Wer sind die Coaches in Mannheim?',
@@ -262,7 +262,7 @@ export const faqCrossfitHeidelberg: Faq[] = [
   {
     frage: 'Ich habe noch nie CrossFit gemacht. Geht das in Heidelberg?',
     antwort:
-      'Ja, genau dafür gibt es das Onramp. In 8 Wochen lernst Du mit Deinem Coach die Grundlagen, und vom ersten Tag an trainierst Du zusätzlich in der Gruppe.',
+      'Ja, genau dafür gibt es das Onramp. 8 Wochen lang besuchst Du die Fundamental Class, in Heidelberg montags um 16:00 Uhr und donnerstags um 17:30 Uhr. Dort lernst Du mit Deinem Coach die Grundlagen, und vom ersten Tag an trainierst Du zusätzlich in den normalen Kursen.',
   },
   {
     frage: 'Wer coacht in Heidelberg?',

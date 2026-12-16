@@ -10,7 +10,7 @@ import FaqBlock from '../FaqBlock.astro';
 import CoachListe from '../standort/CoachListe.astro';
 import { site, standorte, type StandortKey } from '../../data/site';
 import { einstieg } from '../../data/einstieg';
-import { crossfitKurse, weitereKurse, tagName, type Tag } from '../../data/kurszeiten';
+import { crossfitKurse, fundamentalKurse, weitereKurse, tagName, type Tag } from '../../data/kurszeiten';
 import { bewertungen, bewertungenPreis } from '../../data/bewertungen';
 import type { Faq } from '../../data/faq';
 
@@ -102,6 +102,13 @@ const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-
           ))
         }
       </dl>
+      <div class="mt-8 border-l-4 border-tuerkis bg-white p-6">
+        <h3 class="text-xl font-bold text-black">Fundamental Class für Dein Onramp</h3>
+        <p class="mt-2 text-lg">
+          In Deinen ersten 8 Wochen lernst Du hier die Grundlagen, begleitend zu den normalen Kursen. In {s.name}:{' '}
+          {fundamentalKurse[p.standort].map((f) => `${tagName[f.tag]} ${f.zeit}`).join(' · ')}.
+        </p>
+      </div>
       <p class="mt-8 max-w-[760px] text-lg">
         Außerdem gibt es in {s.name} {weitereKurse[p.standort].slice(0, -1).join(', ')} und {weitereKurse[p.standort].at(-1)}.
       </p>

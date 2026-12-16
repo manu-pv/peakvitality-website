@@ -45,8 +45,8 @@ Jede Seite mit eigenem Inhalt, eigenem FAQ-Block und vorausgewähltem Standort i
 | `/crossfit-heidelberg/` | CrossFit Heidelberg, mit Onramp als Einstieg |
 | `/physiotherapie-mannheim/` | Physiotherapie Mannheim |
 | `/physiotherapie-heidelberg/` | Physiotherapie Heidelberg |
-| `/personal-training-mannheim/` | Personal Training Mannheim |
-| `/personal-training-heidelberg/` | Personal Training Heidelberg |
+| `/personal-training-mannheim/` | Personal Training Mannheim (zurückgestellt, Manuel, 16.12.) |
+| `/personal-training-heidelberg/` | Personal Training Heidelberg (zurückgestellt, Manuel, 16.12.) |
 
 Mannheim und Heidelberg bieten dieselben Leistungen an (von Manuel am 20.11. bestätigt), alle sechs Seiten sind also inhaltlich möglich. Weitere Kombinationen (z. B. Leistungsdiagnostik Mannheim) erst, wenn genug eigener Inhalt da ist.
 
@@ -247,4 +247,5 @@ Vergleichswert für die Wochen nach dem Go-live. Quelle: Export von Manuel, Such
 - [x] FAQ Physiotherapie: Rezept nötig, Kasse und privat, keine Mitgliedschaft nötig (Manuel, 15.12.)
 - [ ] Foto der Physio-Praxis Heidelberg (Hero von `/physiotherapie-heidelberg/` zeigt bis dahin die Community Area)
 - [x] Zuständigkeit CrossFit (Manuel, 16.12.): `/leistungen/training-crossfit/` heißt "CrossFit Training", ohne Stadt in Titel und H1, und ist für allgemeine Suchanfragen zuständig. "crossfit mannheim" und "crossfit heidelberg" gehören zu `/crossfit-mannheim/` und `/crossfit-heidelberg/`. Die Übersicht verlinkt auf beide, sobald sie gebaut sind
-- [ ] Zuständigkeit je Suchanfrage für Personal Training (Leistungsseite oder Stadtseite)
+- [x] Personal Training (Manuel, 16.12.): vorerst nur die Übersicht `/leistungen/personal-training/`, keine Stadtseiten. Mannheim und Heidelberg im Text nennen
+- [x] Fundamental Class ist Teil des Onramps: in den ersten 8 Wochen begleitend zu den normalen Kursen, dazu Zugang zu den Live Calls (Manuel, 16.12.)
