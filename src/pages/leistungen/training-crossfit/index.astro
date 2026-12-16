@@ -1,6 +1,8 @@
 ---
 // Training / CrossFit. Inhalt der alten Seite vollständig übernommen (Was ist CrossFit,
 // Vorteile, Ablauf), dazu das Onramp als Einstieg (CLAUDE.md, Conversion-Regeln).
+// Bewusst ohne Stadt in Titel und H1: Suchanfragen mit Stadt ("crossfit mannheim")
+// gehören zu /crossfit-mannheim/ und /crossfit-heidelberg/ (Manuel, 16.12.2026).
 import { Image } from 'astro:assets';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import LeistungHero from '../../../components/LeistungHero.astro';
@@ -70,13 +72,13 @@ const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-
 ---
 
 <BaseLayout
-  title="CrossFit Training in Mannheim und Heidelberg | Peak Vitality"
-  description="CrossFit bei Peak Vitality in Mannheim und Heidelberg: Training in Kleingruppen mit Coach. Einstieg über das Onramp, 8 Wochen. Du musst nicht fit sein."
+  title="CrossFit Training | Peak Vitality"
+  description="CrossFit Training bei Peak Vitality: Kleingruppen mit Coach, Warm-up, Kraftteil und WOD. Einstieg über das Onramp, 8 Wochen. Du musst nicht fit sein."
   ctaBand={false}
 >
   <LeistungHero
     eyebrow="Training / CrossFit"
-    titel="CrossFit in Mannheim und Heidelberg"
+    titel="CrossFit Training"
     text="Dein Einstieg ist das Onramp: 8 Wochen, in denen Du mit Deinem Coach die Grundlagen lernst, parallel zum Gruppentraining. Du musst nicht fit sein, um anzufangen."
     bild={heroBild}
     bildAlt="Trainingshalle in Mannheim mit Rigs, Ringen und türkisem Licht"
