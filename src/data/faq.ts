@@ -159,7 +159,7 @@ function faqStandort(key: StandortKey, parken: string | null): Faq[] {
     {
       frage: `Wie starte ich in ${s.name}?`,
       antwort:
-        'Mit einem kostenlosen Beratungsgespräch vor Ort, 30 Minuten. Wir sprechen über Deine Ziele, zeigen Dir die Box und klären, wie Du am besten einsteigst.',
+        'Mit einem kostenlosen Beratungsgespräch, 30 Minuten. Wir sprechen über Deine Ziele, zeigen Dir die Box und klären, wie Du am besten einsteigst.',
     },
   ];
 }
@@ -214,5 +214,67 @@ export const faqCrossfit: Faq[] = [
   {
     frage: 'Wo kann ich CrossFit bei Peak Vitality machen?',
     antwort: `In Mannheim-Sandhofen (${standorte.mannheim.strasse}) und in Heidelberg (${standorte.heidelberg.strasse}). Beide Standorte bieten dasselbe Training.`,
+  },
+];
+
+// CrossFit-Stadtseiten: eigene Fragen und Antworten je Stadt (CLAUDE.md, Lokales SEO)
+export const faqCrossfitMannheim: Faq[] = [
+  {
+    frage: 'Wo ist die CrossFit Box in Mannheim?',
+    antwort: `In Mannheim-Sandhofen, ${standorte.mannheim.strasse}. Parkplätze gibt es direkt auf dem Gelände.`,
+  },
+  {
+    frage: 'Wann finden die CrossFit-Kurse in Mannheim statt?',
+    antwort:
+      'Montag bis Freitag gibt es Kurse ab 6:00 Uhr morgens, am Vormittag und am Nachmittag bis 19:30 Uhr, samstags um 8:00, 9:00 und 10:00 Uhr. Jeder Kurs dauert 60 Minuten. Den tagesaktuellen Plan findest Du im Kursplan.',
+  },
+  {
+    frage: 'Kann ich in Mannheim ohne Erfahrung mit CrossFit anfangen?',
+    antwort:
+      'Ja. Die meisten starten bei uns ohne Vorerfahrung. Im Onramp, unserem 8-Wochen-Einstiegsprogramm, lernst Du mit Deinem Coach die Grundlagen und trainierst parallel schon in der Gruppe mit.',
+  },
+  {
+    frage: 'Wer sind die Coaches in Mannheim?',
+    antwort:
+      'Filo und Brian coachen die meisten Kurse. Dazu kommen Patrick, Manuel und Matze, alle fünf fest angestellt. Torsten und Patrick Schweidler helfen als Aushilfen aus.',
+  },
+  {
+    frage: 'Was kostet CrossFit in Mannheim?',
+    antwort: `Mitgliedschaften gibt es ${preise.liste[0].preis} ${preise.zeitraumMitgliedschaft} inkl. MwSt. Alle Details und das Onramp besprechen wir im kostenlosen Beratungsgespräch.`,
+  },
+  {
+    frage: 'Wie komme ich ohne Auto nach Sandhofen?',
+    antwort:
+      'Mit der Straßenbahn-Linie 3 bis zur Endhaltestelle, dort steigst Du in den Bus um. Mit dem Fahrrad geht es auch gut, Sandhofen liegt allerdings am Stadtrand.',
+  },
+];
+
+export const faqCrossfitHeidelberg: Faq[] = [
+  {
+    frage: 'Wo ist die CrossFit Box in Heidelberg?',
+    antwort: `In der ${standorte.heidelberg.strasse}, ${standorte.heidelberg.plz} Heidelberg. Vor und neben der Halle gibt es viele Parkplätze.`,
+  },
+  {
+    frage: 'Wann kann ich in Heidelberg CrossFit trainieren?',
+    antwort:
+      'Unter der Woche beginnen die Kurse um 6:00, 7:00 und 9:00 Uhr und am späten Nachmittag ab 16:30 Uhr, der letzte startet je nach Tag um 18:30 oder 19:30 Uhr. Samstags trainierst Du um 9:00 oder 10:00 Uhr. Ein Kurs dauert 60 Minuten.',
+  },
+  {
+    frage: 'Ich habe noch nie CrossFit gemacht. Geht das in Heidelberg?',
+    antwort:
+      'Ja, genau dafür gibt es das Onramp. In 8 Wochen lernst Du mit Deinem Coach die Grundlagen, und vom ersten Tag an trainierst Du zusätzlich in der Gruppe.',
+  },
+  {
+    frage: 'Wer coacht in Heidelberg?',
+    antwort:
+      'Hauptsächlich Fee und Chris, beide fest angestellt. Manuel coacht ebenfalls in Heidelberg, Patrick ab und zu. Dazu kommen Tanita, Sven, Klaus, Vivi, Luana und Vivien als Aushilfen.',
+  },
+  {
+    frage: 'Was kostet eine CrossFit-Mitgliedschaft in Heidelberg?',
+    antwort: `${preise.liste[0].preis.replace(/^ab/, 'Ab')} ${preise.zeitraumMitgliedschaft} inkl. MwSt. Welche Mitgliedschaft zu Dir passt, klären wir im kostenlosen Beratungsgespräch.`,
+  },
+  {
+    frage: 'Komme ich mit Bus und Bahn zur Box?',
+    antwort: 'Ja. Eine Bahn- und eine Bushaltestelle sind in der Nähe, und mit dem Fahrrad kommst Du ebenfalls gut hin.',
   },
 ];

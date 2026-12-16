@@ -100,7 +100,7 @@ const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-
         </p>
         <p>
           Du trainierst in Kleingruppen, und in jeder Stunde ist ein Coach dabei. Das Training passt sich Deinem Niveau an,
-          nicht umgekehrt. Mehr dazu liest Du in unserem Artikel
+          nicht umgekehrt. Mehr dazu liest Du in unserem Artikel{' '}
           <a href="/blog/training/was-ist-crossfit/" class={link}>Was ist CrossFit?</a>
         </p>
         <ul class="flex flex-wrap gap-2 pt-2" aria-label="Unsere Kurse">
@@ -209,17 +209,17 @@ const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-
           Du trainierst in Mannheim-Sandhofen oder in Heidelberg, mit denselben Kursen und derselben Qualität. Wann welcher
           Kurs stattfindet, siehst Du im <a href="/leistungen/training-crossfit/stundenplan/" class={link}>Kursplan</a>.
           Was eine Mitgliedschaft kostet, steht bei den <a href="/leistungen/training-crossfit/preise/" class={link}>Preisen</a>.
-          Du trainierst woanders und bist nur zu Besuch? Dann komm zum
+          Du trainierst woanders und bist nur zu Besuch? Dann komm zum{' '}
           <a href="/leistungen/training-crossfit/drop-in/" class={link}>Drop-in</a>.
         </p>
         <ul class="mt-8 grid gap-4 sm:grid-cols-2">
           {
-            Object.values(standorte).map((s) => (
+            Object.entries(standorte).map(([key, s]) => (
               <li>
-                <a href={s.seite} class="group flex items-center justify-between gap-4 bg-black p-6 text-white hover:bg-anthrazit">
+                <a href={`/crossfit-${key}/`} class="group flex items-center justify-between gap-4 bg-black p-6 text-white hover:bg-anthrazit">
                   <span>
-                    <span class="block text-xs font-semibold tracking-[0.16em] text-tuerkis uppercase">{s.stadtteil}</span>
-                    <span class="mt-1 block text-xl font-extrabold">Standort {s.name}</span>
+                    <span class="block text-xs font-semibold tracking-[0.16em] text-tuerkis uppercase">Kurszeiten, Coaches, Anfahrt</span>
+                    <span class="mt-1 block text-xl font-extrabold">CrossFit {s.name}</span>
                   </span>
                   <span class="text-xl text-tuerkis transition group-hover:translate-x-1" aria-hidden="true">→</span>
                 </a>

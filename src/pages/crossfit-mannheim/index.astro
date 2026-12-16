@@ -1,0 +1,26 @@
+---
+// CrossFit Mannheim: zuständig für "crossfit mannheim" (Manuel, 16.12.2026)
+import CrossfitStadtSeite from '../../components/crossfit/CrossfitStadtSeite.astro';
+import { faqCrossfitMannheim } from '../../data/faq';
+import heroBild from '../../assets/images/mannheim/quer/mannheim-ringe-leuchtendes-p.jpg';
+import teamBild from '../../assets/images/mannheim/quer/mannheim-team-patrick-matze-manu.jpg';
+import skierg from '../../assets/images/mannheim/hoch/mannheim-training-skierg-bikeerg.jpg';
+---
+
+<CrossfitStadtSeite
+  standort="mannheim"
+  title="CrossFit Mannheim | Peak Vitality"
+  description="CrossFit in Mannheim-Sandhofen: Kurse ab 6 Uhr morgens, Kleingruppen mit Coach, Einstieg über das 8-Wochen-Onramp. Parken direkt an der Box."
+  heroText="Unsere Box in Sandhofen: Kleingruppen mit Coach, Kurse ab 6 Uhr morgens bis in den Abend und ein Einstieg, für den Du nicht fit sein musst."
+  heroBild={{ src: heroBild, alt: 'Turnringe vor dem leuchtenden P-Logo in der Box in Mannheim' }}
+  intro={[
+    'Peak Vitality Mannheim ist Deine CrossFit Box in Sandhofen, in der Rebhuhnstr. 17. Du trainierst auf zwei Etagen in Kleingruppen, immer mit einem Coach, der Dir die Übungen zeigt und sie an Dein Niveau anpasst.',
+    'Die Kurse passen in einen vollen Kalender: um 6 oder 7 Uhr vor der Arbeit, um 9 Uhr am Vormittag oder ab 16:30 Uhr nach Feierabend. Danach wartet die Sauna oder das Eisbad, und wer noch arbeiten muss, setzt sich in den Co-Working Space.',
+  ]}
+  introBild={{ src: teamBild, alt: 'Die Coaches Patrick, Matze und Manuel in der Box in Mannheim' }}
+  coachesText="Filo und Brian coachen die meisten Kurse in Mannheim. Patrick, Manuel und Matze sind ebenfalls fest im Team."
+  einstiegBild={{ src: skierg, alt: 'Training an SkiErg und BikeErg in Mannheim' }}
+  faqs={faqCrossfitMannheim}
+  ctaTitel="Lern die Box in Sandhofen kennen."
+  ctaText="Kostenloses Beratungsgespräch · 30 Minuten. Danach weißt Du, wie Dein Einstieg in Mannheim aussieht."
+/>

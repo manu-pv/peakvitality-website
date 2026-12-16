@@ -1,0 +1,31 @@
+---
+// Porträts der Coaches eines Standorts, darunter die Aushilfen.
+import { Image } from 'astro:assets';
+import { coaches } from '../../data/coaches';
+import type { StandortKey } from '../../data/site';
+
+interface Props {
+  standort: StandortKey;
+}
+const { fest, aushilfen } = coaches[Astro.props.standort];
+const aufzaehlung = (t: string[]) => (t.length > 1 ? `${t.slice(0, -1).join(', ')} und ${t.at(-1)}` : (t[0] ?? ''));
+---
+
+<ul class={`mt-12 grid grid-cols-2 gap-x-4 gap-y-8 lg:gap-x-8 ${fest.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4'}`}>
+  {
+    fest.map((c) => (
+      <li>
+        <Image
+          src={c.bild}
+          alt={`${c.name}, ${c.rolle.split(',')[0]} bei Peak Vitality`}
+          widths={[320, 480, 640]}
+          sizes="(min-width: 1024px) 300px, 50vw"
+          class="aspect-4/5 w-full object-cover object-top"
+        />
+        <h3 class="mt-4 text-[22px] font-bold text-black">{c.name}</h3>
+        <p class="mt-1">{c.rolle}</p>
+      </li>
+    ))
+  }
+</ul>
+{aushilfen.length > 0 && <p class="mt-10 max-w-[760px] text-lg">Dazu kommen {aufzaehlung(aushilfen)}, die als Aushilfen Kurse übernehmen.</p>}

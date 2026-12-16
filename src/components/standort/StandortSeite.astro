@@ -6,12 +6,12 @@ import type { ImageMetadata } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LeistungHero from '../LeistungHero.astro';
 import FaqBlock from '../FaqBlock.astro';
+import CoachListe from './CoachListe.astro';
 import { site, standorte, boxTelefonHref, type StandortKey } from '../../data/site';
 import { bewertungen, bewertungenPreis } from '../../data/bewertungen';
 import type { Faq } from '../../data/faq';
 
 type Bild = { src: ImageMetadata; alt: string };
-type Coach = { name: string; rolle: string; bild: ImageMetadata };
 
 interface Props {
   standort: StandortKey;
@@ -27,9 +27,6 @@ interface Props {
   physioText: string;
   regenerationText: string;
   coachesText: string;
-  /** null: Coaches fehlen noch (TODO) */
-  coaches: Coach[] | null;
-  aushilfen?: string[];
   /** text null: Angabe fehlt noch (TODO) */
   anfahrt: { titel: string; text: string | null }[];
   faqs: Faq[];
@@ -39,11 +36,10 @@ const p = Astro.props;
 const s = standorte[p.standort];
 const ctaHref = `${site.cta.href}?standort=${p.standort}`;
 const stimmen = [...bewertungen, ...bewertungenPreis].filter((b) => b.standort === s.name);
-const aufzaehlung = (t: string[]) => (t.length > 1 ? `${t.slice(0, -1).join(', ')} und ${t.at(-1)}` : (t[0] ?? ''));
 
 // Reihenfolge der Leistungen nach docs/AVATAR.md
 const leistungen = [
-  { titel: 'Training / CrossFit', text: 'Training in Kleingruppen mit Coach. Einstieg über das Onramp, 8 Wochen.', href: '/leistungen/training-crossfit/' },
+  { titel: `CrossFit ${s.name}`, text: 'Training in Kleingruppen mit Coach. Einstieg über das Onramp, 8 Wochen.', href: `/crossfit-${p.standort}/` },
   { titel: 'Physiotherapie', text: p.physioText, href: `/physiotherapie-${p.standort}/` },
   { titel: 'Personal Training', text: 'Training mit Deinem persönlichen Coach, nach Deinem Plan.', href: '/leistungen/personal-training/' },
   { titel: 'Leistungsdiagnostik', text: 'Wo Du stehst, gemessen statt geschätzt.', href: '/leistungen/leistungsdiagnostik/' },
@@ -209,32 +205,7 @@ const todo = 'text-cyanblau';
       <p class={`${eyebrow} text-cyanblau`}>Team</p>
       <h2 class={`${h2} text-black`}>Deine Coaches in {s.name}</h2>
       <p class="mt-6 max-w-[640px] text-lg">{p.coachesText}</p>
-      {
-        p.coaches ? (
-          <ul class={`mt-12 grid grid-cols-2 gap-x-4 gap-y-8 lg:gap-x-8 ${p.coaches.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4'}`}>
-            {p.coaches.map((c) => (
-              <li>
-                <Image
-                  src={c.bild}
-                  alt={`${c.name}, ${c.rolle.split(',')[0]} bei Peak Vitality`}
-                  widths={[320, 480, 640]}
-                  sizes="(min-width: 1024px) 300px, 50vw"
-                  class="aspect-4/5 w-full object-cover object-top"
-                />
-                <h3 class="mt-4 text-[22px] font-bold text-black">{c.name}</h3>
-                <p class="mt-1">{c.rolle}</p>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p class={`mt-6 text-lg ${todo}`}>TODO: Welche Coaches sind in {s.name}? (Manuel)</p>
-        )
-      }
-      {
-        p.aushilfen && p.aushilfen.length > 0 && (
-          <p class="mt-10 max-w-[760px] text-lg">Dazu kommen {aufzaehlung(p.aushilfen)}, die als Aushilfen Kurse übernehmen.</p>
-        )
-      }
+      <CoachListe standort={p.standort} />
       <p class="mt-6 text-lg">
         Das ganze Team findest Du auf der <a href="/team/" class={link}>Teamseite</a>.
       </p>
