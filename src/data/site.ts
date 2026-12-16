@@ -61,7 +61,7 @@ export const standorte = {
     telefon: boxTelefon,
     oeffnungszeiten,
     googleBewertungen: 132,
-    googleSchnitt: null as number | null, // TODO: Google-Schnitt Mannheim (Manuel)
+    googleSchnitt: 4.9 as number | null, // Manuel, 15.12.2026
     // Google-Maps-Profil (CID aus der Karte auf der alten Website)
     googleMaps: 'https://www.google.com/maps?cid=9912543027534118555',
     stadtteil: 'Mannheim-Sandhofen',

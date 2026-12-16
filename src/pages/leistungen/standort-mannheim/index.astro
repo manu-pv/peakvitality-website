@@ -9,6 +9,11 @@ import ringe from '../../../assets/images/mannheim/quer/mannheim-ringe-leuchtend
 import sauna from '../../../assets/images/mannheim/quer/mannheim-sauna.jpg';
 import community from '../../../assets/images/mannheim/quer/mannheim-community-bereich-holztisch.jpg';
 import mooswand from '../../../assets/images/mannheim/quer/mannheim-mooswand-logo.jpg';
+import filo from '../../../assets/images/mannheim/team/filo.jpg';
+import brian from '../../../assets/images/mannheim/team/brian.jpg';
+import patrick from '../../../assets/images/mannheim/team/patrick.jpg';
+import manu from '../../../assets/images/mannheim/team/manu.jpg';
+import matze from '../../../assets/images/mannheim/team/matze.jpg';
 ---
 
 <StandortSeite
@@ -31,12 +36,19 @@ import mooswand from '../../../assets/images/mannheim/quer/mannheim-mooswand-log
   leistungsBild={{ src: mooswand, alt: 'Mooswand mit Peak-Vitality-Logo in Mannheim' }}
   physioText="Daniel und Nico behandeln Dich im selben Haus, Kassen- und Privatpatienten."
   regenerationText="Sauna und Eisbad nach dem Training."
-  coachesText="Unsere Coaches begleiten Dich vom Onramp bis zu Deinen ersten Klimmzügen und darüber hinaus."
-  coaches={null}
+  coachesText="Filo und Brian coachen die meisten Kurse in Mannheim. Dazu kommen Patrick, Manuel und Matze. Alle fünf sind fest angestellt."
+  coaches={[
+    { name: 'Filo', rolle: 'Coach', bild: filo },
+    { name: 'Brian', rolle: 'Coach', bild: brian },
+    { name: 'Patrick', rolle: 'Coach', bild: patrick },
+    { name: 'Manuel', rolle: 'Coach und Gesellschafter', bild: manu },
+    { name: 'Matze', rolle: 'Coach', bild: matze },
+  ]}
+  aushilfen={['Torsten', 'Patrick Schweidler']}
   anfahrt={[
     { titel: 'Mit dem Auto', text: 'Parkplätze gibt es direkt bei uns auf dem Gelände.' },
-    { titel: 'Mit dem Fahrrad', text: null },
-    { titel: 'Mit Bus und Bahn', text: null },
+    { titel: 'Mit dem Fahrrad', text: 'Gut möglich. Sandhofen liegt am Stadtrand, plan also etwas Zeit ein.' },
+    { titel: 'Mit Bus und Bahn', text: 'Mit der Straßenbahn-Linie 3 bis zur Endhaltestelle, dort steigst Du in den Bus um.' },
   ]}
   faqs={faqStandortMannheim}
   ctaTitel="Komm vorbei und lern uns kennen."

@@ -170,5 +170,8 @@ export const faqStandortHeidelberg = faqStandort(
   'Direkt bei uns: Vor und neben der Halle gibt es viele Parkplätze. Du kannst auch gut mit dem Fahrrad kommen, und eine Bahn- und eine Bushaltestelle sind in der Nähe.',
 );
 
-// Parken Mannheim: wie auf /fitness-check-mannheim/
-export const faqStandortMannheim = faqStandort('mannheim', 'Direkt bei uns: Parkplätze gibt es auf dem Gelände.');
+// Anfahrt Mannheim: Manuel, 16.12.2026
+export const faqStandortMannheim = faqStandort(
+  'mannheim',
+  'Direkt bei uns: Parkplätze gibt es auf dem Gelände. Mit Bus und Bahn fährst Du mit der Straßenbahn-Linie 3 bis zur Endhaltestelle und steigst dort in den Bus um.',
+);

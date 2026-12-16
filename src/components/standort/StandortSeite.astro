@@ -211,7 +211,7 @@ const todo = 'text-cyanblau';
       <p class="mt-6 max-w-[640px] text-lg">{p.coachesText}</p>
       {
         p.coaches ? (
-          <ul class="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-8">
+          <ul class={`mt-12 grid grid-cols-2 gap-x-4 gap-y-8 lg:gap-x-8 ${p.coaches.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4'}`}>
             {p.coaches.map((c) => (
               <li>
                 <Image
