@@ -1,0 +1,295 @@
+---
+// Training / CrossFit. Inhalt der alten Seite vollständig übernommen (Was ist CrossFit,
+// Vorteile, Ablauf), dazu das Onramp als Einstieg (CLAUDE.md, Conversion-Regeln).
+import { Image } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import LeistungHero from '../../../components/LeistungHero.astro';
+import FaqBlock from '../../../components/FaqBlock.astro';
+import ArtikelKarte from '../../../components/ArtikelKarte.astro';
+import { site, standorte } from '../../../data/site';
+import { einstieg } from '../../../data/einstieg';
+import { faqCrossfit } from '../../../data/faq';
+import { bewertungen } from '../../../data/bewertungen';
+import { alleArtikel } from '../../../lib/blog';
+import heroBild from '../../../assets/images/mannheim/quer/mannheim-trainingshalle-uebersicht.jpg';
+import rudern from '../../../assets/images/mannheim/hoch/mannheim-gruppe-rudern.jpg';
+import aufwaermen from '../../../assets/images/mannheim/hoch/mannheim-coach-gruppe-aufwaermen.jpg';
+import highFive from '../../../assets/images/mannheim/hoch/mannheim-high-five-training.jpg';
+
+const ctaHref = `${site.cta.href}?interesse=crossfit`;
+const kurse = ['CrossFit', 'Endurance', 'Gewichtheben', 'Gymnastics', 'Mobility'];
+
+const vorteile = [
+  {
+    titel: 'Abwechslungsreiche Workouts',
+    text: 'Kein Training gleicht dem anderen. Neue Herausforderungen halten Deine Motivation hoch, auch nach Monaten noch.',
+  },
+  {
+    titel: 'Professionelle Coaches',
+    text: 'Unsere erfahrenen Coaches unterstützen Dich bei Deinen Zielen und achten darauf, dass Du jede Bewegung sauber ausführst.',
+  },
+  {
+    titel: 'Training in der Gemeinschaft',
+    text: 'In unserer Box findest Du eine starke Community, die Dich unterstützt und motiviert. Allein trainierst Du hier nicht.',
+  },
+  {
+    titel: 'Individuelles Training',
+    text: 'Wir passen das Training an Deine Fähigkeiten und Ziele an und holen Dich dort ab, wo Du gerade stehst.',
+  },
+  {
+    titel: 'Persönliche Betreuung',
+    text: 'Dein eigener Mentor-Coach kümmert sich persönlich um Deinen Fortschritt und ist Deine Ansprechperson für Fragen und Impulse.',
+  },
+  {
+    titel: 'Fokus auf Funktionalität',
+    text: 'Unsere Workouts verbessern die Fitness, die Du im Alltag brauchst: Kraft, Ausdauer und Beweglichkeit für Job, Familie und Sport.',
+  },
+];
+
+const ablauf = [
+  {
+    titel: 'Warm-up',
+    text: 'Jede Stunde beginnt mit einem gezielten Warm-up. Im Vordergrund steht die Mobilisierung der Gelenke, dazu einfache Bewegungen, die Deine Muskulatur aufwärmen. So startest Du gut vorbereitet ins Training und beugst Verletzungen vor.',
+  },
+  {
+    titel: 'Skill- oder Kraftteil',
+    text: 'Hier verbesserst Du gezielt Technik oder Kraft. Unsere Coaches, alle mit CrossFit-Level-2-Zertifikat, führen Dich Schritt für Schritt durch die Übungen. Sie achten auf den richtigen Bewegungsablauf und auf Deine langfristige Entwicklung, immer mit Blick auf Gesundheit und Langlebigkeit.',
+  },
+  {
+    titel: 'Workout of the Day (WOD)',
+    text: 'Das Herzstück jeder Stunde. Eine abwechslungsreiche Mischung aus funktionellen Übungen, auf Zeit oder auf Wiederholungen. Jedes WOD lässt sich an Dein Fitnesslevel anpassen, mit Fokus auf nachhaltigen Fortschritt.',
+  },
+];
+
+const stimmen = bewertungen.filter((b) => ['Vanessa S.', 'Chiara T.', 'Thorsten G.', 'Sebastian D.'].includes(b.name));
+const artikel = (await alleArtikel()).filter((a) => ['was-ist-crossfit', 'crossfit-fuer-anfaenger', 'hybrid-training'].includes(a.id));
+
+const eyebrow = 'mb-4 text-xs font-semibold tracking-[0.16em] uppercase';
+const h2 = 'text-[32px] leading-[1.08] font-extrabold sm:text-[40px] lg:text-5xl';
+const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-offset-4 hover:decoration-current';
+---
+
+<BaseLayout
+  title="CrossFit Training in Mannheim und Heidelberg | Peak Vitality"
+  description="CrossFit bei Peak Vitality in Mannheim und Heidelberg: Training in Kleingruppen mit Coach. Einstieg über das Onramp, 8 Wochen. Du musst nicht fit sein."
+  ctaBand={false}
+>
+  <LeistungHero
+    eyebrow="Training / CrossFit"
+    titel="CrossFit in Mannheim und Heidelberg"
+    text="Dein Einstieg ist das Onramp: 8 Wochen, in denen Du mit Deinem Coach die Grundlagen lernst, parallel zum Gruppentraining. Du musst nicht fit sein, um anzufangen."
+    bild={heroBild}
+    bildAlt="Trainingshalle in Mannheim mit Rigs, Ringen und türkisem Licht"
+    ctaHref={ctaHref}
+    infos={['Onramp · 8 Wochen', 'Mannheim & Heidelberg']}
+  />
+
+  <!-- WAS IST CROSSFIT -->
+  <section class="px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-2">
+      <div>
+        <p class={`${eyebrow} text-cyanblau`}>Training / CrossFit</p>
+        <h2 class={`${h2} text-black`}>Was ist CrossFit?</h2>
+      </div>
+      <div class="space-y-5 text-lg leading-relaxed">
+        <p>
+          CrossFit ist eine Trainingsmethode, die Krafttraining, Turnen und Ausdauer kombiniert, jedes Mal anders. Ziel ist
+          Deine funktionale Fitness: Kraft und Ausdauer, die Du im Alltag spürst.
+        </p>
+        <p>
+          Du trainierst in Kleingruppen, und in jeder Stunde ist ein Coach dabei. Das Training passt sich Deinem Niveau an,
+          nicht umgekehrt. Mehr dazu liest Du in unserem Artikel
+          <a href="/blog/training/was-ist-crossfit/" class={link}>Was ist CrossFit?</a>
+        </p>
+        <ul class="flex flex-wrap gap-2 pt-2" aria-label="Unsere Kurse">
+          {kurse.map((k) => <li class="border border-anthrazit px-4 py-2 text-sm font-semibold">{k}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SO STARTEST DU -->
+  <section class="bg-black text-white">
+    <div class="flex flex-wrap">
+      <div class="relative min-h-[420px] flex-[1_1_420px] lg:min-h-[560px]">
+        <Image
+          src={rudern}
+          alt="Gruppe beim Rudern im Training bei Peak Vitality"
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 1000px) 40vw, 100vw"
+          class="absolute inset-0 h-full w-full object-cover"
+        />
+      </div>
+      <div class="flex-[1_1_600px] px-4 py-20 sm:px-[clamp(24px,6vw,96px)] lg:py-24">
+        <p class={`${eyebrow} text-tuerkis`}>So startest Du</p>
+        <h2 class={`${h2} mb-14`}>Vom ersten Gespräch bis in die Community</h2>
+        <ol>
+          {
+            einstieg.map((s, i) => (
+              <li class="flex gap-7 border-t border-anthrazit py-7 last:border-b">
+                <span class="min-w-16 text-[40px] leading-none font-extrabold text-tuerkis" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3 class="text-xl font-bold">{s.titel}</h3>
+                  <p class="mt-2 leading-relaxed text-lichtgrau">{s.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <a
+          href={ctaHref}
+          class="mt-10 inline-block rounded-[2px] bg-tuerkis px-7 py-[18px] text-sm font-bold tracking-[0.08em] text-black uppercase transition hover:bg-white"
+        >
+          {site.cta.text}
+        </a>
+        <p class="mt-4 text-sm text-lichtgrau">{site.cta.info}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VORTEILE -->
+  <section class="px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-cyanblau`}>Warum CrossFit bei uns</p>
+      <h2 class={`${h2} max-w-[760px] text-black`}>Vorteile von CrossFit Training</h2>
+      <ul class="mt-12 grid border-t border-l border-lichtgrau sm:grid-cols-2 lg:grid-cols-3">
+        {
+          vorteile.map((v) => (
+            <li class="border-r border-b border-lichtgrau p-8">
+              <h3 class="text-[22px] font-bold text-black">{v.titel}</h3>
+              <p class="mt-3 text-[15px] leading-relaxed">{v.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABLAUF -->
+  <section class="bg-eisblau px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto grid max-w-[1240px] items-start gap-12 lg:grid-cols-[2fr_3fr]">
+      <Image
+        src={aufwaermen}
+        alt="Coach erklärt der Gruppe das Aufwärmen"
+        widths={[480, 800, 1000]}
+        sizes="(min-width: 1024px) 40vw, 100vw"
+        class="aspect-4/5 w-full object-cover"
+      />
+      <div>
+        <p class={`${eyebrow} text-cyanblau`}>Ablauf</p>
+        <h2 class={`${h2} text-black`}>Wie läuft das Training ab?</h2>
+        <ol class="mt-10 space-y-8">
+          {
+            ablauf.map((a, i) => (
+              <li class="flex gap-6">
+                <span class="text-3xl leading-none font-extrabold text-cyanblau" aria-hidden="true">{i + 1}</span>
+                <div>
+                  <h3 class="text-xl font-bold text-black">{a.titel}</h3>
+                  <p class="mt-2 text-lg leading-relaxed">{a.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- STANDORTE, KURSPLAN, PREISE -->
+  <section class="px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-2">
+      <div>
+        <p class={`${eyebrow} text-cyanblau`}>Mannheim und Heidelberg</p>
+        <h2 class={`${h2} text-black`}>Zwei Boxen, dasselbe Training</h2>
+        <p class="mt-6 text-lg leading-relaxed">
+          Du trainierst in Mannheim-Sandhofen oder in Heidelberg, mit denselben Kursen und derselben Qualität. Wann welcher
+          Kurs stattfindet, siehst Du im <a href="/leistungen/training-crossfit/stundenplan/" class={link}>Kursplan</a>.
+          Was eine Mitgliedschaft kostet, steht bei den <a href="/leistungen/training-crossfit/preise/" class={link}>Preisen</a>.
+          Du trainierst woanders und bist nur zu Besuch? Dann komm zum
+          <a href="/leistungen/training-crossfit/drop-in/" class={link}>Drop-in</a>.
+        </p>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+          {
+            Object.values(standorte).map((s) => (
+              <li>
+                <a href={s.seite} class="group flex items-center justify-between gap-4 bg-black p-6 text-white hover:bg-anthrazit">
+                  <span>
+                    <span class="block text-xs font-semibold tracking-[0.16em] text-tuerkis uppercase">{s.stadtteil}</span>
+                    <span class="mt-1 block text-xl font-extrabold">Standort {s.name}</span>
+                  </span>
+                  <span class="text-xl text-tuerkis transition group-hover:translate-x-1" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <Image
+        src={highFive}
+        alt="High five zwischen zwei Mitgliedern nach dem Training"
+        widths={[480, 800, 1000]}
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        class="aspect-4/5 w-full object-cover lg:max-h-[620px]"
+      />
+    </div>
+  </section>
+
+  <!-- STIMMEN -->
+  <section class="bg-black px-4 py-20 text-white sm:px-6 lg:py-28">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-tuerkis`}>Google-Bewertungen</p>
+      <h2 class={h2}>Was unsere Mitglieder sagen</h2>
+      <ul class="mt-12 grid gap-10 sm:grid-cols-2 lg:gap-x-16 lg:gap-y-12">
+        {
+          stimmen.map((bw) => (
+            <li>
+              <figure>
+                <p class="mb-4 tracking-[0.1em] text-tuerkis" aria-hidden="true">★★★★★</p>
+                <blockquote>
+                  <p class="text-lg leading-snug">„{bw.text}“</p>
+                </blockquote>
+                <figcaption class="mt-5 text-sm font-semibold tracking-[0.06em] text-lichtgrau uppercase">
+                  {bw.name} · Google-Rezension {bw.standort}
+                </figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <FaqBlock faqs={faqCrossfit} titel="Häufige Fragen zu CrossFit" />
+
+  <!-- WISSEN -->
+  <section class="border-t border-lichtgrau px-4 py-20 sm:px-6 lg:py-24">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-cyanblau`}>Wissen</p>
+      <h2 class={`${h2} text-black`}>Mehr zum Thema</h2>
+      <ul class="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        {
+          artikel.map((a) => (
+            <li>
+              <ArtikelKarte artikel={a} ueberschrift="h3" />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-tuerkis px-4 py-20 text-black sm:px-6 lg:py-24">
+    <div class="mx-auto max-w-[1240px]">
+      <h2 class="max-w-[760px] text-4xl leading-[1.02] font-extrabold sm:text-5xl">Dein Einstieg ist einfacher, als Du denkst.</h2>
+      <p class="mt-5 max-w-[560px] text-lg">{site.cta.info}. Danach weißt Du, wie Dein Onramp aussieht.</p>
+      <a
+        href={ctaHref}
+        class="mt-8 inline-block rounded-[2px] bg-black px-7 py-[18px] text-sm font-bold tracking-[0.08em] text-white uppercase transition hover:bg-anthrazit"
+      >
+        {site.cta.text}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

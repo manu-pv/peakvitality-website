@@ -175,3 +175,44 @@ export const faqStandortMannheim = faqStandort(
   'mannheim',
   'Direkt bei uns: Parkplätze gibt es auf dem Gelände. Mit Bus und Bahn fährst Du mit der Straßenbahn-Linie 3 bis zur Endhaltestelle und steigst dort in den Bus um.',
 );
+
+export const faqCrossfit: Faq[] = [
+  {
+    frage: 'Muss ich fit sein, um mit CrossFit anzufangen?',
+    antwort:
+      'Nein. Die meisten unserer Mitglieder starten ohne Erfahrung. Jede Übung lässt sich an Dein Niveau anpassen, und im Onramp lernst Du die Grundlagen mit Deinem Coach.',
+  },
+  {
+    frage: 'Was ist das Onramp?',
+    antwort:
+      'Das Onramp ist unser 8-Wochen-Einstiegsprogramm. Du lernst mit Deinem Coach die Grundlagen der Bewegungen, parallel zum normalen Gruppentraining.',
+  },
+  {
+    frage: 'Wie läuft eine CrossFit-Stunde ab?',
+    antwort:
+      'Jede Stunde hat drei Teile: Warm-up, Skill- oder Kraftteil und das Workout of the Day (WOD). Ein Coach ist immer dabei und passt die Übungen an Dein Niveau an.',
+  },
+  {
+    frage: 'Wie oft sollte ich trainieren?',
+    antwort:
+      'Zwei- bis dreimal pro Woche. Darauf ist unser Konzept ausgelegt. Je nach Mitgliedschaft kannst Du dreimal pro Woche oder unbegrenzt trainieren.',
+  },
+  {
+    frage: 'Was kostet CrossFit bei Peak Vitality?',
+    antwort: `Mitgliedschaften gibt es ${preise.liste[0].preis} ${preise.zeitraumMitgliedschaft} inkl. MwSt. Den Preis für das Onramp besprechen wir mit Dir im kostenlosen Beratungsgespräch.`,
+  },
+  {
+    frage: 'Wer sind die Coaches?',
+    antwort:
+      'Alle unsere Coaches haben mindestens das CrossFit-Level-2-Zertifikat. Dazu bekommst Du einen Mentor-Coach, der sich persönlich um Deinen Fortschritt kümmert und Deine Ansprechperson ist.',
+  },
+  {
+    frage: 'Ich habe Beschwerden oder eine alte Verletzung. Kann ich trotzdem trainieren?',
+    antwort:
+      'Sprich es im Beratungsgespräch an, dann klären wir das gemeinsam. Die Übungen lassen sich anpassen, und mit der Physiotherapie im selben Haus denken wir Training und Gesundheit zusammen.',
+  },
+  {
+    frage: 'Wo kann ich CrossFit bei Peak Vitality machen?',
+    antwort: `In Mannheim-Sandhofen (${standorte.mannheim.strasse}) und in Heidelberg (${standorte.heidelberg.strasse}). Beide Standorte bieten dasselbe Training.`,
+  },
+];

@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site, standorte, googleBewertungenGesamt, interessen, hauptmenue, oeffnungszeiten } from '../data/site';
 import { bewertungen } from '../data/bewertungen';
+import { einstieg as schritte } from '../data/einstieg';
 
 import heroHeidelbergHalle from '../assets/images/heidelberg/hero/heidelberg-trainingshalle-holzkubus.jpg';
 import heroMannheimHalle from '../assets/images/mannheim/hero/mannheim-trainingshalle-rigs-gegenlicht.jpg';
@@ -51,24 +52,6 @@ const leistungen = (hauptmenue.find((p) => p.label === 'Leistungen')?.kinder ?? 
   text: leistungsTexte[l.href],
 }));
 
-const schritte = [
-  {
-    titel: 'Kostenloses Beratungsgespräch',
-    text: '30 Minuten bei uns in der Box. Wir sprechen über Deine Ziele und darüber, wo Du gerade stehst.',
-  },
-  {
-    titel: 'Dein Plan',
-    text: 'Je nach Ziel mit Anamnese oder Leistungsdiagnostik. Daraus entsteht ein Plan, der zu Deinem Alltag passt.',
-  },
-  {
-    titel: 'Dein Einstieg',
-    text: 'Im Onramp, unserem 8-Wochen-Einstiegsprogramm, lernst Du mit Deinem Coach die Grundlagen der Bewegungen. Parallel trainierst Du schon in der Gruppe mit.',
-  },
-  {
-    titel: 'Teil der Community',
-    text: 'Nach dem Onramp bist Du voll dabei. Wir begleiten Dich weiter, Schritt für Schritt zu Deinen Zielen.',
-  },
-];
 
 // Impressionen: abwechselnd Mannheim und Heidelberg
 const impressionen = [
