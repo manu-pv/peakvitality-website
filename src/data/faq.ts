@@ -3,7 +3,7 @@
 // Regel: Die Antwort beginnt im ersten Satz mit der direkten Antwort.
 // antwort: null bedeutet, Manuel muss die Antwort noch liefern. Sie erscheint
 // dann als sichtbares TODO und fehlt im FAQPage-Schema.
-import { physio, preise, standorte, type StandortKey } from './site';
+import { oeffnungszeiten, physio, preise, standorte, type StandortKey } from './site';
 import { behandlungenIn, therapeutenIn } from './physio';
 import { personalTrainingCoaches } from './coaches';
 
@@ -434,5 +434,33 @@ export const faqErnaehrungsberatung: Faq[] = [
     frage: 'Wie läuft der Start ab?',
     antwort:
       'Nach dem kostenlosen Beratungsgespräch kommst Du zum Erstgespräch, etwa 60 Minuten. Dort klären wir Dein Ziel, machen Messungen, Fotos und die Stoffwechselanalyse und richten die App ein. Nach einer Woche Ernährungsprotokoll besprechen wir die Ergebnisse und legen los.',
+  },
+];
+
+// Regeneration: Zugang für alle Mitglieder während der Öffnungszeiten, außer einige ältere Verträge.
+// Keine Atemkurse mehr. Vorsichtig formuliert, keine Heilversprechen (Manuel, 17.12.2026)
+export const faqRegeneration: Faq[] = [
+  {
+    frage: 'Wer darf Sauna und Eisbad nutzen?',
+    antwort:
+      'Alle Mitglieder, Sauna und Eisbad sind in der Mitgliedschaft enthalten. Nur bei einigen älteren Verträgen ist der Zugang nicht inklusive. Wenn Du unsicher bist, frag uns einfach.',
+  },
+  {
+    frage: 'Wann kann ich Sauna und Eisbad nutzen?',
+    antwort: `Während unserer Öffnungszeiten: ${oeffnungszeiten}. Einen Termin musst Du dafür nicht buchen.`,
+  },
+  {
+    frage: 'Gibt es Sauna und Eisbad an beiden Standorten?',
+    antwort:
+      'Ja, in Mannheim-Sandhofen und in Heidelberg. In Heidelberg schaust Du aus der Sauna durch ein Fenster in die Trainingshalle.',
+  },
+  {
+    frage: 'Kostet die Sauna extra?',
+    antwort: 'Nein. Für Mitglieder sind Sauna und Eisbad inklusive, ohne Aufpreis.',
+  },
+  {
+    frage: 'Was bringt mir die Sauna nach dem Training?',
+    antwort:
+      'Viele Mitglieder nutzen sie, um nach dem Training und einem langen Arbeitstag runterzukommen. Die Wärme fördert die Durchblutung. Was Studien zur Wirkung auf Herz, Kreislauf und Erholung zeigen, erklärt Patrick in unserem Blogartikel über die Sauna.',
   },
 ];

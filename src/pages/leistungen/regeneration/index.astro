@@ -1,0 +1,160 @@
+---
+// Regeneration: Sauna und Eisbad. Inhalt der alten Seite übernommen und vorsichtiger formuliert.
+// Zugang für alle Mitglieder während der Öffnungszeiten, Atemkurse gibt es nicht mehr (Manuel, 17.12.2026).
+import { Image } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import LeistungHero from '../../../components/LeistungHero.astro';
+import FaqBlock from '../../../components/FaqBlock.astro';
+import { site, standorte, oeffnungszeiten } from '../../../data/site';
+import { faqRegeneration } from '../../../data/faq';
+import heroBild from '../../../assets/images/mannheim/quer/mannheim-sauna.jpg';
+import hdSauna from '../../../assets/images/heidelberg/hoch/heidelberg-sauna-blick-halle.jpg';
+
+const ctaHref = `${site.cta.href}?interesse=crossfit`;
+
+const angebot = [
+  {
+    titel: 'Sauna',
+    text: 'Die Wärme fördert die Durchblutung und hilft Dir, nach dem Training und einem vollen Arbeitstag runterzukommen. In Heidelberg schaust Du dabei durch ein Fenster in die Trainingshalle.',
+  },
+  {
+    titel: 'Eisbad',
+    text: 'Der Kältereiz nach dem Training oder im Wechsel mit der Sauna macht wach und klar im Kopf. Du bestimmst selbst, wie lange Du drinbleibst.',
+  },
+  {
+    titel: 'Inklusive für Mitglieder',
+    text: 'Sauna und Eisbad sind in Deiner Mitgliedschaft enthalten. Du nutzt beides während der Öffnungszeiten, ohne Termin und ohne Aufpreis.',
+  },
+];
+
+const eyebrow = 'mb-4 text-xs font-semibold tracking-[0.16em] uppercase';
+const h2 = 'text-[32px] leading-[1.08] font-extrabold sm:text-[40px] lg:text-5xl';
+const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-offset-4 hover:decoration-current';
+---
+
+<BaseLayout
+  title="Regeneration | Peak Vitality"
+  description="Sauna und Eisbad in Mannheim und Heidelberg: Für alle Mitglieder von Peak Vitality inklusive, während der Öffnungszeiten und ohne Termin."
+  ctaBand={false}
+>
+  <LeistungHero
+    eyebrow="Regeneration"
+    titel="Regeneration"
+    text="Erholung gehört zum Training dazu. Sauna und Eisbad stehen Dir an beiden Standorten zur Verfügung, für Mitglieder inklusive."
+    bild={heroBild}
+    bildAlt="Sauna bei Peak Vitality in Mannheim"
+    ctaHref={ctaHref}
+    infos={['Sauna & Eisbad inklusive', 'Mannheim & Heidelberg']}
+  />
+
+  <!-- EINLEITUNG -->
+  <section class="px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-[3fr_2fr]">
+      <div>
+        <p class={`${eyebrow} text-cyanblau`}>Erholung und Regeneration</p>
+        <h2 class={`${h2} text-black`}>Stärker wirst Du in der Pause</h2>
+        <div class="mt-6 space-y-5 text-lg leading-relaxed">
+          <p>
+            Bei Peak Vitality ist Erholung genauso wichtig wie das Training selbst. Im Training setzt Du den Reiz, besser
+            wirst Du in der Zeit danach. Wer Job, Familie und Sport unter einen Hut bringt, kennt das: Die Pausen kommen
+            oft zu kurz.
+          </p>
+          <p>
+            Deshalb gibt es bei uns an beiden Standorten Sauna und Eisbad, direkt neben der Trainingsfläche. Nach dem
+            Training gehst Du ein paar Schritte weiter und gönnst Deinem Körper und Deinem Kopf eine Pause, bevor es
+            zurück in den Alltag geht.
+          </p>
+          <p>
+            Was beim Saunieren im Körper passiert und was Studien dazu sagen, erklärt Patrick im Artikel{' '}
+            <a href="/blog/recovery/vorteile-von-sauna-fuer-performance-und-gesundheit/" class={link}
+              >Vorteile von Sauna für Deine Performance und Gesundheit</a
+            >.
+          </p>
+        </div>
+      </div>
+      <Image
+        src={hdSauna}
+        alt="Sauna in Heidelberg mit Fenster zur Trainingshalle"
+        widths={[400, 640, 1200]}
+        sizes="(min-width: 1024px) 40vw, 100vw"
+        class="aspect-4/5 w-full object-cover"
+      />
+    </div>
+  </section>
+
+  <!-- ANGEBOT -->
+  <section class="bg-black px-4 py-20 text-white sm:px-6 lg:py-28">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-tuerkis`}>Sauna und Eisbad</p>
+      <h2 class={`${h2} max-w-[760px]`}>Warm, kalt und dann zurück in den Alltag</h2>
+      <ul class="mt-14 grid gap-10 lg:grid-cols-3">
+        {
+          angebot.map((a) => (
+            <li class="border-t border-anthrazit pt-7">
+              <h3 class="text-xl font-bold">{a.titel}</h3>
+              <p class="mt-2 leading-relaxed text-lichtgrau">{a.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <a
+        href={ctaHref}
+        class="mt-12 inline-block rounded-[2px] bg-tuerkis px-7 py-[18px] text-sm font-bold tracking-[0.08em] text-black uppercase transition hover:bg-white"
+      >
+        {site.cta.text}
+      </a>
+      <p class="mt-4 text-sm text-lichtgrau">{site.cta.info}</p>
+    </div>
+  </section>
+
+  <!-- ZUGANG UND STANDORTE -->
+  <section class="bg-eisblau px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-2">
+      <div>
+        <p class={`${eyebrow} text-cyanblau`}>Zugang</p>
+        <h2 class={`${h2} text-black`}>Während der Öffnungszeiten</h2>
+        <p class="mt-6 text-lg leading-relaxed">
+          Als Mitglied nutzt Du Sauna und Eisbad, wann immer die Box geöffnet ist:
+        </p>
+        <p class="mt-4 text-xl font-bold text-black">{oeffnungszeiten}</p>
+        <p class="mt-6 leading-relaxed">
+          Bei einigen älteren Verträgen ist der Zugang nicht enthalten. Wenn Du unsicher bist, frag uns einfach.
+        </p>
+      </div>
+      <div>
+        <p class={`${eyebrow} text-cyanblau`}>Standorte</p>
+        <h2 class={`${h2} text-black`}>In Mannheim und Heidelberg</h2>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+          {
+            Object.values(standorte).map((s) => (
+              <li>
+                <a href={s.seite} class="group flex items-center justify-between gap-4 bg-black p-6 text-white hover:bg-anthrazit">
+                  <span>
+                    <span class="block text-xs font-semibold tracking-[0.16em] text-tuerkis uppercase">{s.strasse}</span>
+                    <span class="mt-1 block text-xl font-extrabold">Standort {s.name}</span>
+                  </span>
+                  <span class="text-xl text-tuerkis transition group-hover:translate-x-1" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <FaqBlock faqs={faqRegeneration} titel="Häufige Fragen zu Sauna und Eisbad" />
+
+  <section class="bg-tuerkis px-4 py-20 text-black sm:px-6 lg:py-24">
+    <div class="mx-auto max-w-[1240px]">
+      <h2 class="max-w-[760px] text-4xl leading-[1.02] font-extrabold sm:text-5xl">Trainieren, erholen, dranbleiben.</h2>
+      <p class="mt-5 max-w-[560px] text-lg">{site.cta.info}. Danach weißt Du, welche Mitgliedschaft zu Dir passt.</p>
+      <a
+        href={ctaHref}
+        class="mt-8 inline-block rounded-[2px] bg-black px-7 py-[18px] text-sm font-bold tracking-[0.08em] text-white uppercase transition hover:bg-anthrazit"
+      >
+        {site.cta.text}
+      </a>
+    </div>
+  </section>
+</BaseLayout>
