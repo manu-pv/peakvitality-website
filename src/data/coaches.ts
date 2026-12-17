@@ -10,6 +10,12 @@ import patrick from '../assets/images/mannheim/team/patrick.jpg';
 import manu from '../assets/images/mannheim/team/manu.jpg';
 import matze from '../assets/images/mannheim/team/matze.jpg';
 
+// Wer Personal Training gibt (Manuel, 17.12.2026). Namen wie in der Liste oben.
+export const personalTrainingCoaches: Record<StandortKey, string[]> = {
+  mannheim: ['Brian', 'Filo', 'Patrick', 'Matze', 'Manuel'],
+  heidelberg: ['Chris', 'Fee', 'Patrick', 'Manuel'],
+};
+
 export type Coach = { name: string; rolle: string; bild: ImageMetadata };
 
 export const coaches: Record<StandortKey, { fest: Coach[]; aushilfen: string[] }> = {

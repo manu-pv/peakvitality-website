@@ -5,6 +5,7 @@
 // dann als sichtbares TODO und fehlt im FAQPage-Schema.
 import { physio, preise, standorte, type StandortKey } from './site';
 import { behandlungenIn, therapeutenIn } from './physio';
+import { personalTrainingCoaches } from './coaches';
 
 export type Faq = { frage: string; antwort: string | null };
 
@@ -282,11 +283,15 @@ export const faqCrossfitHeidelberg: Faq[] = [
 export const faqPersonalTraining: Faq[] = [
   {
     frage: 'Was kostet Personal Training bei Peak Vitality?',
-    antwort: `Personal Training gibt es ${preise.liste[1].preis} inkl. MwSt. Was genau zu Deinen Zielen passt, besprechen wir im kostenlosen Beratungsgespräch.`,
+    antwort: `Eine Einheit Personal Training kostet ${preise.personalTraining.map((e) => `${e.preis} für ${e.dauer}`).join(' und ')}, jeweils inkl. MwSt. Wie oft und wie lange Du trainierst, besprechen wir im kostenlosen Beratungsgespräch.`,
   },
   {
     frage: 'Wo findet das Personal Training statt?',
     antwort: `In unseren beiden Boxen: in Mannheim-Sandhofen (${standorte.mannheim.strasse}) und in Heidelberg (${standorte.heidelberg.strasse}). Du trainierst an dem Standort, der für Dich besser liegt.`,
+  },
+  {
+    frage: 'Wer sind die Coaches im Personal Training?',
+    antwort: `In Mannheim ${aufzaehlung(personalTrainingCoaches.mannheim)}, in Heidelberg ${aufzaehlung(personalTrainingCoaches.heidelberg)}. Wer am besten zu Deinen Zielen passt, klären wir im Beratungsgespräch.`,
   },
   {
     frage: 'Brauche ich Erfahrung für Personal Training?',

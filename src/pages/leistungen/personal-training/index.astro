@@ -5,6 +5,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import LeistungHero from '../../../components/LeistungHero.astro';
 import FaqBlock from '../../../components/FaqBlock.astro';
+import CoachListe from '../../../components/standort/CoachListe.astro';
 import { site, standorte, preise } from '../../../data/site';
 import { faqPersonalTraining } from '../../../data/faq';
 import heroBild from '../../../assets/images/mannheim/hero/mannheim-trainingshalle-rigs-gegenlicht.jpg';
@@ -12,7 +13,6 @@ import teamBild from '../../../assets/images/mannheim/quer/mannheim-team-patrick
 import skierg from '../../../assets/images/mannheim/hoch/mannheim-training-skierg-bikeerg.jpg';
 
 const ctaHref = `${site.cta.href}?interesse=personal-training`;
-const preisPT = preise.liste.find((p) => p.titel === 'Personal Training')!;
 
 const ablauf = [
   {
@@ -168,8 +168,19 @@ const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-
     <div class="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-2">
       <div>
         <p class={`${eyebrow} text-cyanblau`}>Preis</p>
-        <h2 class={`${h2} text-black`}>Personal Training {preisPT.preis}</h2>
+        <h2 class={`${h2} text-black`}>Was kostet Personal Training?</h2>
+        <dl class="mt-8 grid grid-cols-2 gap-4">
+          {
+            preise.personalTraining.map((e) => (
+              <div class="bg-black p-6 text-white">
+                <dt class="text-xs font-semibold tracking-[0.16em] text-tuerkis uppercase">{e.dauer}</dt>
+                <dd class="mt-2 text-4xl font-extrabold">{e.preis}</dd>
+              </div>
+            ))
+          }
+        </dl>
         <p class="mt-6 text-lg">
+          Preis pro Einheit.{' '}
           {preise.hinweis} Alle Mitgliedschaften und Karten findest Du bei den{' '}
           <a href="/leistungen/training-crossfit/preise/" class={link}>Preisen</a>.
         </p>
@@ -193,6 +204,22 @@ const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-
           }
         </ul>
       </div>
+    </div>
+  </section>
+
+  <!-- COACHES -->
+  <section class="px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-cyanblau`}>Deine Coaches</p>
+      <h2 class={`${h2} max-w-[760px] text-black`}>Wer Dich im Personal Training betreut</h2>
+      <p class="mt-6 max-w-[760px] text-lg">
+        An beiden Standorten geben diese Coaches Personal Training. Wer am besten zu Deinen Zielen passt, klären wir im
+        Beratungsgespräch.
+      </p>
+      <h3 class="mt-14 text-2xl font-extrabold text-black">Mannheim</h3>
+      <CoachListe standort="mannheim" personalTraining />
+      <h3 class="mt-16 text-2xl font-extrabold text-black">Heidelberg</h3>
+      <CoachListe standort="heidelberg" personalTraining />
     </div>
   </section>
 

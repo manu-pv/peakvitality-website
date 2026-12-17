@@ -1,13 +1,19 @@
 ---
 // Porträts der Coaches eines Standorts, darunter die Aushilfen.
 import { Image } from 'astro:assets';
-import { coaches } from '../../data/coaches';
+import { coaches, personalTrainingCoaches } from '../../data/coaches';
 import type { StandortKey } from '../../data/site';
 
 interface Props {
   standort: StandortKey;
+  /** Nur die Coaches zeigen, die Personal Training geben, ohne Aushilfen */
+  personalTraining?: boolean;
 }
-const { fest, aushilfen } = coaches[Astro.props.standort];
+const { standort, personalTraining = false } = Astro.props;
+const fest = personalTraining
+  ? coaches[standort].fest.filter((c) => personalTrainingCoaches[standort].includes(c.name))
+  : coaches[standort].fest;
+const aushilfen = personalTraining ? [] : coaches[standort].aushilfen;
 const aufzaehlung = (t: string[]) => (t.length > 1 ? `${t.slice(0, -1).join(', ')} und ${t.at(-1)}` : (t[0] ?? ''));
 ---
 

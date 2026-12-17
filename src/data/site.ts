@@ -95,13 +95,18 @@ export const preise = {
   hinweis: 'Alle Preise inkl. MwSt.',
   liste: [
     { titel: 'Mitgliedschaften', preis: 'ab 139 €', text: 'Unbegrenzt oder dreimal pro Woche trainieren. Laufzeit 52 Wochen ab Startdatum.' },
-    { titel: 'Personal Training', preis: 'ab 65 €', text: 'Training mit Deinem persönlichen Coach, nach Deinem individuellen Plan.' },
+    { titel: 'Personal Training', preis: 'ab 65 €', text: 'Training mit Deinem persönlichen Coach, nach Deinem individuellen Plan. 30 Minuten 65 €, 60 Minuten 95 €.' },
     { titel: '10er-Karte', preis: '189 €', text: 'Zehn Trainings in der Gruppe, ohne Mitgliedschaft.' },
   ],
   // Mitgliedsbeiträge werden alle 4 Wochen berechnet (Manuel, 15.12.2026)
   zeitraumMitgliedschaft: 'pro 4 Wochen',
   laufzeit: '52 Wochen ab Startdatum',
   familienbonus: 'Sind beide Eltern Mitglied, trainieren ihre Kinder unter 18 Jahren kostenlos.',
+  // Personal Training pro Einheit (Manuel, 17.12.2026)
+  personalTraining: [
+    { dauer: '30 Minuten', preis: '65 €' },
+    { dauer: '60 Minuten', preis: '95 €' },
+  ],
 };
 
 // Physiotherapie: eigene Kontaktwege und Öffnungszeiten je Praxis
