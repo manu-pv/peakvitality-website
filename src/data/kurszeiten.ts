@@ -43,6 +43,12 @@ export const fundamentalKurse: Record<StandortKey, { tag: Tag; zeit: string }[]>
   ],
 };
 
+/**
+ * Live Calls: Teil des Onramps. Patrick spricht über Training, Fitness, Ernährung, Mindset,
+ * Regeneration, Schlaf, Gesundheit und Longevity (Manuel, 17.12.2026). Zeit aus Wodify.
+ */
+export const liveCalls = { tag: 'Do' as Tag, zeit: '19:30', leitung: 'Patrick' };
+
 /** Weitere regelmäßige Kurse laut Wodify, ohne Kinderkurse */
 export const weitereKurse: Record<StandortKey, string[]> = {
   mannheim: ['Endurance (Zone 2) am Sonntag', 'Olympic Weightlifting', 'Hybrid Training', 'Mobility'],

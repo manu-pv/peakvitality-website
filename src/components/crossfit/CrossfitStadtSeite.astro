@@ -10,7 +10,7 @@ import FaqBlock from '../FaqBlock.astro';
 import CoachListe from '../standort/CoachListe.astro';
 import { site, standorte, type StandortKey } from '../../data/site';
 import { einstieg } from '../../data/einstieg';
-import { crossfitKurse, fundamentalKurse, weitereKurse, tagName, type Tag } from '../../data/kurszeiten';
+import { crossfitKurse, fundamentalKurse, liveCalls, weitereKurse, tagName, type Tag } from '../../data/kurszeiten';
 import { bewertungen, bewertungenPreis } from '../../data/bewertungen';
 import type { Faq } from '../../data/faq';
 
@@ -107,6 +107,10 @@ const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-
         <p class="mt-2 text-lg">
           In Deinen ersten 8 Wochen lernst Du hier die Grundlagen, begleitend zu den normalen Kursen. In {s.name}:{' '}
           {fundamentalKurse[p.standort].map((f) => `${tagName[f.tag]} ${f.zeit}`).join(' · ')}.
+        </p>
+        <p class="mt-3 text-lg">
+          Dazu hast Du Zugang zu den Live Calls, {tagName[liveCalls.tag].toLowerCase()}s um {liveCalls.zeit} Uhr. {liveCalls.leitung} spricht
+          dort über Training, Ernährung, Mindset, Regeneration und Schlaf, also alles, was Gesundheit und Longevity betrifft.
         </p>
       </div>
       <p class="mt-8 max-w-[760px] text-lg">
