@@ -1,6 +1,7 @@
 ---
-// Live-Kursplan aus Wodify. Lädt erst nach Klick (keine externen Ressourcen ohne Einwilligung),
-// alternativ als Link in neuem Tab.
+// Live-Kursplan aus Wodify. Lädt automatisch nach Einwilligung in CCM19 (Gruppe tracking.wodifyGruppe),
+// sonst erst nach Klick. Alternativ als Link in neuem Tab.
+import { tracking } from '../../data/site';
 interface Props {
   url: string;
   standort: string;
@@ -33,16 +34,27 @@ const { url, standort } = Astro.props;
 </div>
 
 <script>
+  function laden(btn: HTMLButtonElement) {
+    const box = btn.closest('[data-wodify]');
+    if (!box || !btn.dataset.url) return;
+    const iframe = document.createElement('iframe');
+    iframe.src = btn.dataset.url;
+    iframe.title = `Live-Kursplan ${btn.dataset.standort ?? ''}`;
+    iframe.className = 'block h-[640px] w-full border-0';
+    iframe.loading = 'lazy';
+    box.replaceChildren(iframe);
+  }
+  const alleLaden = () => document.querySelectorAll<HTMLButtonElement>('[data-wodify-laden]').forEach(laden);
+
   document.querySelectorAll<HTMLButtonElement>('[data-wodify-laden]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const box = btn.closest('[data-wodify]');
-      if (!box || !btn.dataset.url) return;
-      const iframe = document.createElement('iframe');
-      iframe.src = btn.dataset.url;
-      iframe.title = `Live-Kursplan ${btn.dataset.standort ?? ''}`;
-      iframe.className = 'block h-[640px] w-full border-0';
-      iframe.loading = 'lazy';
-      box.replaceChildren(iframe);
-    });
+    btn.addEventListener('click', () => laden(btn));
   });
+  if ((window as Window & { wodifyErlaubt?: boolean }).wodifyErlaubt) alleLaden();
+  window.addEventListener('wodify-erlaubt', alleLaden);
+</script>
+
+<!-- Wird von CCM19 erst nach Einwilligung für die Gruppe ausgeführt -->
+<script is:inline type="text/x-ccm-loader" data-ccm-loader-group={tracking.wodifyGruppe}>
+  window.wodifyErlaubt = true;
+  window.dispatchEvent(new Event('wodify-erlaubt'));
 </script>

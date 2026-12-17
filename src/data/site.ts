@@ -40,6 +40,9 @@ export const tracking = {
   // Ebenso bei der Einbindung "Calendly". Sie darf dort nicht als technisch
   // notwendig eingestuft sein, sonst lädt der Kalender ohne Einwilligung.
   calendlyGruppe: 'calendly',
+  // CCM19-Einbindung "Wodify" (Live-Kursplan). Gruppe muss in CCM19 angelegt sein,
+  // sonst bleibt es beim Nachladen per Klick.
+  wodifyGruppe: 'wodify',
 };
 
 // Öffnungszeiten, gleich für beide Standorte (Manuel, 11.12.2026)
