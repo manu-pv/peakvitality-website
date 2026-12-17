@@ -471,7 +471,7 @@ export const faqKursplan: Faq[] = [
   {
     frage: 'Wann finden die CrossFit-Kurse statt?',
     antwort:
-      'Montag bis Freitag ab 6:00 Uhr morgens, am Vormittag und am Nachmittag bis 19:30 Uhr, samstags am Vormittag. Das gilt für Mannheim und Heidelberg, die genauen Zeiten je Standort stehen oben auf dieser Seite.',
+      'Montag bis Freitag ab 6:00 Uhr morgens, am Vormittag und am Nachmittag bis 19:30 Uhr, samstags am Vormittag. Das gilt für Mannheim und Heidelberg, die genauen Zeiten je Standort zeigt Dir der Live-Kursplan.',
   },
   {
     frage: 'Wie lange dauert ein Kurs?',
