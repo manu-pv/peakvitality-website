@@ -394,3 +394,45 @@ export const faqStoffwechselanalyse: Faq[] = [
       'Die Stoffwechselanalyse misst in fünf Minuten in Ruhe, wie viel Energie Dein Körper verbraucht. Die Leistungsdiagnostik misst unter Belastung auf Bike oder Rower und liefert Pulsbereiche und Schwellen für Dein Training.',
   },
 ];
+
+// Ernährungsberatung: Ablauf aus den internen Prozess-Dokumenten, ohne Preise (Manuel, 17.12.2026)
+export const faqErnaehrungsberatung: Faq[] = [
+  {
+    frage: 'Was kostet die Ernährungsberatung?',
+    antwort:
+      'Das hängt davon ab, wie lange wir Dich begleiten. Welche Laufzeit zu Deinem Ziel passt und was sie kostet, besprechen wir im kostenlosen Beratungsgespräch.',
+  },
+  {
+    frage: 'Wie lange dauert die Ernährungsberatung?',
+    antwort:
+      'Du wählst eine Laufzeit von 3, 6 oder 12 Monaten. In 3 Monaten legst Du die Grundlagen, mit 6 oder 12 Monaten gehst Du tiefer und machst die neuen Gewohnheiten zu Deinem Alltag.',
+  },
+  {
+    frage: 'Wo findet die Ernährungsberatung statt?',
+    antwort: `Das Erstgespräch findet in einer unserer Boxen statt, in Mannheim-Sandhofen (${standorte.mannheim.strasse}) oder in Heidelberg (${standorte.heidelberg.strasse}). Die Feedback-Gespräche danach führst Du vor Ort oder per Zoom.`,
+  },
+  {
+    frage: 'Wer sind die Ernährungscoaches?',
+    antwort: 'Filo und Fee, unsere beiden Ernährungscoaches. Sie beraten Dich in Mannheim und in Heidelberg.',
+  },
+  {
+    frage: 'Ist die Stoffwechselanalyse enthalten?',
+    antwort:
+      'Ja. Zum Start messen wir Deinen Grundumsatz mit der Stoffwechselanalyse. So arbeiten wir mit Deinen echten Werten statt mit Schätzungen.',
+  },
+  {
+    frage: 'Muss ich jede Kalorie zählen?',
+    antwort:
+      'Nein, nicht dauerhaft. Zu Beginn führst Du eine Woche lang ein Ernährungsprotokoll in der App Nutrilize, per Foto oder Sprachnachricht geht das schnell. Danach stimmt Dein Coach das Tracking auf Dein Ziel ab.',
+  },
+  {
+    frage: 'Bekomme ich eine Diät oder einen festen Ernährungsplan?',
+    antwort:
+      'Keine Diät und keine Dogmen. Wir legen Deine Makroverteilung fest und arbeiten mit Rezeptideen, die zu Deinem Alltag passen. Schritt für Schritt baust Du Gewohnheiten auf, die bleiben.',
+  },
+  {
+    frage: 'Wie läuft der Start ab?',
+    antwort:
+      'Nach dem kostenlosen Beratungsgespräch kommst Du zum Erstgespräch, etwa 60 Minuten. Dort klären wir Dein Ziel, machen Messungen, Fotos und die Stoffwechselanalyse und richten die App ein. Nach einer Woche Ernährungsprotokoll besprechen wir die Ergebnisse und legen los.',
+  },
+];

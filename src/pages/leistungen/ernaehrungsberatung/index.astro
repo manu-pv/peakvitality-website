@@ -1,0 +1,295 @@
+---
+// Ernährungsberatung. Inhalt der alten Seite übernommen, Ablauf und Laufzeiten nach den internen
+// Prozess-Dokumenten (Google Drive, Stand 2026). Keine Preise, keine App-Pakete, keine Kombi-Pakete;
+// Feedback-Calls "in regelmäßigen Abständen". Coaches Filo und Fee, Mannheim und Heidelberg
+// (Manuel, 17.12.2026).
+import { Image } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import LeistungHero from '../../../components/LeistungHero.astro';
+import FaqBlock from '../../../components/FaqBlock.astro';
+import { site, standorte } from '../../../data/site';
+import { coaches } from '../../../data/coaches';
+import { faqErnaehrungsberatung } from '../../../data/faq';
+import heroBild from '../../../assets/images/mannheim/quer/mannheim-community-bereich-holztisch.jpg';
+
+const ctaHref = `${site.cta.href}?interesse=ernaehrung`;
+
+const team = [coaches.mannheim.fest.find((c) => c.name === 'Filo')!, coaches.heidelberg.fest.find((c) => c.name === 'Fee')!];
+
+const fuerDich = [
+  'Du hast schon vieles ausprobiert, aber die Erfolge bleiben aus.',
+  'Zwischen Job, Familie und Training bleibt für gutes Essen kaum Zeit.',
+  'Du weißt nicht genau, was und wie viel Du essen solltest.',
+  'Du willst mehr Energie, weniger Gewicht und jemanden, der Dich dabei begleitet.',
+];
+
+const ablauf = [
+  {
+    titel: 'Beratungsgespräch',
+    text: 'Im kostenlosen Beratungsgespräch lernen wir uns kennen, sprechen über Dein Ziel und finden die Laufzeit, die zu Dir passt.',
+  },
+  {
+    titel: 'Erstgespräch und Messungen',
+    text: 'In etwa 60 Minuten klären wir Dein Ziel genau, machen Messungen und Fotos und bestimmen Deinen Grundumsatz mit der Stoffwechselanalyse. Dazu richten wir mit Dir die App Nutrilize ein.',
+  },
+  {
+    titel: 'Eine Woche Ernährungsprotokoll',
+    text: 'Du isst wie immer und hältst es in der App fest, per Foto oder Sprachnachricht. Danach besprechen wir das Protokoll mit Dir, vor Ort oder per Zoom, und legen Deine Makroverteilung fest.',
+  },
+  {
+    titel: 'Begleitung durch Deinen Coach',
+    text: 'In regelmäßigen Feedback-Calls passt Dein Coach den Plan an und setzt Dir einen Fokus für die nächsten Wochen. Check-ins mit Gewicht, Fotos und Maßen zeigen Deinen Fortschritt. Fragen stellst Du zwischendurch im Chat der App.',
+  },
+  {
+    titel: 'Endmessung und nächste Schritte',
+    text: 'Am Ende messen wir, was sich verändert hat, und besprechen, wie es für Dich weitergeht.',
+  },
+];
+
+const laufzeiten = [
+  {
+    dauer: '3 Monate',
+    titel: 'Grundlagen und Umsetzung',
+    themen: ['Was ausgewogene Ernährung ausmacht', 'Grundumsatz, Leistungsumsatz und Alltagsbewegung', 'Wasser und Makronährstoffe', 'Schlaf, Gewohnheiten und Routinen', 'Meal-Prep-Rezepte mit Einkaufsliste'],
+  },
+  {
+    dauer: '6 Monate',
+    titel: 'Verstehen und optimieren',
+    themen: ['Alles aus den Grundlagen', 'Mikronährstoffe, Alkohol und Proteinpulver', 'Essen rund ums Training', 'Regeneration und Mindset', 'Zwei Stoffwechselanalysen'],
+  },
+  {
+    dauer: '12 Monate',
+    titel: 'Leben und automatisieren',
+    themen: ['Alles aus 6 Monaten', 'Hunger, Heißhunger und Stress im Alltag', 'Gemeinsam einkaufen und kochen', 'Sinnvolle Supplements', 'Gewohnheiten, die ohne Tracking halten'],
+  },
+];
+
+const vorteile = [
+  {
+    titel: 'Passt in Deinen Alltag',
+    text: 'Du bekommst Klarheit, Struktur und Lösungen, die zwischen Meetings und Familienabend funktionieren. Ohne Dogmen und ohne komplizierte Diäten.',
+  },
+  {
+    titel: 'Auf Deinen Werten aufgebaut',
+    text: 'Grundlage sind Deine gemessenen Werte aus der Stoffwechselanalyse und Deinem Ernährungsprotokoll, keine Schätzungen aus dem Internet.',
+  },
+  {
+    titel: 'Jemand, der dranbleibt',
+    text: 'Dein Coach begleitet Dich über die ganze Laufzeit: regelmäßige Feedback-Calls, Check-ins und Chat in der App. Allein durchhalten musst Du nicht.',
+  },
+];
+
+const eyebrow = 'mb-4 text-xs font-semibold tracking-[0.16em] uppercase';
+const h2 = 'text-[32px] leading-[1.08] font-extrabold sm:text-[40px] lg:text-5xl';
+const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-offset-4 hover:decoration-current';
+---
+
+<BaseLayout
+  title="Ernährungsberatung | Peak Vitality"
+  description="Ernährungsberatung in Mannheim und Heidelberg: Stoffwechselanalyse, persönlicher Coach und App-Begleitung über 3, 6 oder 12 Monate. Ohne Diät-Dogmen."
+  ctaBand={false}
+>
+  <LeistungHero
+    eyebrow="Ernährungsberatung"
+    titel="Ernährungs­beratung"
+    text="Gesund essen fühlt sich kompliziert, stressig oder frustrierend an? Mit Deinem Coach, Deinen echten Werten und einem Plan, der in Deinen Alltag passt, wird es einfach."
+    bild={heroBild}
+    bildAlt="Community-Bereich mit Holztisch bei Peak Vitality in Mannheim"
+    ctaHref={ctaHref}
+    infos={['Mit Stoffwechselanalyse', 'Mannheim & Heidelberg']}
+  />
+
+  <!-- FÜR DICH -->
+  <section class="px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-2">
+      <div>
+        <p class={`${eyebrow} text-cyanblau`}>Ernährungsberatung bei Peak Vitality</p>
+        <h2 class={`${h2} text-black`}>Individuell. Nachhaltig. Effektiv.</h2>
+        <p class="mt-6 text-lg leading-relaxed">
+          Unsere Ernährungsberatung ist kein Diätplan aus der Schublade. Du startest mit Deinen gemessenen Werten aus der{' '}
+          <a href="/leistungen/stoffwechselanalyse/" class={link}>Stoffwechselanalyse</a>, und Dein Coach begleitet Dich
+          über Monate, bis die neuen Gewohnheiten von allein laufen.
+        </p>
+      </div>
+      <div>
+        <p class="text-lg font-bold text-black">Die Ernährungsberatung ist für Dich, wenn:</p>
+        <ul class="mt-6 space-y-4">
+          {
+            fuerDich.map((f) => (
+              <li class="flex gap-4 border-l-4 border-tuerkis bg-eisblau px-6 py-4 text-lg">{f}</li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABLAUF -->
+  <section class="bg-black px-4 py-20 text-white sm:px-6 lg:py-28">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-tuerkis`}>Ablauf</p>
+      <h2 class={`${h2} max-w-[760px]`}>Wie läuft die Ernährungsberatung ab?</h2>
+      <ol class="mt-14 max-w-[900px]">
+        {
+          ablauf.map((a, i) => (
+            <li class="flex gap-7 border-t border-anthrazit py-7 last:border-b">
+              <span class="min-w-16 text-[40px] leading-none font-extrabold text-tuerkis" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <h3 class="text-xl font-bold">{a.titel}</h3>
+                <p class="mt-2 leading-relaxed text-lichtgrau">{a.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <a
+        href={ctaHref}
+        class="mt-12 inline-block rounded-[2px] bg-tuerkis px-7 py-[18px] text-sm font-bold tracking-[0.08em] text-black uppercase transition hover:bg-white"
+      >
+        {site.cta.text}
+      </a>
+      <p class="mt-4 text-sm text-lichtgrau">{site.cta.info}</p>
+    </div>
+  </section>
+
+  <!-- LAUFZEITEN -->
+  <section class="px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-cyanblau`}>Laufzeiten</p>
+      <h2 class={`${h2} max-w-[760px] text-black`}>3, 6 oder 12 Monate</h2>
+      <p class="mt-6 max-w-[760px] text-lg leading-relaxed">
+        Je länger wir Dich begleiten, desto tiefer gehen wir. Welche Laufzeit zu Deinem Ziel passt und was sie kostet,
+        klären wir im kostenlosen Beratungsgespräch.
+      </p>
+      <ul class="mt-12 grid gap-6 lg:grid-cols-3">
+        {
+          laufzeiten.map((l) => (
+            <li class="flex flex-col bg-black p-8 text-white lg:p-10">
+              <p class="text-xs font-bold tracking-[0.16em] text-tuerkis uppercase">{l.dauer}</p>
+              <h3 class="mt-3 text-2xl font-extrabold">{l.titel}</h3>
+              <ul class="mt-6 space-y-2 text-lichtgrau">
+                {l.themen.map((t) => (
+                  <li class="flex gap-3">
+                    <span class="text-tuerkis" aria-hidden="true">✓</span>
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- VORTEILE -->
+  <section class="bg-eisblau px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-cyanblau`}>Warum mit Coach</p>
+      <h2 class={`${h2} max-w-[760px] text-black`}>Vorteile unserer Ernährungsberatung</h2>
+      <ul class="mt-12 grid gap-6 lg:grid-cols-3">
+        {
+          vorteile.map((v) => (
+            <li class="bg-white p-8">
+              <h3 class="text-[22px] font-bold text-black">{v.titel}</h3>
+              <p class="mt-3 leading-relaxed">{v.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- COACHES UND STANDORTE -->
+  <section class="px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-2">
+      <div>
+        <p class={`${eyebrow} text-cyanblau`}>Deine Coaches</p>
+        <h2 class={`${h2} text-black`}>Filo und Fee</h2>
+        <ul class="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 lg:gap-x-8">
+          {
+            team.map((c) => (
+              <li>
+                <Image
+                  src={c.bild}
+                  alt={`${c.name}, Ernährungscoach bei Peak Vitality`}
+                  widths={[320, 480, 640]}
+                  sizes="(min-width: 1024px) 280px, 50vw"
+                  class="aspect-4/5 w-full object-cover object-top"
+                />
+                <h3 class="mt-4 text-[22px] font-bold text-black">{c.name}</h3>
+                <p class="mt-1">Ernährungscoach</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <p class={`${eyebrow} text-cyanblau`}>Standorte</p>
+        <h2 class={`${h2} text-black`}>In Mannheim und Heidelberg</h2>
+        <p class="mt-6 text-lg leading-relaxed">
+          Das Erstgespräch findet in einer unserer Boxen statt. Die Feedback-Gespräche danach führst Du vor Ort oder per
+          Zoom, so wie es in Deine Woche passt.
+        </p>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+          {
+            Object.values(standorte).map((s) => (
+              <li>
+                <a href={s.seite} class="group flex items-center justify-between gap-4 bg-black p-6 text-white hover:bg-anthrazit">
+                  <span>
+                    <span class="block text-xs font-semibold tracking-[0.16em] text-tuerkis uppercase">{s.strasse}</span>
+                    <span class="mt-1 block text-xl font-extrabold">Standort {s.name}</span>
+                  </span>
+                  <span class="text-xl text-tuerkis transition group-hover:translate-x-1" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASST DAZU -->
+  <section class="bg-black px-4 py-20 text-white sm:px-6 lg:py-24">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-tuerkis`}>Passt dazu</p>
+      <ul class="grid gap-4 md:grid-cols-3">
+        {
+          [
+            { label: 'Leistung', titel: 'Stoffwechselanalyse', href: '/leistungen/stoffwechselanalyse/' },
+            { label: 'Wissen', titel: 'Protein-Guide', href: '/blog/ernaehrung/protein-guide/' },
+            { label: 'Wissen', titel: 'Kreatin-Guide', href: '/blog/ernaehrung/kreatin-guide/' },
+          ].map((k) => (
+            <li>
+              <a href={k.href} class="group flex h-full items-center justify-between gap-4 border border-anthrazit p-6 hover:bg-anthrazit">
+                <span>
+                  <span class="block text-xs font-semibold tracking-[0.16em] text-tuerkis uppercase">{k.label}</span>
+                  <span class="mt-1 block text-xl font-extrabold">{k.titel}</span>
+                </span>
+                <span class="text-xl text-tuerkis transition group-hover:translate-x-1" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <FaqBlock faqs={faqErnaehrungsberatung} titel="Häufige Fragen zur Ernährungsberatung" />
+
+  <section class="bg-tuerkis px-4 py-20 text-black sm:px-6 lg:py-24">
+    <div class="mx-auto max-w-[1240px]">
+      <h2 class="max-w-[760px] text-4xl leading-[1.02] font-extrabold sm:text-5xl">Essen, das zu Deinem Leben passt.</h2>
+      <p class="mt-5 max-w-[560px] text-lg">{site.cta.info}. Danach weißt Du, welche Laufzeit zu Dir passt und wie Dein Start aussieht.</p>
+      <a
+        href={ctaHref}
+        class="mt-8 inline-block rounded-[2px] bg-black px-7 py-[18px] text-sm font-bold tracking-[0.08em] text-white uppercase transition hover:bg-anthrazit"
+      >
+        {site.cta.text}
+      </a>
+    </div>
+  </section>
+</BaseLayout>
