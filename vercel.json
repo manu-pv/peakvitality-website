@@ -20,6 +20,7 @@
     { "source": "/beratungsgespraech{/}?", "destination": "/beratung-uebersicht/", "statusCode": 301 },
     { "source": "/footer{/}?", "destination": "/", "statusCode": 301 },
     { "source": "/beratung-standort{/}?", "destination": "/beratung-uebersicht/", "statusCode": 301 },
+    { "source": "/beratungsgespraech-ernaehrungsberatung{/}?", "destination": "/beratung-uebersicht/?interesse=ernaehrung", "statusCode": 301 },
     { "source": "/category/blog{/}?", "destination": "/wissen/", "statusCode": 301 },
     { "source": "/category/blog/:kategorie{/}?", "destination": "/wissen/", "statusCode": 301 },
     { "source": "/category/jobs{/}?", "destination": "/karriere/", "statusCode": 301 },
