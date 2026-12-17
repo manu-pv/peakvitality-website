@@ -37,12 +37,21 @@ const { url, standort } = Astro.props;
   function laden(btn: HTMLButtonElement) {
     const box = btn.closest('[data-wodify]');
     if (!box || !btn.dataset.url) return;
+    // Wodify zeigt erst ab ca. 800 px Breite die ganze Woche, darunter nur einen Tag.
+    // Auf dem Handy deshalb fest 820 px breit und seitlich wischbar.
     const iframe = document.createElement('iframe');
     iframe.src = btn.dataset.url;
     iframe.title = `Live-Kursplan ${btn.dataset.standort ?? ''}`;
-    iframe.className = 'block h-[640px] w-full border-0';
+    iframe.className = 'block h-[900px] w-full min-w-[820px] border-0';
     iframe.loading = 'lazy';
-    box.replaceChildren(iframe);
+    const scroller = document.createElement('div');
+    scroller.className = 'overflow-x-auto';
+    scroller.append(iframe);
+    const tipp = document.createElement('p');
+    tipp.className = 'px-4 py-3 text-sm text-anthrazit md:hidden';
+    tipp.textContent = 'Seitlich wischen, um die ganze Woche zu sehen →';
+    box.classList.remove('p-6', 'sm:p-8');
+    box.replaceChildren(tipp, scroller);
   }
   const alleLaden = () => document.querySelectorAll<HTMLButtonElement>('[data-wodify-laden]').forEach(laden);
 
