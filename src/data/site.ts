@@ -102,6 +102,8 @@ export const preise = {
   zeitraumMitgliedschaft: 'pro 4 Wochen',
   laufzeit: '52 Wochen ab Startdatum',
   familienbonus: 'Sind beide Eltern Mitglied, trainieren ihre Kinder unter 18 Jahren kostenlos.',
+  // Leistungsdiagnostik, in Mannheim und Heidelberg (Manuel, 17.12.2026)
+  leistungsdiagnostik: '149 €',
   // Personal Training pro Einheit (Manuel, 17.12.2026)
   personalTraining: [
     { dauer: '30 Minuten', preis: '65 €' },

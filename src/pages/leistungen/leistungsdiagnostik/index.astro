@@ -5,10 +5,13 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import LeistungHero from '../../../components/LeistungHero.astro';
 import FaqBlock from '../../../components/FaqBlock.astro';
-import { site } from '../../../data/site';
+import { site, standorte, preise } from '../../../data/site';
+import { coaches } from '../../../data/coaches';
 import { faqLeistungsdiagnostik } from '../../../data/faq';
 import heroBild from '../../../assets/images/blog/leistungsdiagnostik-atemmaske-bike.jpg';
 import introBild from '../../../assets/images/mannheim/hoch/mannheim-training-skierg-bikeerg.jpg';
+
+const chris = coaches.heidelberg.fest.find((c) => c.name === 'Chris')!;
 
 const ctaHref = `${site.cta.href}?interesse=diagnostik`;
 
@@ -19,11 +22,11 @@ const ablauf = [
   },
   {
     titel: 'Test durchführen',
-    text: 'Du fährst auf dem Concept2 Bike oder ruderst auf dem Concept2 Rower und atmest dabei durch eine Maske. Alle 3 Minuten steigt die Leistung in Watt, bis Du sie nicht mehr halten kannst. Das dauert 10 bis 30 Minuten. Ein Coach betreut Dich die ganze Zeit.',
+    text: 'Du fährst auf dem Concept2 Bike oder ruderst auf dem Concept2 Rower und atmest dabei durch eine Maske. Alle 3 Minuten steigt die Leistung in Watt, bis Du sie nicht mehr halten kannst. Das dauert 10 bis 30 Minuten. Unser Headcoach Chris betreut Dich die ganze Zeit.',
   },
   {
     titel: 'Ergebnisse besprechen',
-    text: 'Deine Ergebnisse bekommst Du direkt in der uVida App und als ausführliches PDF. Dein Coach erklärt Dir die Werte und gibt Dir konkrete Vorschläge, wie Du Dein Training und Deine Ziele anpasst.',
+    text: 'Deine Ergebnisse bekommst Du direkt in der uVida App und als ausführliches PDF. Chris erklärt Dir die Werte und gibt Dir konkrete Vorschläge, wie Du Dein Training und Deine Ziele anpasst.',
   },
 ];
 
@@ -59,7 +62,7 @@ const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-
 
 <BaseLayout
   title="Leistungsdiagnostik | Peak Vitality"
-  description="Leistungsdiagnostik per Atemgasanalyse: VO2max, Pulsbereiche und Schwellen, ohne Blutabnahme. Test auf Bike oder Rower, Ergebnis direkt danach."
+  description="Leistungsdiagnostik in Mannheim und Heidelberg: VO2max, Pulsbereiche und Schwellen per Atemgasanalyse, ohne Blutabnahme. Ergebnis direkt danach."
   ctaBand={false}
 >
   <LeistungHero
@@ -69,7 +72,7 @@ const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-
     bild={heroBild}
     bildAlt="Leistungsdiagnostik mit Atemmaske auf dem Bike, betreut von einem Coach"
     ctaHref={ctaHref}
-    infos={['Ohne Blutabnahme', 'Ergebnis direkt nach dem Test']}
+    infos={['Ohne Blutabnahme', 'Mannheim & Heidelberg']}
   />
 
   <!-- EINLEITUNG -->
@@ -190,6 +193,52 @@ const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-
           <p class="mt-1">Sonst misst der Test Deine Müdigkeit und nicht Deine Leistung.</p>
         </li>
       </ul>
+    </div>
+  </section>
+
+  <!-- PREIS, STANDORTE UND COACH -->
+  <section class="bg-eisblau px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-2">
+      <div>
+        <p class={`${eyebrow} text-cyanblau`}>Preis und Standorte</p>
+        <h2 class={`${h2} text-black`}>Leistungsdiagnostik für {preise.leistungsdiagnostik}</h2>
+        <p class="mt-6 text-lg leading-relaxed">
+          Inkl. MwSt. Darin enthalten sind der Test, Deine Ergebnisse in der uVida App und als PDF sowie die Besprechung
+          mit Chris. Die Leistungsdiagnostik gibt es in beiden Boxen.
+        </p>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+          {
+            Object.values(standorte).map((s) => (
+              <li>
+                <a href={s.seite} class="group flex items-center justify-between gap-4 bg-black p-6 text-white hover:bg-anthrazit">
+                  <span>
+                    <span class="block text-xs font-semibold tracking-[0.16em] text-tuerkis uppercase">{s.strasse}</span>
+                    <span class="mt-1 block text-xl font-extrabold">Standort {s.name}</span>
+                  </span>
+                  <span class="text-xl text-tuerkis transition group-hover:translate-x-1" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="grid items-end gap-8 sm:grid-cols-[2fr_3fr]">
+        <Image
+          src={chris.bild}
+          alt="Chris, Headcoach bei Peak Vitality"
+          widths={[320, 480, 640]}
+          sizes="(min-width: 1024px) 240px, (min-width: 640px) 40vw, 100vw"
+          class="aspect-4/5 w-full max-w-[320px] object-cover object-top"
+        />
+        <div>
+          <p class={`${eyebrow} text-cyanblau`}>Dein Coach</p>
+          <h3 class="text-[28px] leading-tight font-extrabold text-black">Chris, Headcoach</h3>
+          <p class="mt-4 text-lg leading-relaxed">
+            Chris führt die Leistungsdiagnostik durch, in Mannheim und in Heidelberg. Er betreut Dich während des Tests
+            und übersetzt Deine Werte danach in konkrete Schritte für Dein Training.
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 

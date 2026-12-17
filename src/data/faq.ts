@@ -317,6 +317,18 @@ export const faqPersonalTraining: Faq[] = [
 // Leistungsdiagnostik: Fakten aus der alten Seite und dem Blogartikel /blog/training/leistungsdiagnostik/
 export const faqLeistungsdiagnostik: Faq[] = [
   {
+    frage: 'Was kostet eine Leistungsdiagnostik?',
+    antwort: `Eine Leistungsdiagnostik kostet ${preise.leistungsdiagnostik} inkl. MwSt. Darin enthalten sind der Test, die Ergebnisse in der uVida App und als PDF sowie die Besprechung mit Chris.`,
+  },
+  {
+    frage: 'Wo kann ich eine Leistungsdiagnostik machen?',
+    antwort: `In beiden Boxen: in Mannheim-Sandhofen (${standorte.mannheim.strasse}) und in Heidelberg (${standorte.heidelberg.strasse}).`,
+  },
+  {
+    frage: 'Wer führt die Leistungsdiagnostik durch?',
+    antwort: 'Chris, unser Headcoach. Er betreut Dich während des Tests und bespricht danach die Ergebnisse mit Dir.',
+  },
+  {
     frage: 'Was wird bei der Leistungsdiagnostik gemessen?',
     antwort:
       'Wir messen Deine VO2max, Deine Pulsbereiche, Deine individuelle anaerobe Schwelle (IAAS), Deinen maximalen Fettstoffwechsel (FATmax), die ventilatorischen Schwellen VT1 und VT2, Deine maximale Leistung und wie schnell Du Dich nach der Belastung erholst.',
@@ -332,24 +344,9 @@ export const faqLeistungsdiagnostik: Faq[] = [
       'Nein. Wir bestimmen alle Werte über eine Atemgasanalyse mit dem uVida-System. Du atmest während des Tests durch eine Maske, die Sauerstoff und Kohlendioxid misst.',
   },
   {
-    frage: 'Wie läuft der Test ab?',
-    antwort:
-      'Du fährst auf dem Concept2 Bike oder ruderst auf dem Concept2 Rower. Alle 3 Minuten steigt die geforderte Leistung in Watt. Kannst Du sie nicht mehr 3 Minuten halten, ist der Test beendet. Ein Coach betreut Dich die ganze Zeit.',
-  },
-  {
-    frage: 'Wie bereite ich mich auf die Leistungsdiagnostik vor?',
-    antwort:
-      'Iss mindestens zwei Stunden vorher nichts und trink keine süßen Getränke. Mach 24 Stunden vorher kein intensives Training. So sind die Werte genau.',
-  },
-  {
     frage: 'Muss ich für die Leistungsdiagnostik fit sein?',
     antwort:
       'Nein. Der Test steigert die Belastung in Stufen und endet, wenn Du die Leistung nicht mehr halten kannst. Er misst also genau Dein aktuelles Niveau, egal wo Du gerade stehst.',
-  },
-  {
-    frage: 'Wann bekomme ich die Ergebnisse?',
-    antwort:
-      'Direkt nach dem Test, in der uVida App und als ausführliches PDF. Dein Coach bespricht sie mit Dir und gibt Dir konkrete Empfehlungen für Dein Training.',
   },
   {
     frage: 'Was ist der Unterschied zur Stoffwechselanalyse?',
