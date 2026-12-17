@@ -114,6 +114,16 @@ export const preise = {
     { dauer: '30 Minuten', preis: '65 €' },
     { dauer: '60 Minuten', preis: '95 €' },
   ],
+  // Drop-in pro Kurs, darf auf die Seite (Manuel, 17.12.2026)
+  dropIn: '22 €',
+};
+
+// Drop-in-Buchung in der Wodify Online Sales Page, je Standort (Manuel, 17.12.2026)
+export const dropInBuchung: Record<StandortKey, string> = {
+  mannheim:
+    'https://crossfit-peakvitality.wodify.com/OnlineSalesPage/Main?q=Classes%7cLocationId%3d10681%26OnlineMembershipId%3d246060',
+  heidelberg:
+    'https://crossfit-peakvitality.wodify.com/OnlineSalesPage/Main?q=Classes%7cLocationId%3d11952%26OnlineMembershipId%3d246060',
 };
 
 // Physiotherapie: eigene Kontaktwege und Öffnungszeiten je Praxis

@@ -491,3 +491,26 @@ export const faqKursplan: Faq[] = [
       'Du startest mit dem Onramp, unserem 8-Wochen-Einstiegsprogramm. Dort lernst Du in der Fundamental Class die Grundlagen und trainierst parallel in den normalen Kursen mit. Welche Kurse für Dich passen, klären wir im kostenlosen Beratungsgespräch.',
   },
 ];
+
+// Drop-in: Regeln von der alten Seite, Preis und Links von Manuel (17.12.2026)
+export const faqDropIn: Faq[] = [
+  {
+    frage: 'Was kostet ein Drop-in?',
+    antwort: `Ein Drop-in kostet ${preise.dropIn} inkl. MwSt. pro Kurs. Du buchst und bezahlst direkt online in Wodify.`,
+  },
+  {
+    frage: 'Wer kann einen Drop-in buchen?',
+    antwort:
+      'Erfahrene CrossFitter. Du solltest mindestens 6 Monate in einer offiziellen CrossFit Box trainiert haben, Workouts skalieren können und die gängigen CrossFit-Übungen kennen.',
+  },
+  {
+    frage: 'Geht ein Drop-in in Mannheim und in Heidelberg?',
+    antwort:
+      'Ja, an beiden Standorten. Für jeden Standort gibt es einen eigenen Buchungslink auf dieser Seite. Welche Kurse wann stattfinden, siehst Du im Kursplan.',
+  },
+  {
+    frage: 'Ich habe noch keine CrossFit-Erfahrung. Kann ich trotzdem vorbeikommen?',
+    antwort:
+      'Als Drop-in leider nicht. Für den Einstieg gibt es unser Onramp, ein 8-Wochen-Programm, in dem Du die Grundlagen lernst und parallel in den normalen Kursen mittrainierst. Was zu Dir passt, klären wir im kostenlosen Beratungsgespräch.',
+  },
+];
