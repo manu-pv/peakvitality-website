@@ -1,0 +1,144 @@
+---
+// Kursplan Mannheim und Heidelberg. Wochenzeiten aus src/data/kurszeiten.ts,
+// Live-Kursplan aus Wodify erst nach Klick. URL exakt wie auf der alten Seite (333 Klicks).
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import LeistungHero from '../../../../components/LeistungHero.astro';
+import FaqBlock from '../../../../components/FaqBlock.astro';
+import WodifyKursplan from '../../../../components/kursplan/WodifyKursplan.astro';
+import { site, standorte, oeffnungszeiten, type StandortKey } from '../../../../data/site';
+import {
+  crossfitKurse,
+  fundamentalKurse,
+  weitereKurse,
+  wodifyKursplan,
+  tagName,
+  type Tag,
+} from '../../../../data/kurszeiten';
+import { faqKursplan } from '../../../../data/faq';
+import heroBild from '../../../../assets/images/mannheim/hero/mannheim-trainingshalle-rigs-gegenlicht.jpg';
+
+const aufzaehlung = (teile: string[]) =>
+  teile.length > 1 ? `${teile.slice(0, -1).join(', ')} und ${teile.at(-1)}` : (teile[0] ?? '');
+
+const plaene = (['mannheim', 'heidelberg'] as StandortKey[]).map((key) => {
+  const kurse = crossfitKurse[key];
+  return {
+    key,
+    s: standorte[key],
+    kurse,
+    tage: (Object.keys(kurse) as Tag[]).filter((t) => kurse[t].length > 0),
+  };
+});
+
+const eyebrow = 'mb-4 text-xs font-semibold tracking-[0.16em] uppercase';
+const h2 = 'text-[32px] leading-[1.08] font-extrabold sm:text-[40px] lg:text-5xl';
+const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-offset-4 hover:decoration-current';
+---
+
+<BaseLayout
+  title="Kursplan Mannheim und Heidelberg | Peak Vitality"
+  description="Kursplan von Peak Vitality: CrossFit-Kurse in Mannheim und Heidelberg ab 6 Uhr morgens, 60 Minuten pro Kurs. Dazu Open Gym und Live-Kursplan."
+  ctaBand={false}
+>
+  <LeistungHero
+    eyebrow="Kursplan"
+    titel="Kursplan"
+    text="Wann Du in Mannheim und Heidelberg trainieren kannst. Frühmorgens vor dem ersten Termin, am Vormittag oder nach der Arbeit."
+    bild={heroBild}
+    bildAlt="Trainingshalle in Mannheim mit Rigs im Gegenlicht"
+    ctaHref={`${site.cta.href}?interesse=crossfit`}
+    infos={['Kurse ab 6 Uhr', 'Mannheim & Heidelberg']}
+  />
+
+  <!-- SPRUNGMARKEN -->
+  <section class="px-4 pt-16 sm:px-6 lg:pt-20">
+    <div class="mx-auto max-w-[1240px]">
+      <p class="max-w-[760px] text-lg leading-relaxed">
+        Jeder CrossFit-Kurs dauert 60 Minuten. Unten siehst Du, wie eine normale Woche aussieht. Feiertage und
+        kurzfristige Änderungen zeigt Dir der Live-Kursplan aus Wodify.
+      </p>
+      <ul class="mt-8 flex flex-wrap gap-3">
+        {
+          plaene.map(({ key, s }) => (
+            <li>
+              <a href={`#${key}`} class="inline-block border border-black px-5 py-3 text-sm font-bold tracking-[0.08em] uppercase hover:bg-black hover:text-white">
+                {s.name} ↓
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  {
+    plaene.map(({ key, s, kurse, tage }, i) => (
+      <section id={key} class={`scroll-mt-20 px-4 py-20 sm:px-6 lg:py-24 ${i === 0 ? '' : 'bg-eisblau'}`}>
+        <div class="mx-auto max-w-[1240px]">
+          <p class={`${eyebrow} text-cyanblau`}>{s.strasse}</p>
+          <h2 class={`${h2} text-black`}>Kursplan {s.name}</h2>
+          <dl class="mt-10 grid gap-px bg-lichtgrau sm:grid-cols-2 lg:grid-cols-3">
+            {tage.map((t) => (
+              <div class="bg-white p-6">
+                <dt class="text-sm font-semibold tracking-[0.12em] text-cyanblau uppercase">{tagName[t]}</dt>
+                <dd class="mt-3 flex flex-wrap gap-2">
+                  {kurse[t].map((z) => (
+                    <span class="border border-anthrazit px-3 py-1 text-[15px] font-semibold tabular-nums">{z}</span>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <div class="mt-8 grid gap-6 lg:grid-cols-3">
+            <div class="border-l-4 border-tuerkis bg-white p-6">
+              <h3 class="text-lg font-bold text-black">Fundamental Class</h3>
+              <p class="mt-2">
+                Für Deine ersten 8 Wochen im Onramp:{' '}
+                {fundamentalKurse[key].map((f) => `${tagName[f.tag]} ${f.zeit}`).join(' · ')}.
+              </p>
+            </div>
+            <div class="border-l-4 border-tuerkis bg-white p-6">
+              <h3 class="text-lg font-bold text-black">Weitere Kurse</h3>
+              <p class="mt-2">{aufzaehlung(weitereKurse[key])}. Die Zeiten stehen im Live-Kursplan.</p>
+            </div>
+            <div class="border-l-4 border-tuerkis bg-white p-6">
+              <h3 class="text-lg font-bold text-black">Open Gym</h3>
+              <p class="mt-2">Jeden Tag während der Öffnungszeiten: {oeffnungszeiten}.</p>
+            </div>
+          </div>
+          <div class="mt-8 border border-lichtgrau">
+            <WodifyKursplan url={wodifyKursplan[key]} standort={s.name} />
+          </div>
+          <p class="mt-6">
+            Mehr zum Training in {s.name}:{' '}
+            <a href={key === 'mannheim' ? '/crossfit-mannheim/' : '/crossfit-heidelberg/'} class={link}>
+              CrossFit {s.name}
+            </a>{' '}
+            und{' '}
+            <a href={s.seite} class={link}>
+              Standort {s.name}
+            </a>
+            .
+          </p>
+        </div>
+      </section>
+    ))
+  }
+
+  <FaqBlock faqs={faqKursplan} titel="Häufige Fragen zum Kursplan" />
+
+  <section class="bg-tuerkis px-4 py-20 text-black sm:px-6 lg:py-24">
+    <div class="mx-auto max-w-[1240px]">
+      <h2 class="max-w-[760px] text-4xl leading-[1.02] font-extrabold sm:text-5xl">Welche Zeiten passen in Deine Woche?</h2>
+      <p class="mt-5 max-w-[560px] text-lg">
+        {site.cta.info}. Wir schauen gemeinsam, wie Training in Deinen Kalender passt.
+      </p>
+      <a
+        href={`${site.cta.href}?interesse=crossfit`}
+        class="mt-8 inline-block rounded-[2px] bg-black px-7 py-[18px] text-sm font-bold tracking-[0.08em] text-white uppercase transition hover:bg-anthrazit"
+      >
+        {site.cta.text}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

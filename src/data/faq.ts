@@ -6,6 +6,7 @@
 import { oeffnungszeiten, physio, preise, standorte, type StandortKey } from './site';
 import { behandlungenIn, therapeutenIn } from './physio';
 import { personalTrainingCoaches } from './coaches';
+import { weitereKurse } from './kurszeiten';
 
 export type Faq = { frage: string; antwort: string | null };
 
@@ -462,5 +463,31 @@ export const faqRegeneration: Faq[] = [
     frage: 'Was bringt mir die Sauna nach dem Training?',
     antwort:
       'Viele Mitglieder nutzen sie, um nach dem Training und einem langen Arbeitstag runterzukommen. Die Wärme fördert die Durchblutung. Was Studien zur Wirkung auf Herz, Kreislauf und Erholung zeigen, erklärt Patrick in unserem Blogartikel über die Sauna.',
+  },
+];
+
+// Kursplan: Zeiten aus src/data/kurszeiten.ts (Wodify, 16.12.2026), Open Gym laut alter Seite
+export const faqKursplan: Faq[] = [
+  {
+    frage: 'Wann finden die CrossFit-Kurse statt?',
+    antwort:
+      'Montag bis Freitag ab 6:00 Uhr morgens, am Vormittag und am Nachmittag bis 19:30 Uhr, samstags am Vormittag. Das gilt für Mannheim und Heidelberg, die genauen Zeiten je Standort stehen oben auf dieser Seite.',
+  },
+  {
+    frage: 'Wie lange dauert ein Kurs?',
+    antwort: 'Jeder CrossFit-Kurs dauert 60 Minuten.',
+  },
+  {
+    frage: 'Was ist Open Gym?',
+    antwort: `Open Gym heißt: Du trainierst selbstständig auf der Trainingsfläche, ohne festen Kurs. Das geht an beiden Standorten jeden Tag während der Öffnungszeiten (${oeffnungszeiten}).`,
+  },
+  {
+    frage: 'Welche Kurse gibt es außer CrossFit?',
+    antwort: `In Mannheim ${aufzaehlung(weitereKurse.mannheim)}. In Heidelberg ${aufzaehlung(weitereKurse.heidelberg)}.`,
+  },
+  {
+    frage: 'Ich habe keine Erfahrung. Welchen Kurs besuche ich zuerst?',
+    antwort:
+      'Du startest mit dem Onramp, unserem 8-Wochen-Einstiegsprogramm. Dort lernst Du in der Fundamental Class die Grundlagen und trainierst parallel in den normalen Kursen mit. Welche Kurse für Dich passen, klären wir im kostenlosen Beratungsgespräch.',
   },
 ];

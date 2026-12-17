@@ -1,0 +1,48 @@
+---
+// Live-Kursplan aus Wodify. Lädt erst nach Klick (keine externen Ressourcen ohne Einwilligung),
+// alternativ als Link in neuem Tab.
+interface Props {
+  url: string;
+  standort: string;
+}
+const { url, standort } = Astro.props;
+---
+
+<div class="bg-white p-6 sm:p-8" data-wodify>
+  <div data-wodify-hinweis>
+    <h3 class="text-xl font-bold text-black">Live-Kursplan {standort}</h3>
+    <p class="mt-2 max-w-[640px]">
+      Tagesaktuell mit Feiertagen und Änderungen. Der Kursplan kommt von Wodify. Wenn Du ihn hier lädst, werden Daten
+      an Wodify übertragen.
+    </p>
+    <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <button
+        type="button"
+        class="cursor-pointer rounded-[2px] bg-black px-6 py-4 text-sm font-bold tracking-[0.08em] text-white uppercase transition hover:bg-anthrazit"
+        data-wodify-laden
+        data-url={url}
+        data-standort={standort}
+      >
+        Kursplan hier laden
+      </button>
+      <a href={url} target="_blank" rel="noopener" class="text-sm font-semibold underline underline-offset-4">
+        In Wodify öffnen ↗<span class="sr-only"> (öffnet neue Seite)</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-wodify-laden]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const box = btn.closest('[data-wodify]');
+      if (!box || !btn.dataset.url) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = btn.dataset.url;
+      iframe.title = `Live-Kursplan ${btn.dataset.standort ?? ''}`;
+      iframe.className = 'block h-[640px] w-full border-0';
+      iframe.loading = 'lazy';
+      box.replaceChildren(iframe);
+    });
+  });
+</script>
