@@ -1,0 +1,213 @@
+---
+// Personal Training. Inhalt der alten Seite vollständig übernommen.
+// Vorerst keine Stadtseiten, Mannheim und Heidelberg stehen im Text (Manuel, 16.12.2026).
+import { Image } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import LeistungHero from '../../../components/LeistungHero.astro';
+import FaqBlock from '../../../components/FaqBlock.astro';
+import { site, standorte, preise } from '../../../data/site';
+import { faqPersonalTraining } from '../../../data/faq';
+import heroBild from '../../../assets/images/mannheim/hero/mannheim-trainingshalle-rigs-gegenlicht.jpg';
+import teamBild from '../../../assets/images/mannheim/quer/mannheim-team-patrick-matze-manu.jpg';
+import skierg from '../../../assets/images/mannheim/hoch/mannheim-training-skierg-bikeerg.jpg';
+
+const ctaHref = `${site.cta.href}?interesse=personal-training`;
+const preisPT = preise.liste.find((p) => p.titel === 'Personal Training')!;
+
+const ablauf = [
+  {
+    titel: 'Persönliche Ziele definieren',
+    text: 'Am Anfang steht ein ausführliches Gespräch über Deine Ziele. Ob Du fitter werden, Stress abbauen oder gezielt an Deiner Langlebigkeit arbeiten willst: Wir hören genau zu und setzen den Fokus dort, wo er für Dich am wichtigsten ist.',
+  },
+  {
+    titel: 'Trainingsplanung und Training',
+    text: 'Aus Deinen Zielen entsteht ein Trainingsplan, der genau auf Dein Fitnesslevel abgestimmt ist. Jedes Training ist funktional, effizient und basiert auf den Prinzipien von CrossFit. Dein Coach begleitet jede Einheit, achtet auf saubere Technik und holt das Beste aus Deinem Training heraus. Die Termine richten sich nach Deinem Alltag.',
+  },
+  {
+    titel: 'Regelmäßiger Fortschritts-Check',
+    text: 'In regelmäßigen Abständen prüfen wir, wie nah Du Deinen Zielen schon gekommen bist, und passen den Plan bei Bedarf an. So machst Du nachhaltig Fortschritte und bleibst auf Kurs.',
+  },
+];
+
+const vorteile = [
+  {
+    titel: 'Persönliche Betreuung',
+    text: 'Deine Ziele stehen im Mittelpunkt. Dein Trainingsplan ist auf Deine Bedürfnisse und Dein Fitnesslevel zugeschnitten, und Dein Coach betreut Dich persönlich.',
+  },
+  {
+    titel: 'Klare Ziele, messbarer Fortschritt',
+    text: 'Zu Beginn legen wir gemeinsam klare Ziele fest und überprüfen Deinen Fortschritt regelmäßig. Diese Struktur hilft Dir, Deine Ziele nachhaltig zu erreichen.',
+  },
+  {
+    titel: 'Körperlich und mental stärker',
+    text: 'Training steigert nicht nur Deine Fitness, sondern auch Deine mentale Stärke. Du wirst belastbarer im Alltag und gehst Herausforderungen gelassener an.',
+  },
+  {
+    titel: 'Begleitung bei jedem Schritt',
+    text: 'Du bist nie allein. Dein Coach begleitet Dich durch den ganzen Prozess, damit Du Dich voll auf Deine Fortschritte konzentrieren kannst.',
+  },
+  {
+    titel: 'Termine nach Deinem Kalender',
+    text: 'Wir passen die Trainingszeiten Deinem Zeitplan an. Du bestimmst, wann und wie oft Du trainierst, wir kümmern uns um den Rest.',
+  },
+  {
+    titel: 'Regelmäßige Fortschritts-Checks',
+    text: 'Wir prüfen regelmäßig, wo Du stehst, und passen Deinen Plan an. So geht es kontinuierlich weiter nach vorn.',
+  },
+];
+
+const eyebrow = 'mb-4 text-xs font-semibold tracking-[0.16em] uppercase';
+const h2 = 'text-[32px] leading-[1.08] font-extrabold sm:text-[40px] lg:text-5xl';
+const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-offset-4 hover:decoration-current';
+---
+
+<BaseLayout
+  title="Personal Training | Peak Vitality"
+  description="Personal Training in Mannheim und Heidelberg: Trainingsplan nach Deinen Zielen, Termine nach Deinem Kalender, regelmäßige Fortschritts-Checks."
+  ctaBand={false}
+>
+  <LeistungHero
+    eyebrow="Personal Training"
+    titel="Personal Training"
+    text="Dein Coach, Dein Plan, Deine Termine. Training, das in einen vollen Kalender passt und Dich Schritt für Schritt an Deine Ziele bringt."
+    bild={heroBild}
+    bildAlt="Trainingshalle in Mannheim mit Rigs im Gegenlicht"
+    ctaHref={ctaHref}
+    infos={['Termine nach Deinem Kalender', 'Mannheim & Heidelberg']}
+  />
+
+  <!-- EINLEITUNG -->
+  <section class="px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-2">
+      <div>
+        <p class={`${eyebrow} text-cyanblau`}>Personal Training bei Peak Vitality</p>
+        <h2 class={`${h2} text-black`}>100 % auf Dich zugeschnitten</h2>
+        <div class="mt-6 space-y-5 text-lg leading-relaxed">
+          <p>
+            Unser Personal Training basiert auf den Prinzipien des funktionellen Trainings, wie im CrossFit. Es steigert
+            Deine Leistungsfähigkeit und unterstützt gleichzeitig Deine langfristige Gesundheit.
+          </p>
+          <p>
+            Dein Trainingsplan richtet sich nach Deinen Zielen: mehr Ausdauer, mehr Kraft oder weniger Stress. Die
+            gesamte Planung übernehmen wir. Du trainierst in unserer Box in Mannheim-Sandhofen oder in Heidelberg, je
+            nachdem, was für Dich besser liegt.
+          </p>
+        </div>
+      </div>
+      <Image
+        src={teamBild}
+        alt="Die Coaches Patrick, Matze und Manuel von Peak Vitality"
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        class="aspect-4/3 w-full object-cover"
+      />
+    </div>
+  </section>
+
+  <!-- ABLAUF -->
+  <section class="bg-black text-white">
+    <div class="flex flex-wrap">
+      <div class="relative min-h-[420px] flex-[1_1_420px] lg:min-h-[560px]">
+        <Image
+          src={skierg}
+          alt="Training an SkiErg und BikeErg bei Peak Vitality"
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 1000px) 40vw, 100vw"
+          class="absolute inset-0 h-full w-full object-cover"
+        />
+      </div>
+      <div class="flex-[1_1_600px] px-4 py-20 sm:px-[clamp(24px,6vw,96px)] lg:py-24">
+        <p class={`${eyebrow} text-tuerkis`}>Ablauf</p>
+        <h2 class={`${h2} mb-14`}>Wie läuft das Personal Training ab?</h2>
+        <ol>
+          {
+            ablauf.map((a, i) => (
+              <li class="flex gap-7 border-t border-anthrazit py-7 last:border-b">
+                <span class="min-w-16 text-[40px] leading-none font-extrabold text-tuerkis" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3 class="text-xl font-bold">{a.titel}</h3>
+                  <p class="mt-2 leading-relaxed text-lichtgrau">{a.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <a
+          href={ctaHref}
+          class="mt-10 inline-block rounded-[2px] bg-tuerkis px-7 py-[18px] text-sm font-bold tracking-[0.08em] text-black uppercase transition hover:bg-white"
+        >
+          {site.cta.text}
+        </a>
+        <p class="mt-4 text-sm text-lichtgrau">{site.cta.info}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VORTEILE -->
+  <section class="px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-cyanblau`}>Warum Personal Training</p>
+      <h2 class={`${h2} max-w-[760px] text-black`}>Vorteile von Personal Training</h2>
+      <ul class="mt-12 grid border-t border-l border-lichtgrau sm:grid-cols-2 lg:grid-cols-3">
+        {
+          vorteile.map((v) => (
+            <li class="border-r border-b border-lichtgrau p-8">
+              <h3 class="text-[22px] font-bold text-black">{v.titel}</h3>
+              <p class="mt-3 text-[15px] leading-relaxed">{v.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- PREIS UND STANDORTE -->
+  <section class="bg-eisblau px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-2">
+      <div>
+        <p class={`${eyebrow} text-cyanblau`}>Preis</p>
+        <h2 class={`${h2} text-black`}>Personal Training {preisPT.preis}</h2>
+        <p class="mt-6 text-lg">
+          {preise.hinweis} Alle Mitgliedschaften und Karten findest Du bei den{' '}
+          <a href="/leistungen/training-crossfit/preise/" class={link}>Preisen</a>.
+        </p>
+      </div>
+      <div>
+        <p class={`${eyebrow} text-cyanblau`}>Standorte</p>
+        <h2 class={`${h2} text-black`}>In Mannheim und Heidelberg</h2>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+          {
+            Object.values(standorte).map((s) => (
+              <li>
+                <a href={s.seite} class="group flex items-center justify-between gap-4 bg-black p-6 text-white hover:bg-anthrazit">
+                  <span>
+                    <span class="block text-xs font-semibold tracking-[0.16em] text-tuerkis uppercase">{s.strasse}</span>
+                    <span class="mt-1 block text-xl font-extrabold">Standort {s.name}</span>
+                  </span>
+                  <span class="text-xl text-tuerkis transition group-hover:translate-x-1" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <FaqBlock faqs={faqPersonalTraining} titel="Häufige Fragen zu Personal Training" />
+
+  <section class="bg-tuerkis px-4 py-20 text-black sm:px-6 lg:py-24">
+    <div class="mx-auto max-w-[1240px]">
+      <h2 class="max-w-[760px] text-4xl leading-[1.02] font-extrabold sm:text-5xl">Lass uns über Deine Ziele sprechen.</h2>
+      <p class="mt-5 max-w-[560px] text-lg">{site.cta.info}. Danach weißt Du, wie Dein Personal Training aussehen kann.</p>
+      <a
+        href={ctaHref}
+        class="mt-8 inline-block rounded-[2px] bg-black px-7 py-[18px] text-sm font-bold tracking-[0.08em] text-white uppercase transition hover:bg-anthrazit"
+      >
+        {site.cta.text}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

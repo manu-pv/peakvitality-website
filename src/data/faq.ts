@@ -278,3 +278,33 @@ export const faqCrossfitHeidelberg: Faq[] = [
     antwort: 'Ja. Eine Bahn- und eine Bushaltestelle sind in der Nähe, und mit dem Fahrrad kommst Du ebenfalls gut hin.',
   },
 ];
+
+export const faqPersonalTraining: Faq[] = [
+  {
+    frage: 'Was kostet Personal Training bei Peak Vitality?',
+    antwort: `Personal Training gibt es ${preise.liste[1].preis} inkl. MwSt. Was genau zu Deinen Zielen passt, besprechen wir im kostenlosen Beratungsgespräch.`,
+  },
+  {
+    frage: 'Wo findet das Personal Training statt?',
+    antwort: `In unseren beiden Boxen: in Mannheim-Sandhofen (${standorte.mannheim.strasse}) und in Heidelberg (${standorte.heidelberg.strasse}). Du trainierst an dem Standort, der für Dich besser liegt.`,
+  },
+  {
+    frage: 'Brauche ich Erfahrung für Personal Training?',
+    antwort:
+      'Nein. Dein Trainingsplan wird auf Dein aktuelles Fitnesslevel abgestimmt, und Dein Coach begleitet jede Einheit. So lernst Du die Übungen von Anfang an sauber.',
+  },
+  {
+    frage: 'Wie flexibel sind die Termine?',
+    antwort: 'Die Trainingszeiten richten sich nach Deinem Kalender. Du bestimmst, wann und wie oft Du trainierst.',
+  },
+  {
+    frage: 'Wie läuft der Start ab?',
+    antwort:
+      'Zuerst kommst Du zum kostenlosen Beratungsgespräch, 30 Minuten. Danach legen wir gemeinsam Deine Ziele fest, erstellen Deinen Trainingsplan und starten mit dem Training. In regelmäßigen Fortschritts-Checks passen wir den Plan an.',
+  },
+  {
+    frage: 'Was ist der Unterschied zum CrossFit-Gruppentraining?',
+    antwort:
+      'Im Personal Training kümmert sich Dein Coach nur um Dich, mit einem Plan nur für Dich und Terminen nach Deinem Kalender. Im Gruppentraining trainierst Du in Kleingruppen zu den Zeiten im Kursplan, ebenfalls immer mit Coach.',
+  },
+];
