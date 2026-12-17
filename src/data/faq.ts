@@ -185,7 +185,7 @@ export const faqCrossfit: Faq[] = [
   {
     frage: 'Was ist das Onramp?',
     antwort:
-      'Das Onramp ist unser 8-Wochen-Einstiegsprogramm. In dieser Zeit besuchst Du die Fundamental Class, in der Du mit Deinem Coach die Grundlagen der Bewegungen lernst, und trainierst parallel in den normalen Kursen mit. Dazu kommen die Live Calls, donnerstags um 19:30 Uhr: Patrick spricht dort über Training, Ernährung, Mindset, Regeneration, Schlaf und alles, was Gesundheit und Longevity betrifft.',
+      'Das Onramp ist unser 8-Wochen-Einstiegsprogramm. In dieser Zeit besuchst Du die Fundamental Class, in der Du mit Deinem Coach die Grundlagen der Bewegungen lernst, und trainierst parallel in den normalen Kursen mit. Dazu kommen die Live Calls, online donnerstags um 19:30 Uhr: Patrick spricht dort über Training, Ernährung, Mindset, Regeneration, Schlaf und alles, was Gesundheit und Longevity betrifft.',
   },
   {
     frage: 'Wie läuft eine CrossFit-Stunde ab?',
