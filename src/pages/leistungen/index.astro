@@ -1,0 +1,197 @@
+---
+// Leistungsübersicht. Reihenfolge aus dem Hauptmenü (docs/AVATAR.md), Kurztexte aus src/data/leistungen.ts.
+// Präventivmedizin der alten Seite entfällt, sie wird aktuell nicht angeboten (Manuel, 15.12.2026).
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeistungHero from '../../components/LeistungHero.astro';
+import { site, standorte, hauptmenue } from '../../data/site';
+import { leistungsTexte } from '../../data/leistungen';
+import heroBild from '../../assets/images/heidelberg/hero/heidelberg-trainingshalle-holzkubus.jpg';
+import crossfit from '../../assets/images/mannheim/quer/mannheim-ringe-leuchtendes-p.jpg';
+import physio from '../../assets/images/mannheim/quer/mannheim-physiotherapie-behandlungsraum.jpg';
+import pt from '../../assets/images/mannheim/quer/mannheim-team-patrick-matze-manu.jpg';
+import diagnostik from '../../assets/images/leistungen/leistungsdiagnostik-bikeerg-atemmaske.jpg';
+import stoffwechsel from '../../assets/images/blog/stoffwechselanalyse-atemmaske.jpg';
+import ernaehrung from '../../assets/images/mannheim/quer/mannheim-community-bereich-holztisch.jpg';
+import regeneration from '../../assets/images/mannheim/quer/mannheim-sauna.jpg';
+import womens from '../../assets/images/heidelberg/quer/heidelberg-community-area-mooswand.jpg';
+
+const bilder: Record<string, { src: ImageMetadata; alt: string }> = {
+  '/leistungen/training-crossfit/': { src: crossfit, alt: 'Turnringe vor dem leuchtenden P in Mannheim' },
+  '/leistungen/physiotherapie/': { src: physio, alt: 'Behandlungsraum der Physiotherapie in Mannheim' },
+  '/leistungen/personal-training/': { src: pt, alt: 'Die Coaches Patrick, Matze und Manuel' },
+  '/leistungen/leistungsdiagnostik/': { src: diagnostik, alt: 'Leistungsdiagnostik mit Atemmaske auf dem BikeErg' },
+  '/leistungen/stoffwechselanalyse/': { src: stoffwechsel, alt: 'Stoffwechselanalyse mit Atemmaske' },
+  '/leistungen/ernaehrungsberatung/': { src: ernaehrung, alt: 'Community-Bereich mit Holztisch in Mannheim' },
+  '/leistungen/regeneration/': { src: regeneration, alt: 'Sauna in Mannheim' },
+  'https://women.peakvitality.de': { src: womens, alt: 'Community Area in Heidelberg mit Mooswand' },
+};
+
+const leistungen = (hauptmenue.find((p) => p.label === 'Leistungen')?.kinder ?? []).map((l) => ({
+  ...l,
+  text: l.extern ? 'Training nur für Frauen. Alles Weitere findest Du auf der Seite des Women’s Club.' : leistungsTexte[l.href],
+  bild: bilder[l.href],
+}));
+
+const besonders = [
+  {
+    titel: 'Alles an einem Ort',
+    text: 'Training, Physiotherapie, Diagnostik, Ernährung und Regeneration unter einem Dach. Kein Hin und Her zwischen fünf Anbietern, die nichts voneinander wissen.',
+  },
+  {
+    titel: 'Ein Team, das sich abstimmt',
+    text: 'Coaches und Physiotherapeuten arbeiten Tür an Tür. Deine Messwerte aus der Diagnostik fließen direkt in Dein Training und Deine Ernährung ein.',
+  },
+  {
+    titel: 'Eine Community, die Dich trägt',
+    text: 'Du trainierst mit Menschen, die ähnlich ticken wie Du. Das hilft, dranzubleiben, auch wenn Job und Familie gerade viel verlangen.',
+  },
+];
+
+const weitere = [
+  { label: 'Für Kinder und Jugendliche', titel: 'Bambini, Kids, Teens', href: '/leistungen/bambini-kids-teens/' },
+  { label: 'Für Gäste', titel: 'Drop-in', href: '/leistungen/training-crossfit/drop-in/' },
+  { label: 'Mitgliedschaften', titel: 'Preise', href: '/leistungen/training-crossfit/preise/' },
+];
+
+const eyebrow = 'mb-4 text-xs font-semibold tracking-[0.16em] uppercase';
+const h2 = 'text-[32px] leading-[1.08] font-extrabold sm:text-[40px] lg:text-5xl';
+---
+
+<BaseLayout
+  title="Leistungen | Peak Vitality"
+  description="CrossFit, Personal Training, Physiotherapie, Leistungsdiagnostik, Stoffwechselanalyse, Ernährungsberatung und Regeneration in Mannheim und Heidelberg."
+  ctaBand={false}
+>
+  <LeistungHero
+    eyebrow="Leistungen"
+    titel="Unsere Leistungen"
+    text="Training, Physiotherapie, Diagnostik, Ernährung und Regeneration unter einem Dach. Alles, was Du brauchst, um fitter zu werden und gesund zu bleiben."
+    bild={heroBild}
+    bildAlt="Trainingshalle in Heidelberg mit Rigs und Holzkubus"
+    infos={['Mannheim & Heidelberg']}
+  />
+
+  <!-- WAS UNS BESONDERS MACHT -->
+  <section class="px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-cyanblau`}>Was unser Angebot besonders macht</p>
+      <h2 class={`${h2} max-w-[760px] text-black`}>Wissenschaft, Training und Therapie an einem Ort</h2>
+      <ul class="mt-12 grid gap-10 lg:grid-cols-3">
+        {
+          besonders.map((b) => (
+            <li class="border-t-4 border-tuerkis pt-6">
+              <h3 class="text-[22px] font-bold text-black">{b.titel}</h3>
+              <p class="mt-3 text-lg leading-relaxed">{b.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- LEISTUNGEN -->
+  <section class="bg-eisblau px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-cyanblau`}>Alle Leistungen</p>
+      <h2 class={`${h2} max-w-[760px] text-black`}>Was wir für Dich tun</h2>
+      <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          leistungen.map((l) => (
+            <li>
+              <a
+                href={l.href}
+                {...(l.extern ? { target: '_blank', rel: 'noopener' } : {})}
+                class="group flex h-full flex-col bg-white text-black transition hover:bg-black hover:text-white"
+              >
+                <Image
+                  src={l.bild.src}
+                  alt={l.bild.alt}
+                  widths={[400, 640]}
+                  sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
+                  class="aspect-4/3 w-full object-cover"
+                />
+                <span class="flex grow flex-col gap-3 p-6">
+                  {l.extern && <span class="text-xs font-semibold tracking-[0.16em] text-cyanblau uppercase">Nur für Frauen</span>}
+                  <span class="text-[22px] font-bold">{l.label}</span>
+                  <span class="grow text-[15px] leading-relaxed">{l.text}</span>
+                  <span class="text-[13px] font-bold tracking-[0.06em] uppercase underline underline-offset-4 group-hover:text-tuerkis">
+                    {l.extern ? (
+                      <>
+                        Zum Women’s Club ↗<span class="sr-only"> (öffnet neue Seite)</span>
+                      </>
+                    ) : (
+                      'Mehr erfahren →'
+                    )}
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- WEITERE ANGEBOTE -->
+  <section class="bg-black px-4 py-20 text-white sm:px-6 lg:py-24">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-tuerkis`}>Außerdem bei uns</p>
+      <ul class="grid gap-4 md:grid-cols-3">
+        {
+          weitere.map((k) => (
+            <li>
+              <a href={k.href} class="group flex h-full items-center justify-between gap-4 border border-anthrazit p-6 hover:bg-anthrazit">
+                <span>
+                  <span class="block text-xs font-semibold tracking-[0.16em] text-tuerkis uppercase">{k.label}</span>
+                  <span class="mt-1 block text-xl font-extrabold">{k.titel}</span>
+                </span>
+                <span class="text-xl text-tuerkis transition group-hover:translate-x-1" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- STANDORTE -->
+  <section class="px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-cyanblau`}>Standorte</p>
+      <h2 class={`${h2} max-w-[760px] text-black`}>Alle Leistungen in Mannheim und Heidelberg</h2>
+      <p class="mt-6 max-w-[760px] text-lg leading-relaxed">
+        Beide Standorte bieten dasselbe an. Du trainierst dort, wo es für Dich besser liegt.
+      </p>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:max-w-[760px]">
+        {
+          Object.values(standorte).map((s) => (
+            <li>
+              <a href={s.seite} class="group flex items-center justify-between gap-4 bg-black p-6 text-white hover:bg-anthrazit">
+                <span>
+                  <span class="block text-xs font-semibold tracking-[0.16em] text-tuerkis uppercase">{s.strasse}</span>
+                  <span class="mt-1 block text-xl font-extrabold">Standort {s.name}</span>
+                </span>
+                <span class="text-xl text-tuerkis transition group-hover:translate-x-1" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-tuerkis px-4 py-20 text-black sm:px-6 lg:py-24">
+    <div class="mx-auto max-w-[1240px]">
+      <h2 class="max-w-[760px] text-4xl leading-[1.02] font-extrabold sm:text-5xl">Nicht sicher, wo Du anfangen sollst?</h2>
+      <p class="mt-5 max-w-[560px] text-lg">{site.cta.info}. Wir hören zu und sagen Dir ehrlich, was für Dich Sinn ergibt.</p>
+      <a
+        href={site.cta.href}
+        class="mt-8 inline-block rounded-[2px] bg-black px-7 py-[18px] text-sm font-bold tracking-[0.08em] text-white uppercase transition hover:bg-anthrazit"
+      >
+        {site.cta.text}
+      </a>
+    </div>
+  </section>
+</BaseLayout>
