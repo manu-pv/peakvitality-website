@@ -10,7 +10,7 @@ import FaqBlock from '../FaqBlock.astro';
 import CoachListe from '../standort/CoachListe.astro';
 import { site, standorte, type StandortKey } from '../../data/site';
 import { einstieg } from '../../data/einstieg';
-import { crossfitKurse, fundamentalKurse, liveCalls, weitereKurse, tagName, type Tag } from '../../data/kurszeiten';
+import { fundamentalKurse, liveCalls, weitereKurse, tagName } from '../../data/kurszeiten';
 import { bewertungen, bewertungenPreis } from '../../data/bewertungen';
 import type { Faq } from '../../data/faq';
 
@@ -35,8 +35,6 @@ const p = Astro.props;
 const s = standorte[p.standort];
 const andere = standorte[p.standort === 'mannheim' ? 'heidelberg' : 'mannheim'];
 const ctaHref = `${site.cta.href}?standort=${p.standort}&interesse=crossfit`;
-const kurse = crossfitKurse[p.standort];
-const tage = Object.keys(kurse).filter((t) => kurse[t as Tag].length > 0) as Tag[];
 const stimmen = [...bewertungen, ...bewertungenPreis].filter((b) => b.standort === s.name).slice(0, 4);
 
 const eyebrow = 'mb-4 text-xs font-semibold tracking-[0.16em] uppercase';
@@ -85,23 +83,15 @@ const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-
       <p class={`${eyebrow} text-cyanblau`}>Kurszeiten</p>
       <h2 id="kurszeiten" class={`${h2} text-black`}>Wann Du in {s.name} trainieren kannst</h2>
       <p class="mt-6 max-w-[640px] text-lg">
-        Jeder Kurs dauert 60 Minuten. So sieht eine normale Woche aus, Feiertage und Änderungen siehst Du im{' '}
-        <a href="/leistungen/training-crossfit/stundenplan/" class={link}>Kursplan</a>.
+        Kurse gibt es frühmorgens ab 6:00 Uhr, am Vormittag und nach der Arbeit. Jeder Kurs dauert 60 Minuten. Alle
+        Zeiten in {s.name} siehst Du tagesaktuell im Kursplan.
       </p>
-      <dl class="mt-10 grid gap-px bg-lichtgrau sm:grid-cols-2 lg:grid-cols-3">
-        {
-          tage.map((t) => (
-            <div class="bg-white p-6">
-              <dt class="text-sm font-semibold tracking-[0.12em] text-cyanblau uppercase">{tagName[t]}</dt>
-              <dd class="mt-3 flex flex-wrap gap-2">
-                {kurse[t].map((z) => (
-                  <span class="border border-anthrazit px-3 py-1 text-[15px] font-semibold tabular-nums">{z}</span>
-                ))}
-              </dd>
-            </div>
-          ))
-        }
-      </dl>
+      <a
+        href={`/leistungen/training-crossfit/stundenplan/#${p.standort}`}
+        class="mt-8 inline-block rounded-[2px] bg-black px-7 py-[18px] text-sm font-bold tracking-[0.08em] text-white uppercase transition hover:bg-anthrazit"
+      >
+        Zum Kursplan {s.name}
+      </a>
       <div class="mt-8 border-l-4 border-tuerkis bg-white p-6">
         <h3 class="text-xl font-bold text-black">Fundamental Class für Dein Onramp</h3>
         <p class="mt-2 text-lg">
