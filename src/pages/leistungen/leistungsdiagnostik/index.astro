@@ -1,0 +1,236 @@
+---
+// Leistungsdiagnostik. Inhalt der alten Seite vollständig übernommen, ergänzt um die Fakten
+// aus dem Blogartikel /blog/training/leistungsdiagnostik/ (Ablauf, Messwerte, Vorbereitung).
+import { Image } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import LeistungHero from '../../../components/LeistungHero.astro';
+import FaqBlock from '../../../components/FaqBlock.astro';
+import { site } from '../../../data/site';
+import { faqLeistungsdiagnostik } from '../../../data/faq';
+import heroBild from '../../../assets/images/blog/leistungsdiagnostik-atemmaske-bike.jpg';
+import introBild from '../../../assets/images/mannheim/hoch/mannheim-training-skierg-bikeerg.jpg';
+
+const ctaHref = `${site.cta.href}?interesse=diagnostik`;
+
+const ablauf = [
+  {
+    titel: 'Termin vereinbaren',
+    text: 'Im kostenlosen Beratungsgespräch klären wir, was Du mit der Leistungsdiagnostik erreichen willst, und vereinbaren einen Termin, der in Deinen Trainingsplan passt.',
+  },
+  {
+    titel: 'Test durchführen',
+    text: 'Du fährst auf dem Concept2 Bike oder ruderst auf dem Concept2 Rower und atmest dabei durch eine Maske. Alle 3 Minuten steigt die Leistung in Watt, bis Du sie nicht mehr halten kannst. Das dauert 10 bis 30 Minuten. Ein Coach betreut Dich die ganze Zeit.',
+  },
+  {
+    titel: 'Ergebnisse besprechen',
+    text: 'Deine Ergebnisse bekommst Du direkt in der uVida App und als ausführliches PDF. Dein Coach erklärt Dir die Werte und gibt Dir konkrete Vorschläge, wie Du Dein Training und Deine Ziele anpasst.',
+  },
+];
+
+const werte = [
+  { titel: 'VO2max', text: 'Deine maximale Sauerstoffaufnahme unter Belastung. Einer der wichtigsten Werte für Ausdauer und Longevity.' },
+  { titel: 'Pulsbereiche', text: 'Deine persönlichen Herzfrequenz-Zonen, damit Du Dein Ausdauertraining genau steuern kannst.' },
+  { titel: 'IAAS', text: 'Die individuelle anaerobe Schwelle: der Übergang zwischen Fett- und Kohlenhydratstoffwechsel.' },
+  { titel: 'FATmax', text: 'Die Belastung, bei der Dein Körper am meisten Fett verbrennt.' },
+  { titel: 'VT1 und VT2', text: 'Die ventilatorischen Schwellen, wichtig, wenn Du Dich gezielt auf Halbmarathon, Marathon oder Triathlon vorbereitest.' },
+  { titel: 'Maximale Leistung', text: 'Deine maximale Leistung in Watt oder als Pace und Deine maximale Herzfrequenz.' },
+  { titel: 'Regeneration', text: 'Wie schnell Du Dich nach einer Belastung erholst.' },
+];
+
+const fuerWen = [
+  {
+    titel: 'Wenn Deine Zeit knapp ist',
+    text: 'Du trainierst zwei-, dreimal pro Woche und willst, dass jede Einheit etwas bringt. Mit Deinen Pulsbereichen weißt Du, wann Du Gas geben solltest und wann locker reicht.',
+  },
+  {
+    titel: 'Wenn Du lange gesund bleiben willst',
+    text: 'Die VO2max gilt als wichtiger Faktor für ein langes, gesundes Leben. Die Leistungsdiagnostik zeigt Dir, wo Du stehst, und mit einer zweiten Messung, was Dein Training gebracht hat.',
+  },
+  {
+    titel: 'Wenn Du ein klares Ziel hast',
+    text: 'Abnehmen, Muskeln aufbauen oder Dein erster Halbmarathon: Mit Deinen Werten trainierst Du gezielt auf Dein Ziel hin und vermeidest Übertraining.',
+  },
+];
+
+const eyebrow = 'mb-4 text-xs font-semibold tracking-[0.16em] uppercase';
+const h2 = 'text-[32px] leading-[1.08] font-extrabold sm:text-[40px] lg:text-5xl';
+const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-offset-4 hover:decoration-current';
+---
+
+<BaseLayout
+  title="Leistungsdiagnostik | Peak Vitality"
+  description="Leistungsdiagnostik per Atemgasanalyse: VO2max, Pulsbereiche und Schwellen, ohne Blutabnahme. Test auf Bike oder Rower, Ergebnis direkt danach."
+  ctaBand={false}
+>
+  <LeistungHero
+    eyebrow="Leistungsdiagnostik"
+    titel="Leistungs­diagnostik"
+    text="Wie fit bist Du wirklich? Wir messen Deine VO2max, Deine Pulsbereiche und Schwellen. Danach weißt Du genau, wie Du trainieren solltest."
+    bild={heroBild}
+    bildAlt="Leistungsdiagnostik mit Atemmaske auf dem Bike, betreut von einem Coach"
+    ctaHref={ctaHref}
+    infos={['Ohne Blutabnahme', 'Ergebnis direkt nach dem Test']}
+  />
+
+  <!-- EINLEITUNG -->
+  <section class="px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-[3fr_2fr]">
+      <div>
+        <p class={`${eyebrow} text-cyanblau`}>Leistungsdiagnostik bei Peak Vitality</p>
+        <h2 class={`${h2} text-black`}>Finde heraus, wo Du wirklich stehst</h2>
+        <div class="mt-6 space-y-5 text-lg leading-relaxed">
+          <p>
+            Viele trainieren nach Gefühl. Mal zu locker, mal zu hart, und am Ende wundern sie sich, warum nichts
+            vorangeht. Die Leistungsdiagnostik ersetzt das Gefühl durch Messwerte.
+          </p>
+          <p>
+            Wir arbeiten mit den uVida-DYNOSTICS-Geräten für die Spiroergometrie, also die Messung Deiner Atemgase unter
+            Belastung. Die Geräte haben einen Sauerstoff- und einen Kohlendioxid-Sensor. So bestimmen wir Deine VO2max,
+            Deine Schwellen und Deine Pulsbereiche genau, ganz ohne Blutabnahme.
+          </p>
+          <p>
+            Mit den Ergebnissen planst Du Dein Training gezielt: Du weißt, in welchem Pulsbereich Du Fett verbrennst,
+            wo Du Deine Ausdauer verbesserst und ab wann es anaerob wird. Mehr dazu liest Du im Artikel{' '}
+            <a href="/blog/training/leistungsdiagnostik/" class={link}>Wie fit bist Du wirklich?</a>
+          </p>
+        </div>
+      </div>
+      <Image
+        src={introBild}
+        alt="Training an SkiErg und BikeErg bei Peak Vitality"
+        widths={[400, 640, 960]}
+        sizes="(min-width: 1024px) 40vw, 100vw"
+        class="aspect-4/5 w-full object-cover"
+      />
+    </div>
+  </section>
+
+  <!-- ABLAUF -->
+  <section class="bg-black px-4 py-20 text-white sm:px-6 lg:py-28">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-tuerkis`}>Ablauf</p>
+      <h2 class={`${h2} max-w-[760px]`}>Wie läuft die Leistungsdiagnostik ab?</h2>
+      <ol class="mt-14 grid gap-10 lg:grid-cols-3">
+        {
+          ablauf.map((a, i) => (
+            <li class="border-t border-anthrazit pt-7">
+              <span class="block text-[40px] leading-none font-extrabold text-tuerkis" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 class="mt-5 text-xl font-bold">{a.titel}</h3>
+              <p class="mt-2 leading-relaxed text-lichtgrau">{a.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <a
+        href={ctaHref}
+        class="mt-12 inline-block rounded-[2px] bg-tuerkis px-7 py-[18px] text-sm font-bold tracking-[0.08em] text-black uppercase transition hover:bg-white"
+      >
+        {site.cta.text}
+      </a>
+      <p class="mt-4 text-sm text-lichtgrau">{site.cta.info}</p>
+    </div>
+  </section>
+
+  <!-- WERTE -->
+  <section class="px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-cyanblau`}>Deine Werte</p>
+      <h2 class={`${h2} max-w-[760px] text-black`}>Was Du nach dem Test weißt</h2>
+      <ul class="mt-12 grid border-t border-l border-lichtgrau sm:grid-cols-2 lg:grid-cols-4">
+        {
+          werte.map((w) => (
+            <li class="border-r border-b border-lichtgrau p-8">
+              <h3 class="text-[22px] font-bold text-black">{w.titel}</h3>
+              <p class="mt-3 text-[15px] leading-relaxed">{w.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- FÜR WEN -->
+  <section class="bg-eisblau px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-cyanblau`}>Für wen</p>
+      <h2 class={`${h2} max-w-[760px] text-black`}>Wann sich eine Leistungsdiagnostik lohnt</h2>
+      <ul class="mt-12 grid gap-6 lg:grid-cols-3">
+        {
+          fuerWen.map((f) => (
+            <li class="bg-white p-8">
+              <h3 class="text-[22px] font-bold text-black">{f.titel}</h3>
+              <p class="mt-3 leading-relaxed">{f.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- VORBEREITUNG -->
+  <section class="px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-2">
+      <div>
+        <p class={`${eyebrow} text-cyanblau`}>Vorbereitung</p>
+        <h2 class={`${h2} text-black`}>So kommst Du zum Test</h2>
+        <p class="mt-6 text-lg leading-relaxed">
+          Insgesamt bist Du etwa 45 Minuten bei uns, mit Vorbereitung und Besprechung der Ergebnisse. Damit die Werte
+          stimmen, beachte zwei Dinge:
+        </p>
+      </div>
+      <ul class="space-y-4 self-end">
+        <li class="border-l-4 border-tuerkis bg-eisblau px-6 py-5">
+          <p class="font-bold text-black">Zwei Stunden vorher nichts essen</p>
+          <p class="mt-1">Auch keine süßen Getränke.</p>
+        </li>
+        <li class="border-l-4 border-tuerkis bg-eisblau px-6 py-5">
+          <p class="font-bold text-black">24 Stunden vorher kein intensives Training</p>
+          <p class="mt-1">Sonst misst der Test Deine Müdigkeit und nicht Deine Leistung.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- WEITERLESEN -->
+  <section class="bg-black px-4 py-20 text-white sm:px-6 lg:py-24">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-tuerkis`}>Passt dazu</p>
+      <ul class="grid gap-4 md:grid-cols-3">
+        {
+          [
+            { label: 'Leistung', titel: 'Stoffwechselanalyse', href: '/leistungen/stoffwechselanalyse/' },
+            { label: 'Wissen', titel: 'Training mit den 5 Herzfrequenz-Zonen', href: '/blog/training/effektives-training-mit-den-5-herzfrequenz-zonen/' },
+            { label: 'Leistung', titel: 'Personal Training', href: '/leistungen/personal-training/' },
+          ].map((k) => (
+            <li>
+              <a href={k.href} class="group flex h-full items-center justify-between gap-4 border border-anthrazit p-6 hover:bg-anthrazit">
+                <span>
+                  <span class="block text-xs font-semibold tracking-[0.16em] text-tuerkis uppercase">{k.label}</span>
+                  <span class="mt-1 block text-xl font-extrabold">{k.titel}</span>
+                </span>
+                <span class="text-xl text-tuerkis transition group-hover:translate-x-1" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <FaqBlock faqs={faqLeistungsdiagnostik} titel="Häufige Fragen zur Leistungsdiagnostik" />
+
+  <section class="bg-tuerkis px-4 py-20 text-black sm:px-6 lg:py-24">
+    <div class="mx-auto max-w-[1240px]">
+      <h2 class="max-w-[760px] text-4xl leading-[1.02] font-extrabold sm:text-5xl">Schluss mit Training nach Gefühl.</h2>
+      <p class="mt-5 max-w-[560px] text-lg">{site.cta.info}. Danach weißt Du, ob die Leistungsdiagnostik für Dich passt und wann Dein Test ist.</p>
+      <a
+        href={ctaHref}
+        class="mt-8 inline-block rounded-[2px] bg-black px-7 py-[18px] text-sm font-bold tracking-[0.08em] text-white uppercase transition hover:bg-anthrazit"
+      >
+        {site.cta.text}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

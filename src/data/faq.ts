@@ -313,3 +313,47 @@ export const faqPersonalTraining: Faq[] = [
       'Im Personal Training kümmert sich Dein Coach nur um Dich, mit einem Plan nur für Dich und Terminen nach Deinem Kalender. Im Gruppentraining trainierst Du in Kleingruppen zu den Zeiten im Kursplan, ebenfalls immer mit Coach.',
   },
 ];
+
+// Leistungsdiagnostik: Fakten aus der alten Seite und dem Blogartikel /blog/training/leistungsdiagnostik/
+export const faqLeistungsdiagnostik: Faq[] = [
+  {
+    frage: 'Was wird bei der Leistungsdiagnostik gemessen?',
+    antwort:
+      'Wir messen Deine VO2max, Deine Pulsbereiche, Deine individuelle anaerobe Schwelle (IAAS), Deinen maximalen Fettstoffwechsel (FATmax), die ventilatorischen Schwellen VT1 und VT2, Deine maximale Leistung und wie schnell Du Dich nach der Belastung erholst.',
+  },
+  {
+    frage: 'Wie lange dauert die Leistungsdiagnostik?',
+    antwort:
+      'Insgesamt etwa 45 Minuten, mit Vorbereitung und Besprechung der Ergebnisse. Der Belastungstest selbst dauert 10 bis 30 Minuten, je nachdem, wie lange Du durchhältst.',
+  },
+  {
+    frage: 'Wird dafür Blut abgenommen?',
+    antwort:
+      'Nein. Wir bestimmen alle Werte über eine Atemgasanalyse mit dem uVida-System. Du atmest während des Tests durch eine Maske, die Sauerstoff und Kohlendioxid misst.',
+  },
+  {
+    frage: 'Wie läuft der Test ab?',
+    antwort:
+      'Du fährst auf dem Concept2 Bike oder ruderst auf dem Concept2 Rower. Alle 3 Minuten steigt die geforderte Leistung in Watt. Kannst Du sie nicht mehr 3 Minuten halten, ist der Test beendet. Ein Coach betreut Dich die ganze Zeit.',
+  },
+  {
+    frage: 'Wie bereite ich mich auf die Leistungsdiagnostik vor?',
+    antwort:
+      'Iss mindestens zwei Stunden vorher nichts und trink keine süßen Getränke. Mach 24 Stunden vorher kein intensives Training. So sind die Werte genau.',
+  },
+  {
+    frage: 'Muss ich für die Leistungsdiagnostik fit sein?',
+    antwort:
+      'Nein. Der Test steigert die Belastung in Stufen und endet, wenn Du die Leistung nicht mehr halten kannst. Er misst also genau Dein aktuelles Niveau, egal wo Du gerade stehst.',
+  },
+  {
+    frage: 'Wann bekomme ich die Ergebnisse?',
+    antwort:
+      'Direkt nach dem Test, in der uVida App und als ausführliches PDF. Dein Coach bespricht sie mit Dir und gibt Dir konkrete Empfehlungen für Dein Training.',
+  },
+  {
+    frage: 'Was ist der Unterschied zur Stoffwechselanalyse?',
+    antwort:
+      'Die Leistungsdiagnostik misst unter Belastung, wie Dein Körper arbeitet, und liefert Pulsbereiche und Schwellen für Dein Training. Die Stoffwechselanalyse misst in fünf Minuten in Ruhe Deinen Grundumsatz und ist die Grundlage für Deine Ernährung.',
+  },
+];
