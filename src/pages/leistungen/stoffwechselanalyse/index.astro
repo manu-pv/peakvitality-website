@@ -1,0 +1,275 @@
+---
+// Stoffwechselanalyse. Inhalt der alten Seite übernommen, ergänzt um den Blogartikel
+// /blog/ernaehrung/stoffwechselanalyse/. Ohne Ärztin, einzeln buchbar, unabhängig von der
+// Ernährungsberatung, in Mannheim und Heidelberg, durchgeführt von Chris und in Mannheim auch Filo
+// (Manuel, 17.12.2026).
+import { Image } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import LeistungHero from '../../../components/LeistungHero.astro';
+import FaqBlock from '../../../components/FaqBlock.astro';
+import { site, standorte, preise } from '../../../data/site';
+import { coaches } from '../../../data/coaches';
+import { faqStoffwechselanalyse } from '../../../data/faq';
+import heroBild from '../../../assets/images/mannheim/quer/mannheim-trainingshalle-uebersicht.jpg';
+import introBild from '../../../assets/images/blog/stoffwechselanalyse-atemmaske.jpg';
+
+const ctaHref = `${site.cta.href}?interesse=diagnostik`;
+
+const team = [
+  { ...coaches.heidelberg.fest.find((c) => c.name === 'Chris')!, wo: 'Mannheim und Heidelberg' },
+  { ...coaches.mannheim.fest.find((c) => c.name === 'Filo')!, wo: 'Mannheim' },
+];
+
+const ablauf = [
+  {
+    titel: 'Termin vereinbaren',
+    text: 'Im kostenlosen Beratungsgespräch klären wir, was Du mit der Stoffwechselanalyse herausfinden willst, und vereinbaren Deinen Termin in Mannheim oder Heidelberg.',
+  },
+  {
+    titel: 'Fünf Minuten messen',
+    text: 'Du sitzt entspannt und atmest fünf Minuten durch ein Mundstück, das mit dem uVida-Gerät verbunden ist. Das Gerät misst, wie viel Sauerstoff Du aufnimmst und wie viel Kohlendioxid Du abgibst.',
+  },
+  {
+    titel: 'Ergebnis besprechen',
+    text: 'Deine Werte bekommst Du in der uVida App und als übersichtliches PDF. Dein Coach bespricht sie ausführlich mit Dir und zeigt Dir, was sie für Deine Ernährung und Dein Training bedeuten.',
+  },
+];
+
+const werte = [
+  { titel: 'Grundumsatz', text: 'Wie viele Kalorien Dein Körper in völliger Ruhe verbraucht. Die Basis für jede Ernährungsplanung.' },
+  { titel: 'Leistungsumsatz', text: 'Was durch Deine Arbeit und Deinen Sport dazukommt.' },
+  { titel: 'Gesamtbedarf', text: 'Dein gesamter Kalorienbedarf. Der direkte Vergleich zeigt, ob Du zu viel oder zu wenig isst.' },
+  { titel: 'Fettstoffwechsel', text: 'Zu welchem Anteil Dein Körper in Ruhe gerade Fett verbrennt.' },
+  { titel: 'Kohlenhydratstoffwechsel', text: 'Zu welchem Anteil er Kohlenhydrate nutzt. Ein hoher Wert kann auf Stress, zu intensives Training oder eine unpassende Ernährung hindeuten.' },
+  { titel: 'Metabolische Flexibilität', text: 'Wie gut Dein Stoffwechsel zwischen Fett und Kohlenhydraten wechselt, und damit, wie schnell sich bei Dir etwas verändern kann.' },
+];
+
+const vorteile = [
+  {
+    titel: 'Gemessen statt geschätzt',
+    text: 'Kalorienrechner im Internet arbeiten mit Durchschnittswerten. Die Stoffwechselanalyse misst Deinen tatsächlichen Verbrauch.',
+  },
+  {
+    titel: 'Klarheit, warum es nicht klappt',
+    text: 'Du isst wenig, trainierst und das Gewicht bewegt sich trotzdem nicht? Nach vielen Diäten kann sich der Stoffwechsel angepasst haben. Die Analyse zeigt Dir, wo Du stehst.',
+  },
+  {
+    titel: 'Die Grundlage für Deinen Plan',
+    text: 'Mit Deinen Werten passt Du Ernährung und Training gezielt an, egal ob Du abnehmen oder Muskeln aufbauen willst.',
+  },
+];
+
+const eyebrow = 'mb-4 text-xs font-semibold tracking-[0.16em] uppercase';
+const h2 = 'text-[32px] leading-[1.08] font-extrabold sm:text-[40px] lg:text-5xl';
+const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-offset-4 hover:decoration-current';
+---
+
+<BaseLayout
+  title="Stoffwechselanalyse | Peak Vitality"
+  description="Stoffwechselanalyse in Mannheim und Heidelberg: Grundumsatz, Kalorienbedarf und Fettstoffwechsel in fünf Minuten gemessen. 99 € inkl. MwSt."
+  ctaBand={false}
+>
+  <LeistungHero
+    eyebrow="Stoffwechselanalyse"
+    titel="Stoffwechsel­analyse"
+    text="Wie viele Kalorien braucht Dein Körper wirklich? Wir messen es in fünf Minuten, statt zu schätzen. Danach weißt Du, woran Du bei Deiner Ernährung bist."
+    bild={heroBild}
+    bildAlt="Trainingshalle von Peak Vitality in Mannheim"
+    ctaHref={ctaHref}
+    infos={['5 Minuten Messung', 'Mannheim & Heidelberg']}
+  />
+
+  <!-- EINLEITUNG -->
+  <section class="px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-[3fr_2fr]">
+      <div>
+        <p class={`${eyebrow} text-cyanblau`}>Stoffwechselanalyse bei Peak Vitality</p>
+        <h2 class={`${h2} text-black`}>Schluss mit Kalorien schätzen</h2>
+        <div class="mt-6 space-y-5 text-lg leading-relaxed">
+          <p>
+            Du zählst Kalorien, trainierst regelmäßig, und trotzdem tut sich wenig? Oft liegt es daran, dass niemand
+            weiß, wie viel Energie Dein Körper tatsächlich braucht. Jede App rechnet mit Durchschnittswerten.
+          </p>
+          <p>
+            Bei der Stoffwechselanalyse messen wir das mit der Technologie von uVida. Über Deine Atemgase, also wie viel
+            Sauerstoff Du aufnimmst und wie viel Kohlendioxid Du abgibst, bestimmen wir Deinen Grundumsatz und Deinen
+            Kalorienbedarf. Und wir sehen, wie effizient Dein Körper Fette und Kohlenhydrate verbrennt.
+          </p>
+          <p>
+            Die Stoffwechselanalyse kannst Du einzeln buchen. Wenn Du danach Deine Ernährung mit uns umstellen willst,
+            geht es mit der{' '}
+            <a href="/leistungen/ernaehrungsberatung/" class={link}>Ernährungsberatung</a> weiter. Mehr zum Hintergrund
+            liest Du im Artikel{' '}
+            <a href="/blog/ernaehrung/stoffwechselanalyse/" class={link}>So funktioniert Dein Körper wirklich</a>.
+          </p>
+        </div>
+      </div>
+      <Image
+        src={introBild}
+        alt="Frau atmet bei der Stoffwechselanalyse in eine blaue Atemmaske"
+        widths={[400, 640, 1080]}
+        sizes="(min-width: 1024px) 40vw, 100vw"
+        class="aspect-square w-full object-cover"
+      />
+    </div>
+  </section>
+
+  <!-- ABLAUF -->
+  <section class="bg-black px-4 py-20 text-white sm:px-6 lg:py-28">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-tuerkis`}>Ablauf</p>
+      <h2 class={`${h2} max-w-[760px]`}>Wie läuft die Stoffwechselanalyse ab?</h2>
+      <ol class="mt-14 grid gap-10 lg:grid-cols-3">
+        {
+          ablauf.map((a, i) => (
+            <li class="border-t border-anthrazit pt-7">
+              <span class="block text-[40px] leading-none font-extrabold text-tuerkis" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 class="mt-5 text-xl font-bold">{a.titel}</h3>
+              <p class="mt-2 leading-relaxed text-lichtgrau">{a.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="mt-12 border-l-4 border-tuerkis bg-anthrazit px-6 py-5 lg:max-w-[760px]">
+        <p class="font-bold">Zur Vorbereitung</p>
+        <p class="mt-1 text-lichtgrau">Iss mindestens zwei Stunden vorher nichts und trink keine süßen Getränke.</p>
+      </div>
+      <a
+        href={ctaHref}
+        class="mt-12 inline-block rounded-[2px] bg-tuerkis px-7 py-[18px] text-sm font-bold tracking-[0.08em] text-black uppercase transition hover:bg-white"
+      >
+        {site.cta.text}
+      </a>
+      <p class="mt-4 text-sm text-lichtgrau">{site.cta.info}</p>
+    </div>
+  </section>
+
+  <!-- WERTE -->
+  <section class="px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-cyanblau`}>Deine Werte</p>
+      <h2 class={`${h2} max-w-[760px] text-black`}>Was Du nach der Analyse weißt</h2>
+      <ul class="mt-12 grid border-t border-l border-lichtgrau sm:grid-cols-2 lg:grid-cols-3">
+        {
+          werte.map((w) => (
+            <li class="border-r border-b border-lichtgrau p-8">
+              <h3 class="text-[22px] font-bold text-black">{w.titel}</h3>
+              <p class="mt-3 text-[15px] leading-relaxed">{w.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- VORTEILE -->
+  <section class="bg-eisblau px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-cyanblau`}>Warum messen</p>
+      <h2 class={`${h2} max-w-[760px] text-black`}>Was Dir die Stoffwechselanalyse bringt</h2>
+      <ul class="mt-12 grid gap-6 lg:grid-cols-3">
+        {
+          vorteile.map((v) => (
+            <li class="bg-white p-8">
+              <h3 class="text-[22px] font-bold text-black">{v.titel}</h3>
+              <p class="mt-3 leading-relaxed">{v.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- PREIS, STANDORTE UND COACHES -->
+  <section class="px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-2">
+      <div>
+        <p class={`${eyebrow} text-cyanblau`}>Preis und Standorte</p>
+        <h2 class={`${h2} text-black`}>Stoffwechselanalyse für {preise.stoffwechselanalyse}</h2>
+        <p class="mt-6 text-lg leading-relaxed">
+          Inkl. MwSt. Darin enthalten sind die Messung, Deine Ergebnisse in der uVida App und als PDF sowie die
+          Besprechung mit Deinem Coach. Die Stoffwechselanalyse gibt es in beiden Boxen.
+        </p>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+          {
+            Object.values(standorte).map((s) => (
+              <li>
+                <a href={s.seite} class="group flex items-center justify-between gap-4 bg-black p-6 text-white hover:bg-anthrazit">
+                  <span>
+                    <span class="block text-xs font-semibold tracking-[0.16em] text-tuerkis uppercase">{s.strasse}</span>
+                    <span class="mt-1 block text-xl font-extrabold">Standort {s.name}</span>
+                  </span>
+                  <span class="text-xl text-tuerkis transition group-hover:translate-x-1" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <p class={`${eyebrow} text-cyanblau`}>Deine Coaches</p>
+        <h2 class={`${h2} text-black`}>Wer die Analyse macht</h2>
+        <ul class="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 lg:gap-x-8">
+          {
+            team.map((c) => (
+              <li>
+                <Image
+                  src={c.bild}
+                  alt={`${c.name}, ${c.rolle} bei Peak Vitality`}
+                  widths={[320, 480, 640]}
+                  sizes="(min-width: 1024px) 280px, 50vw"
+                  class="aspect-4/5 w-full object-cover object-top"
+                />
+                <h3 class="mt-4 text-[22px] font-bold text-black">{c.name}</h3>
+                <p class="mt-1">{c.rolle}, {c.wo}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASST DAZU -->
+  <section class="bg-black px-4 py-20 text-white sm:px-6 lg:py-24">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-tuerkis`}>Passt dazu</p>
+      <ul class="grid gap-4 md:grid-cols-3">
+        {
+          [
+            { label: 'Leistung', titel: 'Ernährungsberatung', href: '/leistungen/ernaehrungsberatung/' },
+            { label: 'Leistung', titel: 'Leistungsdiagnostik', href: '/leistungen/leistungsdiagnostik/' },
+            { label: 'Wissen', titel: 'Protein-Guide', href: '/blog/ernaehrung/protein-guide/' },
+          ].map((k) => (
+            <li>
+              <a href={k.href} class="group flex h-full items-center justify-between gap-4 border border-anthrazit p-6 hover:bg-anthrazit">
+                <span>
+                  <span class="block text-xs font-semibold tracking-[0.16em] text-tuerkis uppercase">{k.label}</span>
+                  <span class="mt-1 block text-xl font-extrabold">{k.titel}</span>
+                </span>
+                <span class="text-xl text-tuerkis transition group-hover:translate-x-1" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <FaqBlock faqs={faqStoffwechselanalyse} titel="Häufige Fragen zur Stoffwechselanalyse" />
+
+  <section class="bg-tuerkis px-4 py-20 text-black sm:px-6 lg:py-24">
+    <div class="mx-auto max-w-[1240px]">
+      <h2 class="max-w-[760px] text-4xl leading-[1.02] font-extrabold sm:text-5xl">Finde heraus, was Dein Körper wirklich braucht.</h2>
+      <p class="mt-5 max-w-[560px] text-lg">{site.cta.info}. Danach weißt Du, ob die Stoffwechselanalyse für Dich passt und wann Dein Termin ist.</p>
+      <a
+        href={ctaHref}
+        class="mt-8 inline-block rounded-[2px] bg-black px-7 py-[18px] text-sm font-bold tracking-[0.08em] text-white uppercase transition hover:bg-anthrazit"
+      >
+        {site.cta.text}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

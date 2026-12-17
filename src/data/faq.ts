@@ -354,3 +354,43 @@ export const faqLeistungsdiagnostik: Faq[] = [
       'Die Leistungsdiagnostik misst unter Belastung, wie Dein Körper arbeitet, und liefert Pulsbereiche und Schwellen für Dein Training. Die Stoffwechselanalyse misst in fünf Minuten in Ruhe Deinen Grundumsatz und ist die Grundlage für Deine Ernährung.',
   },
 ];
+
+// Stoffwechselanalyse: Fakten aus dem Blogartikel /blog/ernaehrung/stoffwechselanalyse/ und von Manuel (17.12.2026)
+export const faqStoffwechselanalyse: Faq[] = [
+  {
+    frage: 'Was kostet eine Stoffwechselanalyse?',
+    antwort: `Eine Stoffwechselanalyse kostet ${preise.stoffwechselanalyse} inkl. MwSt. Du kannst sie einzeln buchen, unabhängig von der Ernährungsberatung.`,
+  },
+  {
+    frage: 'Wo kann ich eine Stoffwechselanalyse machen?',
+    antwort: `In beiden Boxen: in Mannheim-Sandhofen (${standorte.mannheim.strasse}) und in Heidelberg (${standorte.heidelberg.strasse}).`,
+  },
+  {
+    frage: 'Wer führt die Stoffwechselanalyse durch?',
+    antwort: 'Unser Headcoach Chris, in Mannheim und in Heidelberg. In Mannheim macht sie auch Filo.',
+  },
+  {
+    frage: 'Wie lange dauert die Messung?',
+    antwort:
+      'Die Messung selbst dauert fünf Minuten. Du sitzt entspannt und atmest durch ein Mundstück, das mit dem uVida-Gerät verbunden ist.',
+  },
+  {
+    frage: 'Was misst die Stoffwechselanalyse?',
+    antwort:
+      'Deinen Grundumsatz, Deinen Leistungsumsatz und Deinen gesamten Kalorienbedarf. Dazu, zu welchem Anteil Dein Körper gerade Fett und Kohlenhydrate verbrennt, und wie flexibel Dein Stoffwechsel zwischen beiden wechselt.',
+  },
+  {
+    frage: 'Wie bereite ich mich auf die Stoffwechselanalyse vor?',
+    antwort: 'Iss mindestens zwei Stunden vorher nichts und trink keine süßen Getränke. Sonst stimmen die Werte nicht.',
+  },
+  {
+    frage: 'Brauche ich dazu eine Ernährungsberatung?',
+    antwort:
+      'Nein. Die Stoffwechselanalyse ist unabhängig von der Ernährungsberatung. Wenn Du danach Deine Ernährung umstellen willst, sind Deine Werte aber eine gute Grundlage dafür.',
+  },
+  {
+    frage: 'Was ist der Unterschied zur Leistungsdiagnostik?',
+    antwort:
+      'Die Stoffwechselanalyse misst in fünf Minuten in Ruhe, wie viel Energie Dein Körper verbraucht. Die Leistungsdiagnostik misst unter Belastung auf Bike oder Rower und liefert Pulsbereiche und Schwellen für Dein Training.',
+  },
+];
