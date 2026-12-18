@@ -1,5 +1,5 @@
 // Teamseite /team/. Profiltexte von der alten Seite (Stand Ende 2024), ohne Alter.
-// Wer drauf steht, Rollen und Änderungen: Manuel, 18.12.2026. Luana, Martin, Patrick Schweidler und Chris:
+// Wer drauf steht, Rollen und Änderungen: Manuel, 18.12.2026. Luana, Martin, Patrick Schweidler, Chris und Vivi:
 // Antworten aus dem Formular "Vorstellung neuer Teammitglieder" (Stand 18.12.2026), ohne Alter.
 // Raus sind nur Thommy und Moritz. Fehlende Angaben (Nico, Chris ohne Fragen, Aushilfen ohne Profil) bitte bei Manuel nachfragen, nicht erfinden.
 import type { ImageMetadata } from 'astro';
@@ -282,7 +282,17 @@ export const team: Teamgruppe[] = [
           'Mit 80 möchte ich vor allem noch hungrig und neugierig aufs Leben sein, mich weiterentwickeln und alles machen, worauf ich Lust habe, ohne auf fremde Hilfe angewiesen zu sein.',
         zertifikate: ['CrossFit L-1', 'Fitnesstrainer B-Lizenz', 'Functional Trainer Kids (Blue Pit Academy)'],
       },
-      { name: 'Vivi', rolle: 'Coach', standorte: ['heidelberg'], bild: null },
+      {
+        name: 'Vivi',
+        rolle: 'Coach',
+        standorte: ['heidelberg'],
+        bild: null,
+        dreiDinge: 'Sport, Lieblingsmenschen und spontane Coffee Dates.',
+        hobbys: 'Neue Dinge ausprobieren, Freunde treffen, gut essen und ein Aperölchen in der Sonne.',
+        aufgaben: 'Kids- und Teens-Training in Heidelberg. Ich mache die nächste Generation fit.',
+        mit80: 'Schmerzfrei bewegen und mit meinen Enkeln Sport machen.',
+        zertifikate: ['CrossFit L-1', 'B.A. Bildung im Sekundarbereich (Sport und Biologie)'],
+      },
       { name: 'Klaus', rolle: 'Coach', standorte: ['heidelberg'], bild: null },
     ],
   },
