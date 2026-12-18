@@ -36,6 +36,6 @@ export const coaches: Record<StandortKey, { fest: Coach[]; aushilfen: string[] }
       { name: 'Manuel', rolle: 'Coach und Gesellschafter', bild: manu },
       { name: 'Patrick', rolle: 'Coach, ab und zu in Heidelberg', bild: patrick },
     ],
-    aushilfen: ['Tanita', 'Sven', 'Klaus', 'Vivi', 'Luana', 'Vivien'],
+    aushilfen: ['Tanita', 'Sven', 'Vivi', 'Luana', 'Martin'], // Manuel, 18.12.2026
   },
 };

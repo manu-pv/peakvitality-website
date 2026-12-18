@@ -1,6 +1,6 @@
 // Teamseite /team/. Profiltexte von der alten Seite (Stand Ende 2024), ohne Alter.
 // Wer drauf steht, Rollen und Änderungen: Manuel, 18.12.2026.
-// Fehlende Angaben (Nico, Patrick Schweidler, Chris ohne Fragen) bitte bei Manuel nachfragen, nicht erfinden.
+// Raus sind nur Thommy und Moritz. Fehlende Angaben (Nico, Chris ohne Fragen, Aushilfen ohne Profil) bitte bei Manuel nachfragen, nicht erfinden.
 import type { ImageMetadata } from 'astro';
 import type { StandortKey } from './site';
 import patrick from '../assets/images/mannheim/team/patrick.jpg';
@@ -11,6 +11,7 @@ import filo from '../assets/images/mannheim/team/filo.jpg';
 import torsten from '../assets/images/mannheim/team/torsten.jpg';
 import chris from '../assets/images/heidelberg/team/chris.jpg';
 import fee from '../assets/images/heidelberg/team/fee.jpg';
+import tanita from '../assets/images/heidelberg/team/tanita.jpg';
 import daniel from '../assets/images/team/physio/daniel.jpg';
 import nico from '../assets/images/team/physio/nico.jpg';
 import lars from '../assets/images/team/physio/lars.jpg';
@@ -208,6 +209,42 @@ export const team: Teamgruppe[] = [
         standorte: ['mannheim'],
         bild: null,
       },
+      {
+        name: 'Tanita',
+        rolle: 'Coach',
+        standorte: ['heidelberg'],
+        bild: tanita,
+        dreiDinge: 'Sport und Bewegung, Gemüse und Menschen um mich herum, am liebsten meine Familie und Freunde.',
+        hobbys:
+          'Sportlich: Radfahren, Wandern und Snowboarden. Ich feiere auch gern, gehe auf Stadt- und Dorffeste und bin gern unterwegs. Zeit mit Freunden verbringen. Kreativ sein, auch wenn ich es viel zu selten tue.',
+        aufgaben: 'Coaching.',
+        mit80: 'Mit 80 möchte ich noch strict weighted Pull-ups und Burpees können.',
+        zertifikate: ['Bachelor Sportwissenschaft', 'Fitnesstrainerin B- und A-Lizenz', 'Ernährungsberaterin B-Lizenz', 'CrossFit L-1'],
+      },
+      {
+        name: 'Sven',
+        rolle: 'Coach',
+        standorte: ['heidelberg'],
+        bild: null,
+        dreiDinge: 'CrossFit, Hunde (leider bisher kein eigener) und, last but not least, die Menschen, die mir im Leben wichtig sind.',
+        hobbys:
+          'Schwierige Frage. CrossFit, aktiv und als Coach, würde ich schon als mein größtes Hobby bezeichnen. Ansonsten reise ich gern und bilde mich tatsächlich auch gern sportmedizinisch weiter. #nerd',
+        aufgaben: 'Coaching.',
+        mit80:
+          'Mit 80 Jahren wäre ich gern noch körperlich und geistig so fit, dass ich mein Leben selbstständig bewältigen kann, ohne auf fremde Hilfe angewiesen zu sein. Also quasi meine Präventivmedizin aktiv vorleben und weiter Vollgas geben in der Masters Class.',
+        zertifikate: [
+          'CrossFit L-3 Trainer',
+          'Gymnastics L-1',
+          'Advanced Judge Certificate',
+          'Facharzt Anästhesie & Intensivmedizin',
+          'Sportmediziner',
+          'Präventivmediziner (DAPM)',
+          'Notarzt',
+        ],
+      },
+      { name: 'Vivi', rolle: 'Coach', standorte: ['heidelberg'], bild: null },
+      { name: 'Luana', rolle: 'Coach', standorte: ['heidelberg'], bild: null },
+      { name: 'Martin', rolle: 'Coach', standorte: ['heidelberg'], bild: null },
     ],
   },
 ];

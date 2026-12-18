@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LeistungHero from '../../components/LeistungHero.astro';
 import { site, standorte } from '../../data/site';
-import { team } from '../../data/team';
+import { team, type Profil } from '../../data/team';
 import heroBild from '../../assets/images/team/peak-vitality-team-2026.jpg';
 
 const fragen = [
@@ -13,6 +13,9 @@ const fragen = [
   { key: 'aufgaben', frage: 'Was sind Deine Aufgaben bei Peak Vitality?' },
   { key: 'mit80', frage: 'Was möchtest Du mit 80 Jahren noch können?' },
 ] as const;
+
+// Profile ohne Foto und ohne Text erscheinen nur als Name unter den Karten
+const hatProfil = (p: Profil) => p.bild !== null || Boolean(p.dreiDinge || p.zertifikate);
 
 const initialen = (name: string) =>
   name
@@ -46,7 +49,7 @@ const h2 = 'text-[32px] leading-[1.08] font-extrabold sm:text-[40px] lg:text-5xl
           <h2 class={`${h2} text-black`}>{gruppe.titel}</h2>
           <p class="mt-5 max-w-[640px] text-lg">{gruppe.text}</p>
           <ul class="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {gruppe.profile.map((p) => {
+            {gruppe.profile.filter(hatProfil).map((p) => {
               const antworten = fragen.filter((f) => p[f.key]);
               const hatMehr = antworten.length > 0 || (p.zertifikate?.length ?? 0) > 0;
               return (
@@ -93,6 +96,18 @@ const h2 = 'text-[32px] leading-[1.08] font-extrabold sm:text-[40px] lg:text-5xl
               );
             })}
           </ul>
+          {gruppe.profile.some((p) => !hatProfil(p)) && (
+            <p class="mt-12 text-lg">
+              <span class="font-bold text-black">Außerdem im Team:</span>{' '}
+              {(['mannheim', 'heidelberg'] as const)
+                .map((s) => {
+                  const namen = gruppe.profile.filter((p) => !hatProfil(p) && p.standorte.includes(s)).map((p) => p.name);
+                  return namen.length ? `${namen.length > 1 ? `${namen.slice(0, -1).join(', ')} und ${namen.at(-1)}` : namen[0]} in ${standorte[s].name}` : '';
+                })
+                .filter(Boolean)
+                .join(' · ')}
+            </p>
+          )}
         </div>
       </section>
     ))
