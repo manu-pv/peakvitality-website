@@ -10,7 +10,7 @@ import nico from '../assets/images/team/physio/nico.jpg';
 export type Therapeut = { name: string; rolle: string; bild: ImageMetadata; standort: StandortKey };
 
 export const therapeuten: Therapeut[] = [
-  { name: 'Daniel', rolle: 'Physiotherapeut, Manualtherapeut, MLD, CMD', bild: daniel, standort: 'mannheim' },
+  { name: 'Daniel', rolle: 'Leiter Physiotherapie, Manualtherapeut, MLD, CMD', bild: daniel, standort: 'mannheim' },
   { name: 'Nico', rolle: 'Physiotherapeut, Manualtherapeut', bild: nico, standort: 'mannheim' },
   { name: 'Lars', rolle: 'Physiotherapeut, Sportphysiotherapeut', bild: lars, standort: 'heidelberg' },
 ];

@@ -1,0 +1,115 @@
+---
+// Teamseite. Profile aus src/data/team.ts. Die Seite rankt (132 Klicks), Profiltexte deshalb vollständig übernommen.
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeistungHero from '../../components/LeistungHero.astro';
+import { site, standorte } from '../../data/site';
+import { team } from '../../data/team';
+import heroBild from '../../assets/images/team/peak-vitality-team-2026.jpg';
+
+const fragen = [
+  { key: 'dreiDinge', frage: 'Ohne welche drei Dinge könntest Du nicht leben?' },
+  { key: 'hobbys', frage: 'Welche Hobbys hast Du neben CrossFit?' },
+  { key: 'aufgaben', frage: 'Was sind Deine Aufgaben bei Peak Vitality?' },
+  { key: 'mit80', frage: 'Was möchtest Du mit 80 Jahren noch können?' },
+] as const;
+
+const initialen = (name: string) =>
+  name
+    .split(' ')
+    .map((t) => t[0])
+    .join('');
+
+const eyebrow = 'mb-4 text-xs font-semibold tracking-[0.16em] uppercase';
+const h2 = 'text-[32px] leading-[1.08] font-extrabold sm:text-[40px] lg:text-5xl';
+---
+
+<BaseLayout
+  title="Team | Peak Vitality"
+  description="Das Team von Peak Vitality in Mannheim und Heidelberg: Gründer, Coaches und Physiotherapeuten mit ihren Zertifikaten und dem, was sie antreibt."
+  ctaBand={false}
+>
+  <LeistungHero
+    eyebrow="Das Peak Vitality Team"
+    titel="Unser Team"
+    text="Coaches und Physiotherapeuten, die Dich kennen. Hier erfährst Du, wer sie sind, was sie können und was sie mit 80 noch vorhaben."
+    bild={heroBild}
+    bildAlt="Das Team von Peak Vitality in der Trainingshalle vor dem leuchtenden P"
+    infos={['Mannheim & Heidelberg']}
+  />
+
+  {
+    team.map((gruppe, gi) => (
+      <section class={`px-4 py-20 sm:px-6 lg:py-24 ${gi % 2 === 1 ? 'bg-eisblau' : ''}`}>
+        <div class="mx-auto max-w-[1240px]">
+          <p class={`${eyebrow} text-cyanblau`}>Team</p>
+          <h2 class={`${h2} text-black`}>{gruppe.titel}</h2>
+          <p class="mt-5 max-w-[640px] text-lg">{gruppe.text}</p>
+          <ul class="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {gruppe.profile.map((p) => {
+              const antworten = fragen.filter((f) => p[f.key]);
+              const hatMehr = antworten.length > 0 || (p.zertifikate?.length ?? 0) > 0;
+              return (
+                <li class="flex flex-col">
+                  {p.bild ? (
+                    <Image
+                      src={p.bild}
+                      alt={`${p.name}, ${p.rolle} bei Peak Vitality`}
+                      widths={[320, 480, 640]}
+                      sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
+                      class="aspect-4/5 w-full object-cover object-top"
+                    />
+                  ) : (
+                    <div class="flex aspect-4/5 w-full items-center justify-center bg-anthrazit" aria-hidden="true">
+                      <span class="text-6xl font-extrabold text-lichtgrau">{initialen(p.name)}</span>
+                    </div>
+                  )}
+                  <h3 class="mt-5 text-2xl font-extrabold text-black">{p.name}</h3>
+                  <p class="mt-1 font-semibold">{p.rolle}</p>
+                  <p class="mt-1 text-sm text-cyanblau">{p.standorte.map((s) => standorte[s].name).join(' & ')}</p>
+                  {hatMehr && (
+                    <details class="group mt-4 border-t border-lichtgrau pt-3">
+                      <summary class="cursor-pointer list-none text-[13px] font-bold tracking-[0.06em] uppercase underline underline-offset-4 hover:text-cyanblau">
+                        <span class="group-open:hidden">Mehr über {p.name} +</span>
+                        <span class="hidden group-open:inline">Weniger anzeigen −</span>
+                      </summary>
+                      <dl class="mt-4 space-y-4">
+                        {antworten.map((f) => (
+                          <div>
+                            <dt class="font-bold text-black">{f.frage}</dt>
+                            <dd class="mt-1 leading-relaxed">{p[f.key]}</dd>
+                          </div>
+                        ))}
+                        {p.zertifikate && (
+                          <div>
+                            <dt class="font-bold text-black">Zertifikate</dt>
+                            <dd class="mt-1 leading-relaxed">{p.zertifikate.join(' · ')}</dd>
+                          </div>
+                        )}
+                      </dl>
+                    </details>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="bg-tuerkis px-4 py-20 text-black sm:px-6 lg:py-24">
+    <div class="mx-auto max-w-[1240px]">
+      <h2 class="max-w-[760px] text-4xl leading-[1.02] font-extrabold sm:text-5xl">Lern uns persönlich kennen.</h2>
+      <p class="mt-5 max-w-[560px] text-lg">
+        {site.cta.info}. Mit einem aus dem Team, in Mannheim oder Heidelberg.
+      </p>
+      <a
+        href={site.cta.href}
+        class="mt-8 inline-block rounded-[2px] bg-black px-7 py-[18px] text-sm font-bold tracking-[0.08em] text-white uppercase transition hover:bg-anthrazit"
+      >
+        {site.cta.text}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

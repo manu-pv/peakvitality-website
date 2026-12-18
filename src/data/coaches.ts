@@ -22,7 +22,7 @@ export const coaches: Record<StandortKey, { fest: Coach[]; aushilfen: string[] }
   mannheim: {
     fest: [
       { name: 'Filo', rolle: 'Coach', bild: filo },
-      { name: 'Brian', rolle: 'Coach', bild: brian },
+      { name: 'Brian', rolle: 'Headcoach', bild: brian },
       { name: 'Patrick', rolle: 'Coach', bild: patrick },
       { name: 'Manuel', rolle: 'Coach und Gesellschafter', bild: manu },
       { name: 'Matze', rolle: 'Coach', bild: matze },
