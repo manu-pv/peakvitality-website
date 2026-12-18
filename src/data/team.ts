@@ -1,5 +1,6 @@
 // Teamseite /team/. Profiltexte von der alten Seite (Stand Ende 2024), ohne Alter.
-// Wer drauf steht, Rollen und Änderungen: Manuel, 18.12.2026.
+// Wer drauf steht, Rollen und Änderungen: Manuel, 18.12.2026. Luana, Martin, Patrick Schweidler und Chris:
+// Antworten aus dem Formular "Vorstellung neuer Teammitglieder" (Stand 18.12.2026), ohne Alter.
 // Raus sind nur Thommy und Moritz. Fehlende Angaben (Nico, Chris ohne Fragen, Aushilfen ohne Profil) bitte bei Manuel nachfragen, nicht erfinden.
 import type { ImageMetadata } from 'astro';
 import type { StandortKey } from './site';
@@ -98,6 +99,11 @@ export const team: Teamgruppe[] = [
         rolle: 'Headcoach',
         standorte: ['heidelberg'],
         bild: chris,
+        dreiDinge:
+          'Freunde und Familie, Schokosnacks und mein treuer Gefährte für seelische Unterstützung und kalte Jahreszeiten: mein Heizöfchen „Heiztn“.',
+        aufgaben: 'Coaching, Programming, Personal Training und Administratives (Wodify-Experte).',
+        mit80:
+          'Ich möchte weiterhin in der Lage sein, das tägliche Leben fit und munter zu bestreiten, ohne auf die Hilfe anderer angewiesen zu sein.',
         zertifikate: [
           'CrossFit L-3',
           'CrossFit Lesson Planning',
@@ -208,6 +214,14 @@ export const team: Teamgruppe[] = [
         rolle: 'Coach',
         standorte: ['mannheim'],
         bild: null,
+        dreiDinge: 'Familie, Fahrrad, Gummibärchen.',
+        hobbys: 'Ich bin Berufsfeuerwehrmann und Handballtrainer.',
+        aufgaben: 'Coaching.',
+        mit80: 'Fahrrad fahren.',
+        zertifikate: [
+          'Fitnesstrainer B-Lizenz',
+          'in Ausbildung: Fitnesstrainer A-Lizenz, Athletiktrainer, Medizinischer Fitnesstrainer, Ernährungsberater, Personal Trainer',
+        ],
       },
       {
         name: 'Tanita',
@@ -242,9 +256,34 @@ export const team: Teamgruppe[] = [
           'Notarzt',
         ],
       },
+      {
+        name: 'Luana',
+        rolle: 'Coach',
+        standorte: ['heidelberg'],
+        bild: null,
+        dreiDinge: 'Die Menschen, die mir am nächsten stehen, Musik und CrossFit.',
+        hobbys:
+          'Ich studiere Psychologie und verbringe sonst gern Zeit mit Freunden und Familie oder bin draußen in der Natur unterwegs. Neben meinem CrossFit-Training gehe ich auch gern schwimmen oder joggen.',
+        aufgaben: 'CrossFit-Kurse coachen.',
+        mit80:
+          'Ich wäre mit 80 Jahren gern noch körperlich und geistig fit, sodass ich mein Leben und meinen Alltag selbstständig meistern kann und einen so gesunden Körper habe, dass ich weiter aktiv und in Bewegung sein kann.',
+        zertifikate: ['CrossFit L-1', 'CrossFit L-2'],
+      },
+      {
+        name: 'Martin',
+        rolle: 'Coach',
+        standorte: ['heidelberg'],
+        bild: null,
+        dreiDinge: 'Familie, Freunde, Bewegung.',
+        hobbys:
+          'Ich bin Polizeibeamter und arbeite bei der Spurensicherung. Wenn es die Zeit zulässt, spiele ich Gitarre und Schlagzeug, ansonsten liebe ich alles, was mit Sport und Bewegung zu tun hat.',
+        aufgaben: 'Ich bin Gründungsmitglied der Box in Heidelberg, trainiere selbst und coache CrossFit, eventuell bald auch Kids und Teens.',
+        mit80:
+          'Mit 80 möchte ich vor allem noch hungrig und neugierig aufs Leben sein, mich weiterentwickeln und alles machen, worauf ich Lust habe, ohne auf fremde Hilfe angewiesen zu sein.',
+        zertifikate: ['CrossFit L-1', 'Fitnesstrainer B-Lizenz', 'Functional Trainer Kids (Blue Pit Academy)'],
+      },
       { name: 'Vivi', rolle: 'Coach', standorte: ['heidelberg'], bild: null },
-      { name: 'Luana', rolle: 'Coach', standorte: ['heidelberg'], bild: null },
-      { name: 'Martin', rolle: 'Coach', standorte: ['heidelberg'], bild: null },
+      { name: 'Klaus', rolle: 'Coach', standorte: ['heidelberg'], bild: null },
     ],
   },
 ];
