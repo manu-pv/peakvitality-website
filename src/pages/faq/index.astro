@@ -1,6 +1,7 @@
 ---
 // FAQ-Sammelseite. Alle Antworten kommen aus src/data/faq.ts, derselben Quelle wie die Seiten-FAQs.
 // Die Fragen der alten Seite stehen in faqAllgemein und faqMitgliedschaft (überarbeitet 21.12.2026).
+// CTA "Termin buchen" statt "Lass uns sprechen", Ziel bleibt der Terminweg (Ausnahme von Manuel, 21.12.2026).
 // Ein gemeinsames FAQPage-Schema für die ganze Seite, die einzelnen Blöcke geben keins aus.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LeistungHero from '../../components/LeistungHero.astro';
@@ -191,9 +192,10 @@ const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-
   <LeistungHero
     eyebrow="FAQ"
     titel="Häufige Fragen"
-    text="Was Du vor dem Start wissen willst: Einstieg, Training, Mitgliedschaft, Physiotherapie und mehr. Deine Frage ist nicht dabei? Dann lass uns sprechen."
+    text="Was Du vor dem Start wissen willst: Einstieg, Training, Mitgliedschaft, Physiotherapie und mehr. Deine Frage ist nicht dabei? Dann buch Dir einen Termin und frag uns direkt."
     bild={heroBild}
     bildAlt="Blick über die Trainingshalle in Mannheim mit Rigs, Rudergeräten und Hanteln"
+    ctaText="Termin buchen"
     infos={['Mannheim & Heidelberg']}
   />
 
