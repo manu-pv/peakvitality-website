@@ -1,0 +1,232 @@
+---
+// FAQ-Sammelseite. Alle Antworten kommen aus src/data/faq.ts, derselben Quelle wie die Seiten-FAQs.
+// Die Fragen der alten Seite stehen in faqAllgemein und faqMitgliedschaft (überarbeitet 21.12.2026).
+// Ein gemeinsames FAQPage-Schema für die ganze Seite, die einzelnen Blöcke geben keins aus.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeistungHero from '../../components/LeistungHero.astro';
+import FaqBlock from '../../components/FaqBlock.astro';
+import {
+  type Faq,
+  faqAllgemein,
+  faqMitgliedschaft,
+  faqCrossfit,
+  faqKursplan,
+  faqPreise,
+  faqStandortMannheim,
+  faqStandortHeidelberg,
+  faqPhysiotherapie,
+  faqLeistungsdiagnostik,
+  faqStoffwechselanalyse,
+  faqErnaehrungsberatung,
+  faqRegeneration,
+  faqKids,
+  faqDropIn,
+} from '../../data/faq';
+import heroBild from '../../assets/images/mannheim/quer/mannheim-trainingshalle-uebersicht.jpg';
+
+/** Fragen nach Wortlaut auswählen. Fehlt eine, bricht der Build ab, statt sie still wegzulassen. */
+function waehle(liste: Faq[], ...fragen: string[]): Faq[] {
+  return fragen.map((frage) => {
+    const f = liste.find((x) => x.frage === frage);
+    if (!f) throw new Error(`FAQ-Frage nicht gefunden: ${frage}`);
+    return f;
+  });
+}
+
+const bereiche: { id: string; kurz: string; titel: string; faqs: Faq[]; links: { href: string; text: string }[] }[] = [
+  {
+    id: 'einstieg',
+    kurz: 'Einstieg',
+    titel: 'Dein Einstieg',
+    faqs: [
+      ...waehle(faqCrossfit, 'Muss ich fit sein, um mit CrossFit anzufangen?', 'Was ist das Onramp?'),
+      ...waehle(
+        faqAllgemein,
+        'Ist CrossFit nur etwas für junge, sportliche Menschen?',
+        'Wie bereite ich mich auf mein erstes Training vor?',
+        'Welche Ausrüstung brauche ich für CrossFit?',
+      ),
+      ...waehle(faqPreise, 'Ist das Beratungsgespräch kostenlos?'),
+    ],
+    links: [{ href: '/leistungen/training-crossfit/', text: 'Mehr zu CrossFit und dem Onramp' }],
+  },
+  {
+    id: 'training',
+    kurz: 'Training',
+    titel: 'Training & CrossFit',
+    faqs: [
+      ...waehle(faqCrossfit, 'Wie läuft eine CrossFit-Stunde ab?', 'Wie oft sollte ich trainieren?', 'Wer sind die Coaches?'),
+      ...waehle(
+        faqAllgemein,
+        'Was bringt mir CrossFit?',
+        'Wie unterscheidet sich CrossFit von herkömmlichem Fitnesstraining?',
+        'Was unterscheidet Peak Vitality von einem Fitnessstudio?',
+      ),
+      ...waehle(faqCrossfit, 'Ich habe Beschwerden oder eine alte Verletzung. Kann ich trotzdem trainieren?'),
+      ...waehle(
+        faqKursplan,
+        'Wann finden die CrossFit-Kurse statt?',
+        'Wie lange dauert ein Kurs?',
+        'Was ist Open Gym?',
+        'Welche Kurse gibt es außer CrossFit?',
+      ),
+    ],
+    links: [
+      { href: '/leistungen/training-crossfit/', text: 'CrossFit Training' },
+      { href: '/leistungen/training-crossfit/stundenplan/', text: 'Kursplan' },
+    ],
+  },
+  {
+    id: 'mitgliedschaft',
+    kurz: 'Mitgliedschaft & Preise',
+    titel: 'Mitgliedschaft & Preise',
+    faqs: [
+      ...waehle(faqPreise, 'Was kostet CrossFit bei Peak Vitality?'),
+      ...waehle(faqMitgliedschaft, 'Welche Mitgliedschaften gibt es?'),
+      ...waehle(faqPreise, 'Wie lange läuft der Vertrag?', 'Wie oft kann ich trainieren?', 'Was kostet das Onramp?'),
+      ...waehle(
+        faqMitgliedschaft,
+        'Wie melde ich mich an und wie wird abgerechnet?',
+        'Wie kann ich bezahlen?',
+        'Kann ich meine Mitgliedschaft pausieren?',
+        'Kann ich meine Mitgliedschaft ändern?',
+        'Gibt es versteckte Kosten?',
+      ),
+      ...waehle(faqPreise, 'Gibt es einen Rabatt für Familien?', 'Gelten die Preise in Mannheim und Heidelberg?', 'Was kostet Personal Training?'),
+    ],
+    links: [{ href: '/leistungen/training-crossfit/preise/', text: 'Zu den Preisen' }],
+  },
+  {
+    id: 'standorte',
+    kurz: 'Standorte',
+    titel: 'Standorte & Anfahrt',
+    faqs: [
+      ...waehle(faqCrossfit, 'Wo kann ich CrossFit bei Peak Vitality machen?'),
+      ...waehle(faqStandortMannheim, 'Wann hat Peak Vitality Mannheim geöffnet?', 'Wo kann ich in Mannheim parken?'),
+      ...waehle(faqStandortHeidelberg, 'Wann hat Peak Vitality Heidelberg geöffnet?', 'Wo kann ich in Heidelberg parken?'),
+    ],
+    links: [
+      { href: '/leistungen/standort-mannheim/', text: 'Standort Mannheim' },
+      { href: '/leistungen/standort-heidelberg/', text: 'Standort Heidelberg' },
+    ],
+  },
+  {
+    id: 'physiotherapie',
+    kurz: 'Physiotherapie',
+    titel: 'Physiotherapie',
+    faqs: faqPhysiotherapie,
+    links: [
+      { href: '/leistungen/physiotherapie/', text: 'Physiotherapie' },
+      { href: '/termin-physiotherapie/', text: 'Behandlungstermin anfragen' },
+    ],
+  },
+  {
+    id: 'diagnostik-ernaehrung',
+    kurz: 'Diagnostik & Ernährung',
+    titel: 'Diagnostik & Ernährung',
+    faqs: [
+      ...waehle(
+        faqLeistungsdiagnostik,
+        'Was kostet eine Leistungsdiagnostik?',
+        'Was wird bei der Leistungsdiagnostik gemessen?',
+        'Wie lange dauert die Leistungsdiagnostik?',
+        'Was ist der Unterschied zur Stoffwechselanalyse?',
+      ),
+      ...waehle(faqStoffwechselanalyse, 'Was kostet eine Stoffwechselanalyse?', 'Was misst die Stoffwechselanalyse?'),
+      ...waehle(
+        faqErnaehrungsberatung,
+        'Was kostet die Ernährungsberatung?',
+        'Muss ich jede Kalorie zählen?',
+        'Bekomme ich eine Diät oder einen festen Ernährungsplan?',
+      ),
+    ],
+    links: [
+      { href: '/leistungen/leistungsdiagnostik/', text: 'Leistungsdiagnostik' },
+      { href: '/leistungen/stoffwechselanalyse/', text: 'Stoffwechselanalyse' },
+      { href: '/leistungen/ernaehrungsberatung/', text: 'Ernährungsberatung' },
+    ],
+  },
+  {
+    id: 'regeneration',
+    kurz: 'Sauna & Eisbad',
+    titel: 'Sauna & Eisbad',
+    faqs: faqRegeneration,
+    links: [{ href: '/leistungen/regeneration/', text: 'Regeneration' }],
+  },
+  {
+    id: 'kids',
+    kurz: 'Kids',
+    titel: 'Bambini, Kids & Teens',
+    faqs: faqKids,
+    links: [{ href: '/leistungen/bambini-kids-teens/', text: 'Bambini, Kids & Teens' }],
+  },
+  {
+    id: 'drop-in',
+    kurz: 'Drop-in',
+    titel: 'Drop-in',
+    faqs: faqDropIn,
+    links: [{ href: '/leistungen/training-crossfit/drop-in/', text: 'Drop-in buchen' }],
+  },
+];
+
+// Gemeinsames Schema, jede Frage nur einmal
+const gesehen = new Set<string>();
+const alle = bereiche
+  .flatMap((b) => b.faqs)
+  .filter((f) => f.antwort && !gesehen.has(f.frage) && gesehen.add(f.frage));
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: alle.map((f) => ({ '@type': 'Question', name: f.frage, acceptedAnswer: { '@type': 'Answer', text: f.antwort } })),
+};
+const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-offset-4 hover:decoration-current';
+---
+
+<BaseLayout
+  title="Häufige Fragen (FAQ) | Peak Vitality"
+  description="Antworten zu CrossFit, Onramp, Mitgliedschaft und Preisen, Physiotherapie, Sauna und Eisbad bei Peak Vitality in Mannheim und Heidelberg."
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+
+  <LeistungHero
+    eyebrow="FAQ"
+    titel="Häufige Fragen"
+    text="Was Du vor dem Start wissen willst: Einstieg, Training, Mitgliedschaft, Physiotherapie und mehr. Deine Frage ist nicht dabei? Dann lass uns sprechen."
+    bild={heroBild}
+    bildAlt="Blick über die Trainingshalle in Mannheim mit Rigs, Rudergeräten und Hanteln"
+    infos={['Mannheim & Heidelberg']}
+  />
+
+  <nav aria-label="Themen" class="border-b border-lichtgrau bg-eisblau px-4 py-6 sm:px-6">
+    <ul class="mx-auto flex max-w-[860px] flex-wrap gap-2">
+      {
+        bereiche.map((b) => (
+          <li>
+            <a
+              href={`#${b.id}`}
+              class="block border border-cyanblau/40 bg-white px-4 py-2 text-sm font-semibold text-black hover:border-tuerkis hover:bg-tuerkis"
+            >
+              {b.kurz}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  {
+    bereiche.map((b, i) => (
+      <div class:list={[i % 2 === 1 && 'bg-eisblau/40']}>
+        <FaqBlock faqs={b.faqs} titel={b.titel} id={b.id} schema={false} kompakt>
+          <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+            {b.links.map((l) => (
+              <a href={l.href} class={link}>
+                {l.text}
+              </a>
+            ))}
+          </p>
+        </FaqBlock>
+      </div>
+    ))
+  }
+</BaseLayout>

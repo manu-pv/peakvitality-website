@@ -538,3 +538,70 @@ export const faqKids: Faq[] = [
     antwort: `Ja. ${preise.familienbonus}`,
   },
 ];
+
+// Fragen der alten FAQ-Seite (peakvitality.de/faq/), überarbeitet am 21.12.2026.
+// Fakten wie auf der alten Seite. Abweichend davon gelten die neueren Angaben von Manuel:
+// Laufzeit 52 Wochen statt 12 Monate, Trainingsempfehlung zwei- bis dreimal pro Woche statt 3 bis 5.
+// Weggelassen: Aussagen zum Verletzungsrisiko (Gesundheitsversprechen) und die Präventivmedizin (aktuell kein Angebot).
+export const faqAllgemein: Faq[] = [
+  {
+    frage: 'Welche Ausrüstung brauche ich für CrossFit?',
+    antwort: 'Keine eigene. Gewichte, Racks und alle anderen Geräte sind in der Box vorhanden.',
+  },
+  {
+    frage: 'Wie bereite ich mich auf mein erstes Training vor?',
+    antwort:
+      'Gar nicht speziell. Du kannst direkt anfangen, egal wie alt oder wie fit Du bist. Gut schlafen und vernünftig essen hilft Dir natürlich trotzdem.',
+  },
+  {
+    frage: 'Ist CrossFit nur etwas für junge, sportliche Menschen?',
+    antwort:
+      'Nein. Jedes Workout lässt sich an Dein Alter und Dein Fitnessniveau anpassen, auch die Intensität. Das übernimmt Dein Coach mit Dir.',
+  },
+  {
+    frage: 'Was bringt mir CrossFit?',
+    antwort:
+      'Mehr Kraft, Ausdauer, Beweglichkeit und Koordination. Du trainierst Deine Fitness als Ganzes und nicht nur einzelne Muskeln. Das hilft auch beim Muskelaufbau und beim Abbau von Körperfett.',
+  },
+  {
+    frage: 'Wie unterscheidet sich CrossFit von herkömmlichem Fitnesstraining?',
+    antwort:
+      'Du trainierst in kleinen Gruppen mit einem ausgebildeten Coach statt allein an Geräten. Die Workouts verbinden funktionelle Bewegungen und Elemente aus verschiedenen Sportarten und sind jeden Tag anders.',
+  },
+  {
+    frage: 'Was unterscheidet Peak Vitality von einem Fitnessstudio?',
+    antwort:
+      'Bei uns gehören Training, Physiotherapie, Ernährung, Regeneration und Diagnostik zusammen, an einem Ort. Coaches, Physiotherapeuten und Ernährungscoaches arbeiten unter einem Dach, und Sauna und Eisbad nutzt Du direkt nach dem Training.',
+  },
+];
+
+export const faqMitgliedschaft: Faq[] = [
+  {
+    frage: 'Welche Mitgliedschaften gibt es?',
+    antwort:
+      'Du trainierst entweder unbegrenzt oder dreimal pro Woche. Dazu gibt es Add-ons, die Du flexibel dazubuchen kannst. Die Übersicht findest Du auf unserer Preisseite.',
+  },
+  {
+    frage: 'Wie melde ich mich an und wie wird abgerechnet?',
+    antwort: `Die Anmeldung machst Du bei uns vor Ort in der Box. Der Beitrag wird ${preise.zeitraumMitgliedschaft.replace('pro', 'alle')} per Lastschrift eingezogen.`,
+  },
+  {
+    frage: 'Wie kann ich bezahlen?',
+    antwort: 'Mitgliedschaften per Lastschrift. Vor Ort, zum Beispiel im Boxshop, zahlst Du mit Karte oder bar.',
+  },
+  {
+    frage: 'Kann ich meine Mitgliedschaft pausieren?',
+    antwort:
+      'Ja, unter bestimmten Voraussetzungen. In der Pause zahlst Du keine Beiträge. Sprich uns einfach an.',
+  },
+  {
+    frage: 'Kann ich meine Mitgliedschaft ändern?',
+    antwort:
+      'Ja. Du kannst auf eine größere oder kleinere Mitgliedschaft wechseln oder Optionen dazubuchen. Sag uns Bescheid, wir stellen es für Dich um.',
+  },
+  {
+    frage: 'Gibt es versteckte Kosten?',
+    antwort:
+      'Nein. Extra kosten nur Leistungen, die Du zusätzlich buchst, zum Beispiel Personal Training oder Workshops. Den Preis erfährst Du immer vorher.',
+  },
+];
