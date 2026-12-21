@@ -514,3 +514,27 @@ export const faqDropIn: Faq[] = [
       'Als Drop-in leider nicht. Für den Einstieg gibt es unser Onramp, ein 8-Wochen-Programm, in dem Du die Grundlagen lernst und parallel in den normalen Kursen mittrainierst. Was zu Dir passt, klären wir im kostenlosen Beratungsgespräch.',
   },
 ];
+
+// Bambini, Kids, Teens. Gruppen und Wochentage laut Wodify (Stand 21.12.2026),
+// Standorte von Manuel (21.12.2026): Bambini nur Mannheim, Kids und Teens an beiden Standorten.
+export const faqKids: Faq[] = [
+  {
+    frage: 'Ab welchem Alter kann mein Kind mittrainieren?',
+    antwort:
+      'Ab 3 Jahren. Die Bambini (3 bis 5 Jahre) trainieren in Mannheim, die Kids (6 bis 9 Jahre) und die Teens (ab 10 Jahren) in Mannheim und Heidelberg.',
+  },
+  {
+    frage: 'Braucht mein Kind Vorerfahrung?',
+    antwort:
+      'Nein. Die Coaches passen jede Übung an Alter und Tempo Deines Kindes an. Bei den Kleinen steht das spielerische Bewegen im Vordergrund, bei den Teens der gezielte Aufbau von Kraft, Ausdauer und Technik.',
+  },
+  {
+    frage: 'Wann finden die Kurse statt?',
+    antwort:
+      'Vor allem samstags am Vormittag, in Mannheim zusätzlich mittwochs (Teens) und donnerstags (Kids) am frühen Abend. Die genauen Zeiten siehst Du tagesaktuell im Kursplan.',
+  },
+  {
+    frage: 'Gibt es einen Familienbonus?',
+    antwort: `Ja. ${preise.familienbonus}`,
+  },
+];

@@ -1,0 +1,174 @@
+---
+// Bambini, Kids, Teens. Texte von der alten Seite überarbeitet, Gruppen und Wochentage laut Wodify (21.12.2026).
+// Standorte, CTA "Probetraining buchen" und Wochentage statt Uhrzeiten: Manuel, 21.12.2026.
+// Aussagen zu Verletzungsrisiken von der alten Seite bewusst weggelassen (keine Gesundheitsversprechen).
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import LeistungHero from '../../../components/LeistungHero.astro';
+import FaqBlock from '../../../components/FaqBlock.astro';
+import { preise, standorte, kidsProbetraining, type StandortKey } from '../../../data/site';
+import { faqKids } from '../../../data/faq';
+import heroBild from '../../../assets/images/mannheim/quer/mannheim-ringe-leuchtendes-p.jpg';
+
+const gruppen = [
+  {
+    name: 'Bambini',
+    alter: '3 bis 5 Jahre',
+    titel: 'Spielerisch die Welt der Bewegung entdecken',
+    text: 'Mit viel Spaß und Fantasie entdecken die Jüngsten die Welt der Bewegung. In kleinen Abenteuern üben sie spielerisch Motorik, Koordination und Teamgefühl.',
+    termine: [{ ort: 'Mannheim', tage: 'samstags' }],
+  },
+  {
+    name: 'Kids',
+    alter: '6 bis 9 Jahre',
+    titel: 'Mehr Power, mehr Action',
+    text: 'In abwechslungsreichen Workouts lernen die Kids die Grundlagen von Kraft, Ausdauer und Beweglichkeit, immer im eigenen Tempo. Für Kinder im Vereinssport ist das eine gute Ergänzung, weil die motorischen Grundlagen sitzen.',
+    termine: [
+      { ort: 'Mannheim', tage: 'donnerstags und samstags' },
+      { ort: 'Heidelberg', tage: 'samstags' },
+    ],
+  },
+  {
+    name: 'Teens',
+    alter: 'ab 10 Jahren',
+    titel: 'Stark werden, Technik verbessern',
+    text: 'Die Jugendlichen bauen ihre Fitness gezielt auf und wachsen Schritt für Schritt in anspruchsvollere Workouts hinein. Wer so weit ist, trainiert auch in den Kursen der Erwachsenen mit.',
+    termine: [
+      { ort: 'Mannheim', tage: 'mittwochs und samstags' },
+      { ort: 'Heidelberg', tage: 'samstags' },
+    ],
+  },
+];
+
+const orte = (['mannheim', 'heidelberg'] as StandortKey[]).map((key) => ({ key, s: standorte[key], href: kidsProbetraining[key] }));
+
+const eyebrow = 'mb-4 text-xs font-semibold tracking-[0.16em] uppercase';
+const h2 = 'text-[32px] leading-[1.08] font-extrabold sm:text-[40px] lg:text-5xl';
+const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-offset-4 hover:decoration-current';
+---
+
+<BaseLayout
+  title="Bambini, Kids & Teens | Peak Vitality"
+  description="CrossFit für Kinder und Jugendliche in Mannheim und Heidelberg: Bambini ab 3, Kids ab 6 und Teens ab 10 Jahren. Mit Probetraining zum Einstieg."
+>
+  <LeistungHero
+    eyebrow="Für Kinder und Jugendliche"
+    titel="Bambini, Kids & Teens"
+    text="Du trainierst bei uns, und Dein Kind will auch? Bei uns lernen Kinder ab 3 Jahren spielerisch, sich gut zu bewegen, und werden dabei stärker, fitter und selbstbewusster."
+    bild={heroBild}
+    bildAlt="Gymnastikringe vor dem leuchtenden P-Logo in der Box in Mannheim"
+    ctaHref="#probetraining"
+    ctaText="Probetraining buchen"
+    ctaInfo="Drei Altersgruppen · mit erfahrenen Coaches"
+    infos={['Mannheim & Heidelberg']}
+  />
+
+  <!-- GRUPPEN -->
+  <section class="px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-cyanblau`}>Drei Altersgruppen</p>
+      <h2 class={`${h2} max-w-[760px] text-black`}>Das passende Training für jedes Alter</h2>
+      <p class="mt-6 max-w-[640px] text-lg">
+        Jede Altersgruppe trainiert für sich, mit einem Programm, das zu ihr passt. In Mannheim leitet Filo die Kurse, in Heidelberg Vivi.
+        Beide findest Du im <a href="/team/" class={link}>Team</a>.
+      </p>
+      <ul class="mt-12 grid gap-4 lg:grid-cols-3">
+        {
+          gruppen.map((g) => (
+            <li class="flex flex-col border-t-4 border-tuerkis bg-eisblau p-6 sm:p-8">
+              <p class="text-xs font-semibold tracking-[0.16em] text-cyanblau uppercase">{g.alter}</p>
+              <h3 class="mt-2 text-3xl font-extrabold text-black">{g.name}</h3>
+              <p class="mt-4 text-lg font-semibold text-black">{g.titel}</p>
+              <p class="mt-3 leading-relaxed">{g.text}</p>
+              <dl class="mt-auto space-y-1 border-t border-lichtgrau pt-5 text-sm">
+                {g.termine.map((t) => (
+                  <div class="flex gap-2">
+                    <dt class="font-bold text-black">{t.ort}:</dt>
+                    <dd>{t.tage}</dd>
+                  </div>
+                ))}
+              </dl>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-8 text-lg">
+        Die genauen Zeiten siehst Du tagesaktuell im{' '}
+        <a href="/leistungen/training-crossfit/stundenplan/" class={link}>Kursplan</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- FAMILIE -->
+  <section class="bg-black px-4 py-20 text-white sm:px-6 lg:py-24">
+    <div class="mx-auto grid max-w-[1240px] gap-10 lg:grid-cols-2 lg:items-center">
+      <div>
+        <p class={`${eyebrow} text-tuerkis`}>Familienbonus</p>
+        <h2 class={h2}>Training für die ganze Familie</h2>
+      </div>
+      <div>
+        <p class="text-lg text-lichtgrau">
+          Sport wird in Deiner Familie zum Familienthema, ohne dass es teurer wird:
+        </p>
+        <p class="mt-4 text-xl font-extrabold">{preise.familienbonus}</p>
+        <p class="mt-6">
+          <a
+            href="/leistungen/training-crossfit/preise/"
+            class="font-semibold underline decoration-tuerkis decoration-2 underline-offset-4 hover:text-tuerkis"
+          >
+            Zu den Preisen
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBETRAINING -->
+  <section id="probetraining" class="scroll-mt-20 bg-eisblau px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-cyanblau`}>Probetraining buchen</p>
+      <h2 class={`${h2} max-w-[760px] text-black`}>Wähl Deinen Standort</h2>
+      <p class="mt-6 max-w-[640px] text-lg">
+        Beim Probetraining lernt Dein Kind die Gruppe und die Coaches kennen. Du buchst es direkt online in Wodify.
+      </p>
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:max-w-[860px]">
+        {
+          orte.map(({ s, href }) => (
+            <li>
+              {href ? (
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener"
+                  class="group flex h-full items-center justify-between gap-4 bg-black p-6 text-white hover:bg-anthrazit sm:p-8"
+                >
+                  <span>
+                    <span class="block text-xs font-semibold tracking-[0.16em] text-tuerkis uppercase">
+                      {s.strasse}, {s.plz} {s.ort}
+                    </span>
+                    <span class="mt-1 block text-2xl font-extrabold">Probetraining {s.name}</span>
+                    <span class="mt-3 block text-sm text-lichtgrau">
+                      Buchung in Wodify ↗<span class="sr-only"> (öffnet neue Seite)</span>
+                    </span>
+                  </span>
+                  <span class="text-2xl text-tuerkis transition group-hover:translate-x-1" aria-hidden="true">
+                    →
+                  </span>
+                </a>
+              ) : (
+                <div class="flex h-full flex-col justify-center bg-black p-6 text-white sm:p-8">
+                  <span class="block text-xs font-semibold tracking-[0.16em] text-tuerkis uppercase">
+                    {s.strasse}, {s.plz} {s.ort}
+                  </span>
+                  <span class="mt-1 block text-2xl font-extrabold">Probetraining {s.name}</span>
+                  <span class="mt-3 block text-sm text-lichtgrau">TODO: Buchungslink für {s.name} von Manuel</span>
+                </div>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <FaqBlock faqs={faqKids} titel="Häufige Fragen zu Bambini, Kids & Teens" />
+</BaseLayout>
