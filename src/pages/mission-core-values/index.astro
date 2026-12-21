@@ -1,0 +1,111 @@
+---
+// Mission & Core Values. Inhalt von der alten Seite übernommen (Mission und vier Kernwerte),
+// in Du-Ansprache überarbeitet. Keine neuen Aussagen ergänzt. Nicht im Menü, im Footer verlinkt.
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeistungHero from '../../components/LeistungHero.astro';
+import heroBild from '../../assets/images/mannheim/quer/mannheim-team-patrick-matze-manu.jpg';
+import missionBild from '../../assets/images/mannheim/hoch/mannheim-coach-gruppe-aufwaermen.jpg';
+
+const werte = [
+  {
+    titel: 'Für Kunden wie für gute Freunde.',
+    absaetze: [
+      'Das ist das Herzstück unserer Philosophie. Wir begegnen Dir so persönlich und wertschätzend wie einem guten Freund. Offenheit und echtes Interesse gehören für uns dazu.',
+      'Wir hören nicht nur zu, wir wollen verstehen, was Dich wirklich bewegt und was Du brauchst. Die Grundlage dafür sind Ehrlichkeit und Aufrichtigkeit. So sind wir mehr als ein Dienstleister: Berater, denen Du vertraust, und Partner, die sich für Dich einsetzen.',
+    ],
+  },
+  {
+    titel: 'Wir stehen als Einheit zusammen.',
+    absaetze: [
+      'Der Erfolg und das Wohlergehen jedes Einzelnen hängen vom Zusammenhalt des ganzen Teams ab. Deshalb setzen wir auf Empathie, offene Kommunikation und eine starke Feedbackkultur. So entsteht ein Umfeld, in dem wir uns vertrauen und unterstützen.',
+      'Zuverlässigkeit und Verantwortung erwarten wir nicht nur, wir leben sie. Bei uns ist jeder wichtig. Weil wir uns gegenseitig unterstützen, wachsen wir gemeinsam und meistern Herausforderungen als Team.',
+    ],
+  },
+  {
+    titel: 'Wir gehen mit Leidenschaft.',
+    absaetze: [
+      '„Wenn wir etwas tun, dann mit ganzem Herzen.“ Wir gehen jede Aufgabe mit voller Aufmerksamkeit an, sehen, was besser werden kann, und ergreifen die Initiative. Auch an schlechten Tagen bleiben wir unserer Überzeugung treu. Wir überwinden Ängste und haben den Mut, Herausforderungen direkt anzugehen.',
+      'Dabei geht es nicht nur um unsere eigene Entwicklung, sondern auch um unsere Kollegen, um Dich und um alle um uns herum. Wir setzen hohe Maßstäbe, für uns und für die Menschen um uns. Einsatz und Verantwortung sind für uns keine Schlagworte, sie sind die Grundpfeiler unserer täglichen Arbeit.',
+    ],
+  },
+  {
+    titel: 'Wir leben Wachstum und Innovation.',
+    absaetze: [
+      'Wir wollen ständig vorankommen und Neues entdecken. Das prägt unsere tägliche Arbeit: Wir suchen nach Verbesserungen und nach innovativen Lösungen, die uns und Dich weiterbringen.',
+      'Jede Herausforderung ist für uns eine Chance, zu lernen und zu wachsen. Unsere Neugier treibt uns an, Grenzen zu erweitern und kreative Wege zu gehen, auch wenn sie herkömmliche Methoden in Frage stellen.',
+    ],
+  },
+];
+
+const eyebrow = 'mb-4 text-xs font-semibold tracking-[0.16em] uppercase';
+const h2 = 'text-[32px] leading-[1.08] font-extrabold sm:text-[40px] lg:text-5xl';
+---
+
+<BaseLayout
+  title="Mission & Core Values | Peak Vitality"
+  description="Mission und Werte von Peak Vitality in Mannheim und Heidelberg: Wofür wir stehen und wie wir mit Dir und miteinander im Team umgehen."
+>
+  <LeistungHero
+    eyebrow="Reach higher | Live stronger"
+    titel="Mission & Core Values"
+    text="Warum es Peak Vitality gibt und wie wir arbeiten. Mit Dir, im Team und jeden Tag in der Box."
+    bild={heroBild}
+    bildAlt="Patrick, Matze und Manu vor der Mooswand mit dem Peak-Logo"
+    infos={['Mannheim & Heidelberg']}
+  />
+
+  <section class="px-4 py-20 sm:px-6 lg:py-24">
+    <div class="mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+      <div>
+        <p class={`${eyebrow} text-cyanblau`}>Mission</p>
+        <h2 class={`${h2} text-black`}>Unsere Mission</h2>
+        <p class="mt-6 max-w-[620px] text-xl leading-relaxed font-semibold text-black">
+          Wir wollen Menschen helfen, ein langes und gesundes Leben zu führen.
+        </p>
+        <p class="mt-5 max-w-[620px] text-lg">
+          Dafür verbinden wir körperliches Training mit innovativen Methoden für Langlebigkeit und einem umfassenden
+          Gesundheitskonzept. Training, Physiotherapie, Ernährung, Regeneration und Diagnostik findest Du bei uns an
+          einem Ort.
+        </p>
+      </div>
+      <Image
+        src={missionBild}
+        alt="Coach im COACH-Shirt vor einer Gruppe beim Aufwärmen in Mannheim"
+        widths={[400, 600, 800]}
+        sizes="(min-width: 1024px) 480px, 100vw"
+        class="mx-auto aspect-4/5 w-full max-w-[480px] object-cover"
+      />
+    </div>
+  </section>
+
+  <section class="bg-anthrazit px-4 py-20 text-white sm:px-6 lg:py-24">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-tuerkis`}>Core Values</p>
+      <h2 class={h2}>Unsere Werte</h2>
+      <ol class="mt-12 grid gap-6 md:grid-cols-2">
+        {
+          werte.map((w, i) => (
+            <li class="border-t-2 border-tuerkis bg-black/25 p-7 sm:p-9">
+              <p class="text-sm font-bold tracking-[0.16em] text-tuerkis">{String(i + 1).padStart(2, '0')}</p>
+              <h3 class="mt-3 text-2xl leading-tight font-extrabold">{w.titel}</h3>
+              {w.absaetze.map((a) => (
+                <p class="mt-4 text-lichtgrau">{a}</p>
+              ))}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="px-4 py-16 sm:px-6 lg:py-20">
+    <div class="mx-auto max-w-[1240px]">
+      <h2 class="text-2xl font-extrabold text-black sm:text-3xl">Die Menschen dahinter</h2>
+      <p class="mt-4 max-w-[620px] text-lg">
+        Diese Werte leben unsere Coaches und Physiotherapeuten jeden Tag.{' '}
+        <a href="/team/" class="font-semibold underline underline-offset-4 hover:text-cyanblau">Lern unser Team kennen</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
