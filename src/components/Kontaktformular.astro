@@ -5,8 +5,10 @@ import { site } from '../data/site';
 
 interface Props {
   dunkel?: boolean;
+  /** Zeile "Oder direkt per E-Mail" unter dem Button (auf /kontakt/ aus, Manuel 21.12.2026) */
+  mitEmail?: boolean;
 }
-const { dunkel = false } = Astro.props;
+const { dunkel = false, mitEmail = true } = Astro.props;
 const id = 'formular-kontakt';
 const feld = dunkel
   ? 'w-full rounded-[2px] border border-anthrazit bg-black px-4 py-3 text-white placeholder:text-lichtgrau focus:border-tuerkis focus:outline-none'
@@ -38,7 +40,11 @@ const label = `mb-1.5 block text-xs font-semibold tracking-[0.08em] uppercase ${
       Nachricht senden
     </button>
   </div>
-  <p class={`text-xs ${dunkel ? 'text-lichtgrau' : 'text-anthrazit'}`}>
-    Oder direkt per E-Mail: <a href={`mailto:${site.email}`} class="underline underline-offset-2">{site.email}</a>
-  </p>
+  {
+    mitEmail && (
+      <p class={`text-xs ${dunkel ? 'text-lichtgrau' : 'text-anthrazit'}`}>
+        Oder direkt per E-Mail: <a href={`mailto:${site.email}`} class="underline underline-offset-2">{site.email}</a>
+      </p>
+    )
+  }
 </form>
