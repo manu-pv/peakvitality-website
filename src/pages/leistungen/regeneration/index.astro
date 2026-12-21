@@ -9,6 +9,8 @@ import { site, standorte, oeffnungszeiten } from '../../../data/site';
 import { faqRegeneration } from '../../../data/faq';
 import heroBild from '../../../assets/images/mannheim/quer/mannheim-sauna.jpg';
 import hdSauna from '../../../assets/images/heidelberg/hoch/heidelberg-sauna-blick-halle.jpg';
+// Foto in Mannheim aufgenommen, laut Manuel (21.12.2026) ohne Standortbezug verwendbar
+import saunaPatrick from '../../../assets/images/mannheim/hoch/mannheim-sauna-patrick.jpg';
 
 const ctaHref = `${site.cta.href}?interesse=crossfit`;
 
@@ -84,26 +86,35 @@ const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-
 
   <!-- ANGEBOT -->
   <section class="bg-black px-4 py-20 text-white sm:px-6 lg:py-28">
-    <div class="mx-auto max-w-[1240px]">
-      <p class={`${eyebrow} text-tuerkis`}>Sauna und Eisbad</p>
-      <h2 class={`${h2} max-w-[760px]`}>Warm, kalt und dann zurück in den Alltag</h2>
-      <ul class="mt-14 grid gap-10 lg:grid-cols-3">
-        {
-          angebot.map((a) => (
-            <li class="border-t border-anthrazit pt-7">
-              <h3 class="text-xl font-bold">{a.titel}</h3>
-              <p class="mt-2 leading-relaxed text-lichtgrau">{a.text}</p>
-            </li>
-          ))
-        }
-      </ul>
-      <a
-        href={ctaHref}
-        class="mt-12 inline-block rounded-[2px] bg-tuerkis px-7 py-[18px] text-sm font-bold tracking-[0.08em] text-black uppercase transition hover:bg-white"
-      >
-        {site.cta.text}
-      </a>
-      <p class="mt-4 text-sm text-lichtgrau">{site.cta.info}</p>
+    <div class="mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-[3fr_2fr] lg:gap-20">
+      <div>
+        <p class={`${eyebrow} text-tuerkis`}>Sauna und Eisbad</p>
+        <h2 class={`${h2} max-w-[760px]`}>Warm, kalt und dann zurück in den Alltag</h2>
+        <ul class="mt-14 grid gap-10">
+          {
+            angebot.map((a) => (
+              <li class="border-t border-anthrazit pt-7">
+                <h3 class="text-xl font-bold">{a.titel}</h3>
+                <p class="mt-2 leading-relaxed text-lichtgrau">{a.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <a
+          href={ctaHref}
+          class="mt-12 inline-block rounded-[2px] bg-tuerkis px-7 py-[18px] text-sm font-bold tracking-[0.08em] text-black uppercase transition hover:bg-white"
+        >
+          {site.cta.text}
+        </a>
+        <p class="mt-4 text-sm text-lichtgrau">{site.cta.info}</p>
+      </div>
+      <Image
+        src={saunaPatrick}
+        alt="Patrick sitzt entspannt auf der Saunabank, im Vordergrund der Saunaofen"
+        widths={[400, 640, 1080]}
+        sizes="(min-width: 1024px) 40vw, 100vw"
+        class="mx-auto aspect-4/5 w-full max-w-[480px] object-cover object-[50%_40%]"
+      />
     </div>
   </section>
 
