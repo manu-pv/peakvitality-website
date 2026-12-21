@@ -1,17 +1,154 @@
 ---
+// Kontaktseite. Formular an hello@peakvitality.de (siehe CLAUDE.md, Formulare).
+// Die alte Seite hatte nur das Formular. Telefon, Adressen und Physio-Kontakt aus den Stammdaten.
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeistungHero from '../../components/LeistungHero.astro';
 import Kontaktformular from '../../components/Kontaktformular.astro';
+import { site, standorte, boxTelefonHref, physio, type StandortKey } from '../../data/site';
+import heroBild from '../../assets/images/mannheim/quer/mannheim-community-bereich-holztisch.jpg';
+
+const orte = (['mannheim', 'heidelberg'] as StandortKey[]).map((key) => ({ key, s: standorte[key] }));
+const telefon = standorte.mannheim.telefon;
+
+const eyebrow = 'mb-4 text-xs font-semibold tracking-[0.16em] uppercase';
+const h2 = 'text-[32px] leading-[1.08] font-extrabold sm:text-[40px] lg:text-5xl';
+const klein = 'text-xs font-semibold tracking-[0.12em] text-cyanblau uppercase';
+const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-offset-4 hover:decoration-current';
 ---
 
 <BaseLayout
   title="Kontakt | Peak Vitality"
-  description="Schreib uns: Fragen zu CrossFit, Physiotherapie und unseren Standorten in Mannheim und Heidelberg beantworten wir Dir gern."
+  description="Kontakt zu Peak Vitality in Mannheim und Heidelberg: Schreib uns, ruf an oder komm vorbei. Auf Nachrichten antworten wir innerhalb von 24 Stunden."
 >
-  <section class="px-4 py-16 sm:px-6 lg:py-24">
-    <div class="mx-auto max-w-[760px]">
-      <h1 class="mb-4 text-[40px] leading-[1.05] font-extrabold text-black uppercase sm:text-5xl">Kontakt</h1>
-      <p class="mb-10 text-lg">Für weitere Informationen über Peak Vitality schreib uns hier. Wir melden uns bei Dir.</p>
-      <Kontaktformular />
+  <LeistungHero
+    eyebrow="Kontakt"
+    titel="Kontakt"
+    text="Du hast eine Frage zu Training, Physiotherapie oder Mitgliedschaft? Schreib uns oder ruf an. Wir melden uns innerhalb von 24 Stunden."
+    bild={heroBild}
+    bildAlt="Community-Bereich in Mannheim mit großem Holztisch"
+    infos={['Mannheim & Heidelberg']}
+  />
+
+  <!-- FORMULAR UND DIREKTER KONTAKT -->
+  <section id="schreib-uns" class="scroll-mt-20 px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto grid max-w-[1240px] gap-14 lg:grid-cols-[3fr_2fr] lg:gap-20">
+      <div>
+        <p class={`${eyebrow} text-cyanblau`}>Schreib uns</p>
+        <h2 class={`${h2} text-black`}>Deine Nachricht an uns</h2>
+        <p class="mt-6 mb-10 max-w-[600px] text-lg">
+          Schreib uns kurz, worum es geht. Wir antworten innerhalb von 24 Stunden per E-Mail.
+        </p>
+        <Kontaktformular />
+      </div>
+
+      <div class="space-y-10 lg:pt-2">
+        <div>
+          <p class={klein}>Anrufen</p>
+          {
+            telefon ? (
+              <p class="mt-2 text-2xl font-extrabold text-black">
+                <a href={boxTelefonHref} class="hover:text-cyanblau">
+                  {telefon}
+                </a>
+              </p>
+            ) : (
+              <p class="mt-2">TODO: Telefonnummer</p>
+            )
+          }
+          <p class="mt-1 text-anthrazit">Für Mannheim und Heidelberg</p>
+        </div>
+        <div>
+          <p class={klein}>E-Mail</p>
+          <p class="mt-2 text-xl font-extrabold [overflow-wrap:anywhere] text-black">
+            <a href={`mailto:${site.email}`} class="hover:text-cyanblau">{site.email}</a>
+          </p>
+        </div>
+        <div class="border-t border-lichtgrau pt-8">
+          <p class={klein}>Erstes Kennenlernen</p>
+          <p class="mt-2 text-lg">
+            Du willst wissen, ob Peak Vitality zu Dir passt? Dann buch Dir ein kostenloses Beratungsgespräch,
+            es dauert 30 Minuten.{' '}
+            <a href={site.cta.href} class={link}>{site.cta.text}</a>
+          </p>
+        </div>
+        <div>
+          <p class={klein}>Bei uns arbeiten</p>
+          <p class="mt-2 text-lg">
+            Offene Stellen für Coaches und Physiotherapeuten findest Du unter{' '}
+            <a href="/karriere/" class={link}>Karriere</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHYSIOTHERAPIE -->
+  <section class="bg-black px-4 py-20 text-white sm:px-6 lg:py-24">
+    <div class="mx-auto grid max-w-[1240px] gap-10 lg:grid-cols-2 lg:items-end">
+      <div>
+        <p class={`${eyebrow} text-tuerkis`}>Physiotherapie</p>
+        <h2 class={h2}>Termin in der Physiotherapie?</h2>
+        <p class="mt-6 max-w-[560px] text-lg text-lichtgrau">
+          Unsere Praxen in Mannheim und Heidelberg haben einen eigenen Kontakt. So landet Deine Anfrage direkt bei den
+          Therapeuten.
+        </p>
+      </div>
+      <ul class="grid gap-4">
+        <li>
+          <a
+            href={physio.formular}
+            class="group flex items-center justify-between gap-4 bg-tuerkis p-6 text-black hover:bg-white"
+          >
+            <span>
+              <span class="block text-xl font-extrabold">Behandlungstermin anfragen</span>
+              <span class="mt-1 block text-sm">Antwort innerhalb von 24 Stunden</span>
+            </span>
+            <span class="text-2xl transition group-hover:translate-x-1" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="border border-anthrazit p-6">
+          <span class="block text-xs font-semibold tracking-[0.12em] text-lichtgrau uppercase">Telefon & WhatsApp</span>
+          <a href={physio.telefonHref} class="mt-2 block text-xl font-extrabold hover:text-tuerkis">{physio.telefon}</a>
+          <a href={physio.whatsapp} target="_blank" rel="noopener" class="mt-2 inline-block text-sm underline underline-offset-4 hover:text-tuerkis">
+            Per WhatsApp schreiben<span class="sr-only"> (öffnet neue Seite)</span>
+          </a>
+        </li>
+        <li class="border border-anthrazit p-6">
+          <span class="block text-xs font-semibold tracking-[0.12em] text-lichtgrau uppercase">E-Mail</span>
+          <a href={`mailto:${physio.email}`} class="mt-2 block text-lg font-extrabold [overflow-wrap:anywhere] hover:text-tuerkis">{physio.email}</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- STANDORTE -->
+  <section class="bg-eisblau px-4 py-20 sm:px-6 lg:py-28">
+    <div class="mx-auto max-w-[1240px]">
+      <p class={`${eyebrow} text-cyanblau`}>Komm vorbei</p>
+      <h2 class={`${h2} text-black`}>Unsere Standorte</h2>
+      <ul class="mt-10 grid gap-4 md:grid-cols-2">
+        {
+          orte.map(({ s }) => (
+            <li class="flex flex-col bg-white p-6 sm:p-8">
+              <h3 class="text-2xl font-extrabold text-black">Peak Vitality {s.name}</h3>
+              <address class="mt-4 text-lg not-italic">
+                {s.strasse}
+                <br />
+                {s.plz} {s.ort}
+              </address>
+              <p class="mt-4 text-anthrazit">{s.oeffnungszeiten}</p>
+              <div class="mt-6 flex flex-wrap gap-x-6 gap-y-3 border-t border-lichtgrau pt-5 text-sm">
+                <a href={s.googleMaps} target="_blank" rel="noopener" class={link}>
+                  Route in Google Maps<span class="sr-only"> (öffnet neue Seite)</span>
+                </a>
+                <a href={s.seite} class={link}>
+                  Standort {s.name}
+                </a>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 </BaseLayout>
