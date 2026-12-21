@@ -531,7 +531,7 @@ export const faqKids: Faq[] = [
   {
     frage: 'Wann finden die Kurse statt?',
     antwort:
-      'Vor allem samstags am Vormittag, in Mannheim zusätzlich mittwochs (Teens) und donnerstags (Kids) am frühen Abend. Die genauen Zeiten siehst Du tagesaktuell im Kursplan.',
+      'Vor allem samstags am Vormittag, in Mannheim zusätzlich mittwochs (Teens) und donnerstags (Kids) am frühen Abend. In Heidelberg starten Kids und Teens ab Januar 2027 wieder. Die genauen Zeiten siehst Du tagesaktuell im Kursplan.',
   },
   {
     frage: 'Gibt es einen Familienbonus?',

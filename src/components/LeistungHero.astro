@@ -19,8 +19,10 @@ interface Props {
   ctaInfo?: string;
   /** Weitere Angaben für die Infozeile, z. B. Standorte */
   infos?: string[];
+  /** Bildausschnitt als Tailwind-Klasse, z. B. für Hochformat 'object-[50%_30%]' */
+  bildPosition?: string;
 }
-const { eyebrow, titel, text, bild, bildAlt, ctaHref = site.cta.href, ctaText = site.cta.text, ctaInfo = site.cta.info, infos = [] } = Astro.props;
+const { eyebrow, titel, text, bild, bildAlt, ctaHref = site.cta.href, ctaText = site.cta.text, ctaInfo = site.cta.info, infos = [], bildPosition = '' } = Astro.props;
 ---
 
 <section class="relative overflow-hidden bg-black text-white">
@@ -31,7 +33,7 @@ const { eyebrow, titel, text, bild, bildAlt, ctaHref = site.cta.href, ctaText = 
     sizes="100vw"
     loading="eager"
     fetchpriority="high"
-    class="absolute inset-0 h-full w-full object-cover opacity-45"
+    class:list={['absolute inset-0 h-full w-full object-cover opacity-45', bildPosition]}
   />
   <div class="absolute inset-0 bg-linear-to-b from-black/20 to-black/90"></div>
   <div class="relative mx-auto max-w-[1240px] px-4 pt-24 pb-10 sm:px-6 sm:pt-40 sm:pb-16 lg:pt-48">

@@ -127,12 +127,11 @@ export const dropInBuchung: Record<StandortKey, string> = {
 };
 
 // Probetraining für Bambini, Kids und Teens in Wodify ("Free Trial", Link von der alten Seite).
-// Gilt laut Wodify nur für Mannheim (geprüft 21.12.2026).
-// TODO: Link für Heidelberg von Manuel
+// Links je Standort von Manuel (21.12.2026).
 export const kidsProbetraining: Record<StandortKey, string | null> = {
   mannheim:
     'https://crossfit-peakvitality.wodify.com/OnlineSalesPage/Main?q=Classes%7cLocationId%3d10681%26OnlineMembershipId%3d246061',
-  heidelberg: null,
+  heidelberg: 'https://crossfit-peakvitality.wodify.com/OnlineSalesPage/Main?q=Classes%7cLocationId%3d11952%26OnlineMembershipId%3d246061',
 };
 
 // Physiotherapie: eigene Kontaktwege und Öffnungszeiten je Praxis

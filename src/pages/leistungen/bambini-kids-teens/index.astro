@@ -1,13 +1,17 @@
 ---
 // Bambini, Kids, Teens. Texte von der alten Seite überarbeitet, Gruppen und Wochentage laut Wodify (21.12.2026).
 // Standorte, CTA "Probetraining buchen" und Wochentage statt Uhrzeiten: Manuel, 21.12.2026.
+// Heidelberg: Kids und Teens starten ab Januar 2027 wieder (Manuel, 21.12.2026). Hinweis danach entfernen.
+// Fotos: Ordner "Website Bilder 2026/Training" von Manuel (21.12.2026).
 // Aussagen zu Verletzungsrisiken von der alten Seite bewusst weggelassen (keine Gesundheitsversprechen).
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import LeistungHero from '../../../components/LeistungHero.astro';
 import FaqBlock from '../../../components/FaqBlock.astro';
 import { preise, standorte, kidsProbetraining, type StandortKey } from '../../../data/site';
 import { faqKids } from '../../../data/faq';
-import heroBild from '../../../assets/images/mannheim/quer/mannheim-ringe-leuchtendes-p.jpg';
+import { Image } from 'astro:assets';
+import heroBild from '../../../assets/images/mannheim/hoch/mannheim-kids-training-kurzhantel.jpg';
+import familienBild from '../../../assets/images/mannheim/hoch/mannheim-familie-mit-kleinkind.jpg';
 
 const gruppen = [
   {
@@ -24,7 +28,7 @@ const gruppen = [
     text: 'In abwechslungsreichen Workouts lernen die Kids die Grundlagen von Kraft, Ausdauer und Beweglichkeit, immer im eigenen Tempo. Für Kinder im Vereinssport ist das eine gute Ergänzung, weil die motorischen Grundlagen sitzen.',
     termine: [
       { ort: 'Mannheim', tage: 'donnerstags und samstags' },
-      { ort: 'Heidelberg', tage: 'samstags' },
+      { ort: 'Heidelberg', tage: 'samstags, ab Januar 2027' },
     ],
   },
   {
@@ -34,7 +38,7 @@ const gruppen = [
     text: 'Die Jugendlichen bauen ihre Fitness gezielt auf und wachsen Schritt für Schritt in anspruchsvollere Workouts hinein. Wer so weit ist, trainiert auch in den Kursen der Erwachsenen mit.',
     termine: [
       { ort: 'Mannheim', tage: 'mittwochs und samstags' },
-      { ort: 'Heidelberg', tage: 'samstags' },
+      { ort: 'Heidelberg', tage: 'samstags, ab Januar 2027' },
     ],
   },
 ];
@@ -55,7 +59,8 @@ const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-
     titel="Bambini, Kids & Teens"
     text="Du trainierst bei uns, und Dein Kind will auch? Bei uns lernen Kinder ab 3 Jahren spielerisch, sich gut zu bewegen, und werden dabei stärker, fitter und selbstbewusster."
     bild={heroBild}
-    bildAlt="Gymnastikringe vor dem leuchtenden P-Logo in der Box in Mannheim"
+    bildAlt="Ein Junge stemmt im Kids-Training in Mannheim eine Kurzhantel über den Kopf, im Hintergrund trainieren Erwachsene"
+    bildPosition="object-[50%_30%]"
     ctaHref="#probetraining"
     ctaText="Probetraining buchen"
     ctaInfo="Drei Altersgruppen · mit erfahrenen Coaches"
@@ -104,9 +109,7 @@ const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-
       <div>
         <p class={`${eyebrow} text-tuerkis`}>Familienbonus</p>
         <h2 class={h2}>Training für die ganze Familie</h2>
-      </div>
-      <div>
-        <p class="text-lg text-lichtgrau">
+        <p class="mt-8 text-lg text-lichtgrau">
           Sport wird zum Familienthema, ohne dass es teurer wird:
         </p>
         <p class="mt-4 text-xl font-extrabold">{preise.familienbonus}</p>
@@ -119,6 +122,13 @@ const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-
           </a>
         </p>
       </div>
+      <Image
+        src={familienBild}
+        alt="Eine Frau und ein Mann mit einem Kleinkind auf dem Arm lassen in der Box in Mannheim lachend die Muskeln spielen"
+        widths={[480, 720, 1080]}
+        sizes="(min-width: 1024px) 480px, 100vw"
+        class="aspect-[4/5] w-full max-w-[480px] object-cover object-[50%_35%] lg:justify-self-end"
+      />
     </div>
   </section>
 
