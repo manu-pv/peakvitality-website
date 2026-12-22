@@ -1,6 +1,6 @@
 // Formulare der Website: Empfänger, Danke-Seiten und Prüfung der Felder.
 // Wird vom Endpoint src/pages/api/formular.ts genutzt (läuft serverseitig).
-import { site } from '../data/site';
+import { site, boxTelefon, physio } from '../data/site';
 
 export type FormularTyp = 'kontakt' | 'physio';
 
@@ -15,8 +15,9 @@ export const standortOptionen = { mannheim: 'Mannheim', heidelberg: 'Heidelberg'
 /** Wer schneller absendet, ist sehr wahrscheinlich ein Bot (Millisekunden) */
 export const MINDESTZEIT_MS = 3000;
 
+type Mail = { betreff: string; text: string };
 type Ergebnis =
-  | { ok: true; betreff: string; text: string; antwortAn: string }
+  | { ok: true; betreff: string; text: string; antwortAn: string; bestaetigung: Mail }
   | { ok: false; fehler: string };
 
 // Zeilenumbrüche entfernen, damit niemand Header (Betreff, Reply-To) manipulieren kann
@@ -38,6 +39,7 @@ export function pruefe(typ: FormularTyp, d: FormData): Ergebnis {
       betreff: `Kontaktanfrage über die Website: ${name}`,
       antwortAn: email,
       text: `Neue Kontaktanfrage über peakvitality.de\n\nName: ${name}\nE-Mail: ${email}\n\nNachricht:\n${nachricht}\n`,
+      bestaetigung: bestaetigungKontakt(),
     };
   }
 
@@ -61,6 +63,39 @@ export function pruefe(typ: FormularTyp, d: FormData): Ergebnis {
     betreff: `Physiotherapie-Terminanfrage ${ort}: ${name}`,
     antwortAn: email,
     text: `Neue Terminanfrage Physiotherapie über peakvitality.de\n\nStandort: ${ort}\nName: ${name}\nE-Mail: ${email}\nTelefon: ${telefon}\nGeburtsdatum: ${gebDe}\n\nWunschtermine:\n${wunschtermine || 'keine Angabe'}\n`,
+    bestaetigung: bestaetigungPhysio(ort),
+  };
+}
+
+// Eingangsbestätigung an die Person, die das Formular ausgefüllt hat (Manuel, 22.12.2026).
+// Bewusst OHNE eingegebene Inhalte, auch ohne Namen: Die E-Mail-Adresse ist nicht geprüft.
+// So lässt sich das Formular nicht nutzen, um eigenen Text an fremde Adressen zu schicken,
+// und bei einem Tippfehler in der Adresse gehen keine Gesundheitsdaten an Fremde.
+// Nur feste Texte und Werte aus festen Listen (Standort) einsetzen.
+const fuss = (email: string, telefon: string | null) =>
+  `Viele Grüße\nDein Team von Peak Vitality\n\n--\nPeak Vitality GmbH\n${email}${telefon ? ` · ${telefon}` : ''}\n${site.url}\nImpressum: ${site.url}/impressum/\n`;
+const fremd =
+  'Du hast nichts an uns geschickt? Dann hat jemand Deine E-Mail-Adresse eingetragen. Du kannst diese E-Mail einfach ignorieren.';
+
+function bestaetigungKontakt(): Mail {
+  return {
+    betreff: 'Deine Nachricht ist bei uns angekommen',
+    text:
+      `Hallo,\n\ndanke für Deine Nachricht über peakvitality.de. Sie ist bei uns angekommen, ` +
+      `und wir melden uns innerhalb von 24 Stunden bei Dir.\n\n` +
+      `Willst Du noch etwas ergänzen? Antworte einfach auf diese E-Mail.\n\n${fremd}\n\n` +
+      fuss(site.email, boxTelefon),
+  };
+}
+
+function bestaetigungPhysio(ort: string): Mail {
+  return {
+    betreff: `Deine Terminanfrage Physiotherapie ${ort} ist angekommen`,
+    text:
+      `Hallo,\n\ndanke für Deine Terminanfrage für die Physiotherapie in ${ort}. Sie ist bei uns angekommen. ` +
+      `Unser Therapie-Team meldet sich innerhalb von 24 Stunden bei Dir, um den Termin abzustimmen.\n\n` +
+      `Willst Du noch etwas ergänzen? Antworte einfach auf diese E-Mail oder ruf uns an: ${physio.telefon}.\n\n${fremd}\n\n` +
+      fuss(physio.email, physio.telefon),
   };
 }
 

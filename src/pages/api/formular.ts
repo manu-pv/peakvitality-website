@@ -59,6 +59,22 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     console.error(`Formular ${typ}: Versand fehlgeschlagen:`, e instanceof Error ? e.message : e);
     return fehler('versand');
   }
+
+  // Eingangsbestätigung an den Absender, nur feste Texte (siehe src/lib/formulare.ts).
+  // Die Anfrage ist schon beim Team, deshalb führt ein Fehler hier nicht zur Fehlerseite.
+  try {
+    const { transport, from } = smtpKonfiguration();
+    await nodemailer.createTransport(transport).sendMail({
+      from,
+      to: ergebnis.antwortAn,
+      replyTo: ziel.empfaenger,
+      subject: ergebnis.bestaetigung.betreff,
+      text: ergebnis.bestaetigung.text,
+      headers: { 'Auto-Submitted': 'auto-replied' },
+    });
+  } catch (e) {
+    console.error(`Formular ${typ}: Bestätigung fehlgeschlagen:`, e instanceof Error ? e.message : e);
+  }
   return redirect(ziel.danke, 303);
 };
 
