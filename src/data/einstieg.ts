@@ -11,7 +11,7 @@ export const einstieg = [
   },
   {
     titel: 'Dein Einstieg',
-    text: 'Im Onramp, unserem 8-Wochen-Einstiegsprogramm, lernst Du in der Fundamental Class mit Deinem Coach die Grundlagen der Bewegungen. Parallel trainierst Du schon in den normalen Kursen mit, und in den Online-Live-Calls spricht Patrick über Ernährung, Schlaf, Regeneration und Mindset.',
+    text: 'Im Onramp, unserem 8-Wochen-Einstiegsprogramm, lernst Du die Grundlagen der wichtigsten Bewegungen und unserer Trainingsmethode. Parallel trainierst Du schon in den normalen Kursen mit. In den Online-Live-Calls lernst Du alles Wichtige über Ernährung, Schlaf, Regeneration und Training.',
   },
   {
     titel: 'Teil der Community',
