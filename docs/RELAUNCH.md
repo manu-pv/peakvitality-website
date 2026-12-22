@@ -255,4 +255,4 @@ Vergleichswert für die Wochen nach dem Go-live. Quelle: Export von Manuel, Such
 - [x] Lighthouse mobil (22.12., lokal, 8 Kernseiten): Performance 90 bis 97, Barrierefreiheit 97, Best Practices 100, SEO 100 (außer `/beratung-uebersicht/`, gewollt noindex). Kontrast Cyan Blau auf Eisblau behoben. Nach dem Go-live mit PageSpeed Insights gegenprüfen
 - [ ] CCM19 (Manuel): Links im Cookie-Banner (Türkis auf Weiß, Kontrast 2,06:1) im CCM19-Design dunkler stellen, z. B. Anthrazit. Das ist der einzige verbleibende Abzug bei der Barrierefreiheit
 - [x] Standard-Vorschaubild für Open Graph: Training Mannheim, `public/og/` (Manuel, 22.12.)
-- [ ] Echter Formularversand auf der Vorschau nach den letzten Änderungen (zuletzt getestet 14.12.)
+- [x] Echter Formularversand auf der Vorschau: Kontakt- und Physio-Formular kommen in beiden Postfächern an (Manuel, 22.12.)
