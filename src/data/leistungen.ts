@@ -12,6 +12,6 @@ export const leistungsTexte: Record<string, string> = {
   '/leistungen/stoffwechselanalyse/':
     'Wissenschaftlich basierte Atemgasanalyse per Spirometrie. Die Grundlage für eine Ernährung, die optimal zu Dir passt.',
   '/leistungen/ernaehrungsberatung/':
-    'Individuelle Beratung für eine Ernährung, die in Deinen Alltag passt und Deine Ziele unterstützt.',
+    'Individuelle Betreuung für eine Ernährung, die in Deinen Alltag passt und Deine Ziele unterstützt.',
   '/leistungen/regeneration/': 'Sauna und Eisbad an beiden Standorten. Für Deine Erholung nach dem Training.',
 };
