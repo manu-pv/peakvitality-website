@@ -1,0 +1,61 @@
+---
+// 404-Seite. Vercel zeigt sie für jede Adresse, die es nicht gibt (z. B. alte WordPress-Links).
+// noindex, nicht in der Sitemap.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, hauptmenue } from '../data/site';
+
+const leistungen = hauptmenue.find((m) => m.href === '/leistungen/')?.kinder?.filter((l) => !l.extern) ?? [];
+const weitere = [
+  { label: 'Kursplan', href: '/leistungen/training-crossfit/stundenplan/' },
+  { label: 'Preise', href: '/leistungen/training-crossfit/preise/' },
+  { label: 'Standort Mannheim', href: '/leistungen/standort-mannheim/' },
+  { label: 'Standort Heidelberg', href: '/leistungen/standort-heidelberg/' },
+  { label: 'Wissen', href: '/wissen/' },
+  { label: 'Kontakt', href: '/kontakt/' },
+];
+const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-offset-4 hover:decoration-current';
+---
+
+<BaseLayout
+  title="Seite nicht gefunden | Peak Vitality"
+  description="Diese Seite gibt es nicht oder nicht mehr. Hier findest Du alle Leistungen, Standorte und den Weg zum kostenlosen Beratungsgespräch."
+  noindex
+  ctaBand={false}
+>
+  <section class="bg-black px-4 py-20 text-white sm:px-6 lg:py-28">
+    <div class="mx-auto max-w-[860px]">
+      <p class="mb-4 text-xs font-semibold tracking-[0.16em] text-tuerkis uppercase">Fehler 404</p>
+      <h1 class="text-[36px] leading-[1.05] font-extrabold uppercase hyphens-auto sm:text-6xl">
+        Diese Seite gibt es nicht
+      </h1>
+      <p class="mt-6 max-w-[600px] text-lg leading-relaxed text-lichtgrau">
+        Vielleicht ist der Link alt, vielleicht hat sich ein Tippfehler eingeschlichen. Kein Problem, von hier aus findest
+        Du alles Wichtige.
+      </p>
+      <a
+        href={site.cta.href}
+        class="mt-10 inline-block rounded-[2px] bg-tuerkis px-7 py-[18px] text-sm font-bold tracking-[0.08em] text-black uppercase transition hover:bg-white"
+        >{site.cta.text}</a
+      >
+      <p class="mt-3 text-sm text-lichtgrau">{site.cta.info}</p>
+    </div>
+  </section>
+
+  <section class="px-4 py-16 sm:px-6 lg:py-20">
+    <div class="mx-auto grid max-w-[860px] gap-10 *:min-w-0 sm:grid-cols-2">
+      <div>
+        <h2 class="text-xl font-extrabold text-black">Leistungen</h2>
+        <ul class="mt-4 space-y-2 text-lg">
+          {leistungen.map((l) => <li><a href={l.href} class={link}>{l.label}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-xl font-extrabold text-black">Außerdem</h2>
+        <ul class="mt-4 space-y-2 text-lg">
+          <li><a href="/" class={link}>Startseite</a></li>
+          {weitere.map((l) => <li><a href={l.href} class={link}>{l.label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
