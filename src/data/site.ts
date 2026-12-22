@@ -16,8 +16,8 @@ export const site = {
     info: 'Kostenloses Beratungsgespräch · 30 Minuten',
   },
   womensClub: 'https://women.peakvitality.de',
-  // TODO: Link zur Wodify Online Sales Page (Mitgliedschaften) von Manuel
-  wodifySales: null as string | null,
+  // Wodify Online Sales Page für Mitgliedschaften und Käufe, bleibt extern (Manuel, 22.12.2026)
+  wodifySales: 'https://crossfit-peakvitality.wodify.com/OnlineSalesPage/Main',
   // Social-Media-Profile (Links aus der alten Website, 11.12.2026)
   social: [
     { name: 'Instagram', href: 'https://www.instagram.com/peakvitality_official/' },

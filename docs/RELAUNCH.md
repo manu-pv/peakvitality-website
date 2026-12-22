@@ -57,7 +57,7 @@ Mannheim und Heidelberg bieten dieselben Leistungen an (von Manuel am 20.11. bes
 | `/leistungen/bambini-kids-teens/` | Bambini, Kids, Teens | |
 | `/mission-core-values/` | Mission & Core Values | |
 | `/wechselaktion/` | Wechselaktion | Aktion ist aktuell (Manuel, 20.11.), Seite bleibt |
-| `/newsletter/` | Newsletter-Anmeldung | Inhalt und Formular auf alter Seite prüfen |
+| `/newsletter/` | Newsletter-Anmeldung | Zurückgestellt (Manuel, 22.12.), vorerst nicht gebaut |
 
 ### Funnel-Seiten (ohne Menü und Footer, URLs exakt beibehalten)
 
@@ -209,7 +209,7 @@ Vergleichswert für die Wochen nach dem Go-live. Quelle: Export von Manuel, Such
 - [x] Wechselaktion ist aktuell (20.11.)
 - [x] Heidelberg bietet dieselben Leistungen wie Mannheim (20.11.)
 - [x] Beide Logo-SVGs ins Repo legen (P mit Schriftzug, P ohne Schriftzug) (3.12.)
-- [ ] Heidelberg-Fotos ins Repo legen
+- [x] Heidelberg-Fotos ins Repo legen (Ordner „Website Bilder 2026/Heidelberg“, im Einsatz auf den Heidelberg-Seiten)
 - [x] Styling mit Tailwind CSS (20.11.)
 - [x] Domain und DNS liegen bei IONOS (von Manuel am 16.11. bestätigt)
 - [ ] Vercel-Tarif und Auftragsverarbeitungsvertrag (AVV) prüfen
