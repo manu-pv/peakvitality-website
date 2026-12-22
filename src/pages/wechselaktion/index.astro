@@ -1,19 +1,25 @@
 ---
-// Wechselaktion. Bedingungen von der alten Seite übernommen und von Manuel bestätigt (22.12.2026):
-// bis zu drei Monate Restlaufzeit übernommen, Differenz zahlen, danach 52 Wochen Laufzeit, Vertrag mitbringen.
+// Wechselaktion als Landingpage für Anzeigen (Manuel, 22.12.2026): reduziertes Funnel-Layout, noindex,
+// Standortwahl und normaler Beratungskalender direkt auf der Seite (keine Meta-Kalender).
+// Vorauswahl per ?standort=mannheim|heidelberg, z. B. für Anzeigen je Stadt.
+// Bedingungen von Manuel bestätigt (22.12.2026): bis zu drei Monate Restlaufzeit übernommen, Differenz zahlen,
+// danach 52 Wochen Laufzeit, Vertrag mitbringen.
 // Rechenbeispiel (90 € alt, 139 € alle 4 Wochen, Differenz 49 €) von Manuel freigegeben (22.12.2026).
 // Ändern sich die Preise, das Beispiel hier mit anpassen.
 import { Image } from 'astro:assets';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import LeistungHero from '../../components/LeistungHero.astro';
-import { preise } from '../../data/site';
+import FunnelLayout from '../../layouts/FunnelLayout.astro';
+import Kalender from '../../components/Kalender.astro';
+import { site, standorte, beratungsKalender, googleBewertungenGesamt, preise } from '../../data/site';
+import { bewertungen } from '../../data/bewertungen';
 import heroBild from '../../assets/images/mannheim/quer/mannheim-trainingshalle-uebersicht.jpg';
 import communityBild from '../../assets/images/mannheim/hoch/mannheim-high-five-training.jpg';
+
+const laufzeit = preise.laufzeit.replace(' ab Startdatum', '');
 
 const schritte = [
   {
     titel: 'Vertrag mitbringen',
-    text: 'Komm mit Deinem aktuellen Vertrag zum kostenlosen Beratungsgespräch. Gemeinsam finden wir die beste Lösung für Deinen Start bei uns.',
+    text: 'Komm mit Deinem aktuellen Vertrag zum kostenlosen Beratungsgespräch. Gemeinsam finden wir die beste Lösung für Deinen Start.',
   },
   {
     titel: 'Nur die Differenz zahlen',
@@ -21,74 +27,260 @@ const schritte = [
   },
   {
     titel: 'Regulär weitertrainieren',
-    text: `Danach beginnt Deine reguläre Mitgliedschaft bei uns, mit einer Laufzeit von ${preise.laufzeit.replace(' ab Startdatum', '')}.`,
+    text: `Danach beginnt Deine reguläre Mitgliedschaft bei uns, mit einer Laufzeit von ${laufzeit}.`,
   },
 ];
 
-const eyebrow = 'mb-4 text-xs font-semibold tracking-[0.16em] uppercase';
-const h2 = 'text-[32px] leading-[1.08] font-extrabold sm:text-[40px] lg:text-5xl';
+// Vanessa ist selbst aus dem Fitnessstudio gewechselt, dazu je eine Stimme pro Standort
+const stimmen = ['Vanessa S.', 'Chiara T.', 'Aime N.'].map((n) => bewertungen.find((b) => b.name === n)!);
+
+const fragen = [
+  {
+    frage: 'Wie lange werden die Kosten meines alten Vertrags übernommen?',
+    antwort:
+      'Bis zu drei Monate. In dieser Zeit zahlst Du bei uns nur die Differenz zwischen Deinem alten Beitrag und Deiner neuen Mitgliedschaft.',
+  },
+  {
+    frage: 'Was muss ich zum Beratungsgespräch mitbringen?',
+    antwort: 'Deinen aktuellen Vertrag. Damit sehen wir die Restlaufzeit und Deinen Beitrag und rechnen alles mit Dir durch.',
+  },
+  {
+    frage: 'Wie lange läuft meine Mitgliedschaft danach?',
+    antwort: `Nach der übernommenen Restlaufzeit beginnt Deine reguläre Mitgliedschaft mit einer Laufzeit von ${laufzeit}.`,
+  },
+  {
+    frage: 'Muss ich schon fit sein?',
+    antwort:
+      'Nein. Jedes Training passt Dein Coach an Dein Niveau an. Im Onramp, unserem 8-Wochen-Einstiegsprogramm, lernst Du die Grundlagen begleitend zum normalen Gruppentraining.',
+  },
+  {
+    frage: 'Wo trainiere ich?',
+    antwort: `In Mannheim (${standorte.mannheim.strasse}) oder Heidelberg (${standorte.heidelberg.strasse}). Beide Standorte bieten dieselben Leistungen, Sauna und Eisbad inklusive.`,
+  },
+];
+
+const abschnitt = 'mx-auto max-w-3xl px-4 py-12 sm:py-16';
+const h2 = 'text-2xl leading-tight font-extrabold sm:text-[32px]';
+const knopf =
+  'inline-block rounded-[2px] bg-tuerkis px-7 py-[18px] text-sm font-bold tracking-[0.08em] text-black uppercase transition';
+const auswahl =
+  'flex min-h-[52px] cursor-pointer items-center justify-center border border-lichtgrau px-4 py-3 text-center text-sm font-bold text-black has-checked:border-tuerkis has-checked:bg-tuerkis has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-black';
 ---
 
-<BaseLayout
+<FunnelLayout
   title="Wechselaktion | Peak Vitality"
   description="Wechsel zu Peak Vitality in Mannheim oder Heidelberg: Wir übernehmen bis zu drei Monate Restlaufzeit Deines alten Vertrags. Du zahlst nur die Differenz."
 >
-  <LeistungHero
-    eyebrow="Wechselaktion"
-    titel="Restlaufzeit geschenkt"
-    text="Du willst zu Peak Vitality wechseln, hast aber noch einen laufenden Vertrag? Wir übernehmen bis zu drei Monate die Kosten Deiner alten Mitgliedschaft. So startest Du bei uns, ohne doppelt zu zahlen."
-    bild={heroBild}
-    bildAlt="Blick über die Trainingshalle in Mannheim mit Rigs, Rudergeräten und Hanteln"
-    infos={['Bis zu 3 Monate übernommen', 'Mannheim & Heidelberg']}
-  />
+  <!-- HERO -->
+  <section class="relative overflow-hidden bg-black text-white">
+    <Image
+      src={heroBild}
+      alt=""
+      widths={[640, 960, 1280, 1920]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 h-full w-full object-cover"
+    />
+    <div class="absolute inset-0 bg-black/70"></div>
+    <div class="relative mx-auto max-w-3xl px-4 py-12 sm:py-20">
+      <p class="mb-4 text-xs font-semibold tracking-[0.16em] text-eisblau uppercase">Wechselaktion · Mannheim & Heidelberg</p>
+      <h1 class="text-[32px] leading-[1.08] font-extrabold uppercase sm:text-5xl">
+        Restlaufzeit <span class="block text-tuerkis">geschenkt</span>
+      </h1>
+      <p class="mt-5 text-lg">
+        Du willst wechseln, hast aber noch einen laufenden Vertrag? Wir übernehmen bis zu drei Monate die Kosten Deiner
+        alten Mitgliedschaft. So startest Du bei uns, ohne doppelt zu zahlen.
+      </p>
+      <ul class="mt-6 space-y-3">
+        {
+          ['Bis zu 3 Monate Restlaufzeit übernommen', 'Du zahlst nur die Differenz', 'Du musst nicht fit sein, um anzufangen'].map(
+            (p) => (
+              <li class="flex gap-3">
+                <span class="mt-[0.7em] h-0.5 w-4 shrink-0 bg-tuerkis" aria-hidden="true" />
+                {p}
+              </li>
+            ),
+          )
+        }
+      </ul>
+      <a href="#termin" class={`${knopf} mt-8 hover:bg-white`}>{site.cta.text}</a>
+      <p class="mt-4 text-sm">{site.cta.info}</p>
+      <p class="mt-2 flex items-center gap-2.5 text-sm">
+        <span class="tracking-[0.1em] text-tuerkis" aria-hidden="true">★★★★★</span>
+        <span><strong>{googleBewertungenGesamt}</strong> Google-Bewertungen</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- TERMIN -->
+  <section id="termin" class={`${abschnitt} scroll-mt-4`}>
+    <h2 class={`${h2} text-black`}>Such Dir einen Termin aus</h2>
+    <p class="mt-3">Bring zum Gespräch Deinen aktuellen Vertrag mit, dann rechnen wir alles gemeinsam durch.</p>
+
+    <noscript>
+      <ul class="mt-6 grid gap-2">
+        {
+          Object.entries(standorte).map(([key, s]) => (
+            <li>
+              <a class="underline" href={beratungsKalender[key as keyof typeof standorte]}>
+                Beratungsgespräch {s.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </noscript>
+
+    <div data-wechsel class="hidden">
+      <fieldset class="mt-8">
+        <legend class="mb-4 text-lg font-extrabold text-black">Wo möchtest Du trainieren?</legend>
+        <div class="grid grid-cols-2 gap-3">
+          {
+            Object.entries(standorte).map(([key, s]) => (
+              <label class={auswahl}>
+                <input type="radio" name="standort" value={key} class="sr-only" />
+                {s.name}
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+      <div data-ziel class="mt-8 hidden">
+        <p class="mb-6">Wir treffen uns bei Peak Vitality <span data-ort></span>, <span data-adresse></span>.</p>
+        <Kalender url={beratungsKalender.mannheim} />
+      </div>
+      <p class="sr-only" aria-live="polite" data-ansage></p>
+    </div>
+  </section>
 
   <!-- SO FUNKTIONIERT ES -->
-  <section class="px-4 py-20 sm:px-6 lg:py-24">
-    <div class="mx-auto max-w-[1240px]">
-      <p class={`${eyebrow} text-cyanblau`}>So funktioniert es</p>
-      <h2 class={`${h2} max-w-[760px] text-black`}>Wechseln, ohne doppelt zu zahlen</h2>
-      <p class="mt-6 max-w-[680px] text-lg">
-        Viele, die zu uns kommen, haben schon im Fitnessstudio trainiert und suchen ein Umfeld, in dem sie dranbleiben.
-        Ein laufender Vertrag soll Dich davon nicht abhalten.
-      </p>
-      <ol class="mt-12 grid gap-10 lg:grid-cols-3">
+  <section class="bg-black text-white">
+    <div class={abschnitt}>
+      <h2 class={h2}>So funktioniert der Wechsel</h2>
+      <ol class="mt-8">
         {
-          schritte.map((s, i) => (
-            <li class="border-t-2 border-tuerkis pt-6">
-              <p class="text-sm font-bold tracking-[0.16em] text-cyanblau">{String(i + 1).padStart(2, '0')}</p>
-              <h3 class="mt-2 text-2xl font-extrabold text-black">{s.titel}</h3>
-              <p class="mt-3 text-lg leading-relaxed">{s.text}</p>
+          schritte.map((a, i) => (
+            <li class="flex gap-5 border-t border-anthrazit py-6 last:border-b">
+              <span class="min-w-12 text-[32px] leading-none font-extrabold text-tuerkis" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <h3 class="text-lg font-bold">{a.titel}</h3>
+                <p class="mt-1 text-lichtgrau">{a.text}</p>
+              </div>
             </li>
           ))
         }
       </ol>
+      <a href="#termin" class={`${knopf} mt-10 hover:bg-white`}>{site.cta.text}</a>
+      <p class="mt-4 text-sm text-lichtgrau">{site.cta.info}</p>
     </div>
   </section>
 
   <!-- BEISPIEL -->
-  <section class="bg-eisblau px-4 py-20 sm:px-6 lg:py-24">
-    <div class="mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-[3fr_2fr] lg:gap-20">
-      <div>
-        <p class={`${eyebrow} text-cyanblau`}>Beispiel</p>
-        <h2 class={`${h2} text-black`}>So rechnet es sich</h2>
-        <div class="mt-6 max-w-[620px] space-y-4 bg-white p-6 text-lg sm:p-8">
-          <p>
-            Christian hat in seinem Fitnessstudio noch 2 Monate Restlaufzeit zu je 90 €. Bei uns startet er mit einer
-            Mitgliedschaft für 139 € alle 4 Wochen.
-          </p>
-          <p class="font-semibold text-black">
-            Für die ersten zwei Beiträge zahlt er bei uns nur je 49 €, danach den regulären Beitrag von 139 €.
-          </p>
-        </div>
-        <p class="mt-6 text-sm">{preise.hinweis}</p>
-      </div>
-      <Image
-        src={communityBild}
-        alt="Mitglieder geben sich nach dem Training in Mannheim reihum ein High Five"
-        widths={[400, 600, 800]}
-        sizes="(min-width: 1024px) 40vw, 100vw"
-        class="mx-auto aspect-4/5 w-full max-w-[480px] object-cover"
-      />
+  <section class={`${abschnitt} grid items-center gap-8 sm:grid-cols-2`}>
+    <div>
+      <h2 class={`${h2} text-black`}>So rechnet es sich</h2>
+      <p class="mt-5">
+        Christian hat in seinem Fitnessstudio noch 2 Monate Restlaufzeit zu je 90 €. Bei uns startet er mit einer
+        Mitgliedschaft für 139 € alle 4 Wochen.
+      </p>
+      <p class="mt-4 border-l-4 border-tuerkis pl-4 font-semibold text-black">
+        Für die ersten zwei Beiträge zahlt er bei uns nur je 49 €, danach den regulären Beitrag von 139 €.
+      </p>
+      <p class="mt-4 text-sm">{preise.hinweis}</p>
+    </div>
+    <Image
+      src={communityBild}
+      alt="Mitglieder geben sich nach dem Training in Mannheim reihum ein High Five"
+      widths={[400, 800]}
+      sizes="(min-width: 640px) 370px, 100vw"
+      class="aspect-4/5 w-full object-cover"
+    />
+  </section>
+
+  <!-- STIMMEN -->
+  <section class="bg-eisblau">
+    <div class={abschnitt}>
+      <h2 class={`${h2} text-black`}>Das sagen Mitglieder</h2>
+      <ul class="mt-8 space-y-8">
+        {
+          stimmen.map((b) => (
+            <li>
+              <figure>
+                <blockquote class="text-lg leading-snug font-semibold text-black">„{b.text}“</blockquote>
+                <figcaption class="mt-3 text-sm">
+                  {b.name} · {b.standort} · Google-Rezension
+                </figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
-</BaseLayout>
+
+  <!-- FAQ -->
+  <section class={abschnitt}>
+    <h2 class={`${h2} text-black`}>Häufige Fragen</h2>
+    <div class="mt-8 space-y-7">
+      {
+        fragen.map((f) => (
+          <div>
+            <h3 class="text-lg font-bold text-black">{f.frage}</h3>
+            <p class="mt-1">{f.antwort}</p>
+          </div>
+        ))
+      }
+    </div>
+    <a href="#termin" class={`${knopf} mt-10 hover:bg-black hover:text-white`}>{site.cta.text}</a>
+    <p class="mt-4 text-sm">{site.cta.info}</p>
+  </section>
+</FunnelLayout>
+
+<script>
+  import { standorte, beratungsKalender, type StandortKey } from '../../data/site';
+  import { mitKampagne, verbindeKalender } from '../../lib/kalender';
+
+  const w = window as unknown as { dataLayer: Record<string, unknown>[] };
+  const wurzel = document.querySelector<HTMLElement>('[data-wechsel]')!;
+  const el = <T extends HTMLElement>(s: string) => wurzel.querySelector<T>(s)!;
+  let standort: StandortKey | null = null;
+
+  // Gleiche GTM-Events wie der Terminweg, Interesse "wechselaktion"
+  const melde = (event: string, mehr: Record<string, unknown> = {}) =>
+    w.dataLayer.push({ event, terminweg_standort: standort, terminweg_interesse: 'wechselaktion', ...mehr });
+
+  const setzeKalender = verbindeKalender(el('[data-kalender-box]'), melde);
+
+  function aktualisiere() {
+    el('[data-ziel]').classList.toggle('hidden', !standort);
+    if (!standort) return;
+    const s = standorte[standort];
+    el('[data-ort]').textContent = s.name;
+    el('[data-adresse]').textContent = `${s.strasse}, ${s.plz} ${s.ort}`;
+    setzeKalender(mitKampagne(beratungsKalender[standort], 'wechselaktion'), `Termine für Dein Beratungsgespräch in ${s.name}`);
+    el('[data-ansage]').textContent = `Termine für ${s.name} sind bereit.`;
+    melde('terminweg_ziel_angezeigt', { terminweg_ziel: 'calendly' });
+  }
+
+  const vorStandort = new URLSearchParams(location.search).get('standort');
+  if (vorStandort && Object.hasOwn(standorte, vorStandort)) standort = vorStandort as StandortKey;
+
+  wurzel.querySelectorAll<HTMLInputElement>('input[name="standort"]').forEach((r) => {
+    r.checked = r.value === standort;
+    r.addEventListener('change', () => {
+      standort = r.value as StandortKey;
+      const url = new URL(location.href);
+      url.searchParams.set('standort', r.value);
+      history.replaceState(null, '', url);
+      melde('terminweg_standort_gewaehlt', { terminweg_vorauswahl: false });
+      aktualisiere();
+    });
+  });
+
+  wurzel.classList.remove('hidden');
+  if (standort) melde('terminweg_standort_gewaehlt', { terminweg_vorauswahl: true });
+  aktualisiere();
+</script>

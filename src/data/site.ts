@@ -268,6 +268,8 @@ export const noindexPfade = [
   '/empfehlung-heidelberg/',
   '/empfehlung-standort/',
   '/termin-physiotherapie/',
+  // Landingpage für Anzeigen (Manuel, 22.12.2026)
+  '/wechselaktion/',
   '/danke/',
   '/danke-m/',
   '/danke-empfehlung/',
