@@ -80,7 +80,7 @@ const vorteile = [
 ];
 
 const eyebrow = 'mb-4 text-xs font-semibold tracking-[0.16em] uppercase';
-const h2 = 'text-[32px] leading-[1.08] font-extrabold sm:text-[40px] lg:text-5xl';
+const h2 = 'text-[32px] leading-[1.08] font-extrabold sm:text-[40px] lg:text-5xl hyphens-auto';
 const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-offset-4 hover:decoration-current';
 ---
 
@@ -101,7 +101,7 @@ const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-
 
   <!-- FÜR DICH -->
   <section class="px-4 py-20 sm:px-6 lg:py-28">
-    <div class="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-2">
+    <div class="mx-auto grid max-w-[1240px] gap-12 *:min-w-0 lg:grid-cols-2">
       <div>
         <p class={`${eyebrow} text-cyanblau`}>Ernährungsberatung bei Peak Vitality</p>
         <h2 class={`${h2} text-black`}>Individuell. Nachhaltig. Effektiv.</h2>
@@ -204,7 +204,7 @@ const link = 'font-semibold underline decoration-tuerkis decoration-2 underline-
 
   <!-- COACHES UND STANDORTE -->
   <section class="px-4 py-20 sm:px-6 lg:py-28">
-    <div class="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-2">
+    <div class="mx-auto grid max-w-[1240px] gap-12 *:min-w-0 lg:grid-cols-2">
       <div>
         <p class={`${eyebrow} text-cyanblau`}>Deine Coaches</p>
         <h2 class={`${h2} text-black`}>Filo und Fee</h2>
