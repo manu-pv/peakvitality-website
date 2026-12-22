@@ -1,0 +1,23 @@
+---
+// Datenschutzerklärung. Der Text kommt unverändert aus dem eRecht24-Generator
+// (PDF von Manuel, 22.12.2026, Quelltext aus dem Formularfeld "privacy_html_de").
+// Rechtliche Prüfung macht Manuel extern. Inhalt hier nicht umformulieren.
+// Bei einer neuen Fassung nur src/data/rechtstexte/datenschutz.html ersetzen (ohne die <h1>-Zeile).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import datenschutz from '../../data/rechtstexte/datenschutz.html?raw';
+---
+
+<BaseLayout
+  title="Datenschutzerklärung | Peak Vitality"
+  description="Datenschutzerklärung der Peak Vitality GmbH: welche Daten wir auf dieser Website erfassen, wofür wir sie nutzen und welche Rechte Sie haben."
+  ctaBand={false}
+>
+  <section class="px-4 py-14 sm:px-6 lg:py-20">
+    <div class="mx-auto max-w-[760px]">
+      <h1 class="text-[32px] leading-[1.05] font-extrabold text-black uppercase hyphens-auto sm:text-5xl">
+        Datenschutz&shy;erklärung
+      </h1>
+      <div class="fliesstext mt-4" set:html={datenschutz} />
+    </div>
+  </section>
+</BaseLayout>
