@@ -1,7 +1,8 @@
 ---
 // Wechselaktion. Bedingungen von der alten Seite übernommen und von Manuel bestätigt (22.12.2026):
 // bis zu drei Monate Restlaufzeit übernommen, Differenz zahlen, danach 52 Wochen Laufzeit, Vertrag mitbringen.
-// Das Rechenbeispiel der alten Seite (129 EUR pro Monat) ist veraltet. Neue Zahlen kommen von Manuel.
+// Rechenbeispiel (90 € alt, 139 € alle 4 Wochen, Differenz 49 €) von Manuel freigegeben (22.12.2026).
+// Ändern sich die Preise, das Beispiel hier mit anpassen.
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LeistungHero from '../../components/LeistungHero.astro';
@@ -70,9 +71,15 @@ const h2 = 'text-[32px] leading-[1.08] font-extrabold sm:text-[40px] lg:text-5xl
       <div>
         <p class={`${eyebrow} text-cyanblau`}>Beispiel</p>
         <h2 class={`${h2} text-black`}>So rechnet es sich</h2>
-        <p class="mt-6 max-w-[620px] border-2 border-dashed border-cyanblau p-6 text-lg">
-          TODO: Rechenbeispiel mit aktuellen Preisen inkl. MwSt. (Zahlen von Manuel)
-        </p>
+        <div class="mt-6 max-w-[620px] space-y-4 bg-white p-6 text-lg sm:p-8">
+          <p>
+            Christian hat in seinem Fitnessstudio noch 2 Monate Restlaufzeit zu je 90 €. Bei uns startet er mit einer
+            Mitgliedschaft für 139 € alle 4 Wochen.
+          </p>
+          <p class="font-semibold text-black">
+            Für die ersten zwei Beiträge zahlt er bei uns nur je 49 €, danach den regulären Beitrag von 139 €.
+          </p>
+        </div>
         <p class="mt-6 text-sm">{preise.hinweis}</p>
       </div>
       <Image
