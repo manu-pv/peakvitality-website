@@ -252,6 +252,7 @@ Vergleichswert für die Wochen nach dem Go-live. Quelle: Export von Manuel, Such
 - [x] Personal Training (Manuel, 16.12.): vorerst nur die Übersicht `/leistungen/personal-training/`, keine Stadtseiten. Mannheim und Heidelberg im Text nennen
 - [x] Fundamental Class ist Teil des Onramps: in den ersten 8 Wochen begleitend zu den normalen Kursen, dazu Zugang zu den Live Calls (Manuel, 16.12.)
 - [x] Gesamttest (22.12.): 58 Seiten geprüft (Titel, Description, H1, Canonical, Sitemap, noindex, interne Links, Alt-Texte), Handy-Ansicht bei 360 und 375 px, Desktop 1280 px, Terminweg alle 10 Kombinationen mit Events, Kalender der Funnel- und Empfehlungsseiten, Formular-Prüfungen und Spamschutz, alle Weiterleitungen und `rwg_token` auf der Vercel-Vorschau. Behoben: Überlauf auf 360 px, fehlende 404-Seite, fehlende `robots.txt`, `/sitemap.xml` leitet auf `/sitemap-index.xml`
-- [ ] Lighthouse mobil (Ziel 90+): Vorschau ist geschützt. Entweder lokal mit `npx lighthouse` (Download) oder nach dem Go-live mit PageSpeed Insights
-- [ ] Standard-Vorschaubild für Open Graph (1200 × 630 px) fehlt. Fast alle Seiten haben kein `og:image`, geteilte Links erscheinen ohne Bild
+- [x] Lighthouse mobil (22.12., lokal, 8 Kernseiten): Performance 90 bis 97, Barrierefreiheit 97, Best Practices 100, SEO 100 (außer `/beratung-uebersicht/`, gewollt noindex). Kontrast Cyan Blau auf Eisblau behoben. Nach dem Go-live mit PageSpeed Insights gegenprüfen
+- [ ] CCM19 (Manuel): Links im Cookie-Banner (Türkis auf Weiß, Kontrast 2,06:1) im CCM19-Design dunkler stellen, z. B. Anthrazit. Das ist der einzige verbleibende Abzug bei der Barrierefreiheit
+- [x] Standard-Vorschaubild für Open Graph: Training Mannheim, `public/og/` (Manuel, 22.12.)
 - [ ] Echter Formularversand auf der Vorschau nach den letzten Änderungen (zuletzt getestet 14.12.)

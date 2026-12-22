@@ -84,3 +84,17 @@
     }
   }
 }
+
+/*
+ * Kontrast: Cyan Blau auf Eisblau erreicht nur 4,2:1, für kleine Schrift sind 4,5:1 nötig
+ * (Lighthouse, 22.12.2026). Auf Eisblau-Flächen wird Cyan Blau deshalb zu Anthrazit.
+ * Dunkle Flächen innerhalb von Eisblau behalten Cyan Blau.
+ * Bewusst außerhalb der Layer, damit die Regel die Tailwind-Klasse überschreibt.
+ */
+.bg-eisblau .text-cyanblau,
+.bg-eisblau.text-cyanblau {
+  color: var(--color-anthrazit);
+}
+.bg-eisblau :is(.bg-black, .bg-anthrazit, .bg-cyanblau) .text-cyanblau {
+  color: var(--color-cyanblau);
+}
