@@ -130,6 +130,7 @@ Aus dem Search-Console-Export vom 16.11.2026 ergänzt (URLs mit Klicks oder Impr
 | `/termin-physiotherapie-mannheim/` | `/termin-physiotherapie/` |
 | `/blog/physiotherapie/tendopathie/` | `/blog/physiotherapie/tendinopathie/` |
 | `/beratungsgespraech-ernaehrungsberatung/` | `/beratung-uebersicht/?interesse=ernaehrung` (Manuel, 17.12.) |
+| `/foundingmember-heidelberg/` | `/leistungen/standort-heidelberg/` (Manuel, 22.12.) |
 
 Weiterleitungen müssen angehängte Parameter durchreichen. Google schickt Besucher aus den Unternehmensprofilen mit `?rwg_token=...` auf `/beratungsgespraech/`, `/beratung-uebersicht/`, `/beratungsgespraech-heidelberg/` und `/termin-physiotherapie/`. Nach dem Go-live mit einer solchen URL testen.
 
@@ -237,7 +238,7 @@ Vergleichswert für die Wochen nach dem Go-live. Quelle: Export von Manuel, Such
 - [x] Mitgliedschaften ab 139 € gelten pro 4 Wochen (Manuel, 15.12.)
 - [x] `/leistungen/medical/` leitet auf die Startseite (20.11.)
 - [x] Blog und Jobs übertragen, dazu `/wissen/` und `/karriere/` (14.12.). Inhalte liegen in `src/content/blog/` und `src/content/jobs/`
-- [ ] Weiterleitungsziel für `/foundingmember-heidelberg/` (Vorschlag: `/leistungen/standort-heidelberg/`)
+- [x] `/foundingmember-heidelberg/` leitet auf `/leistungen/standort-heidelberg/` (Manuel, 22.12.)
 - [x] `/beratungsgespraech-ernaehrungsberatung/` leitet auf den Terminweg mit Interesse Ernährung (Manuel, 17.12.)
 - [x] Beide Jobs sind noch offen (Manuel, 15.12.)
 - [x] Coach-Bewerbungen an hello@peakvitality.de (Manuel, 15.12.)
