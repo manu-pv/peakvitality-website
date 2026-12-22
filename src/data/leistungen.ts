@@ -4,7 +4,7 @@ export const leistungsTexte: Record<string, string> = {
   '/leistungen/training-crossfit/':
     'Training in kleinen Gruppen, angeleitet von erfahrenen Coaches. Du musst nicht fit sein, um anzufangen.',
   '/leistungen/physiotherapie/':
-    'Krankengymnastik, manuelle Lymphdrainage, CMD-Therapie, Trainingstherapie und Schmerztherapie.',
+    'Krankengymnastik, manuelle Lymphdrainage, CMD-Therapie, Trainingstherapie und manuelle Therapie.',
   '/leistungen/personal-training/':
     'Funktionelles Training mit Deinem persönlichen Coach, nach Deinem individuellen Plan.',
   '/leistungen/leistungsdiagnostik/':
