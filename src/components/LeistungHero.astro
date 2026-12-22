@@ -21,8 +21,10 @@ interface Props {
   infos?: string[];
   /** Bildausschnitt als Tailwind-Klasse, z. B. für Hochformat 'object-[50%_30%]' */
   bildPosition?: string;
+  /** Hero ohne Button und Zeile darunter, z. B. auf /kontakt/ (Manuel, 22.12.2026) */
+  ohneCta?: boolean;
 }
-const { eyebrow, titel, text, bild, bildAlt, ctaHref = site.cta.href, ctaText = site.cta.text, ctaInfo = site.cta.info, infos = [], bildPosition = '' } = Astro.props;
+const { eyebrow, titel, text, bild, bildAlt, ctaHref = site.cta.href, ctaText = site.cta.text, ctaInfo = site.cta.info, infos = [], bildPosition = '', ohneCta = false } = Astro.props;
 ---
 
 <section class="relative overflow-hidden bg-black text-white">
@@ -45,7 +47,7 @@ const { eyebrow, titel, text, bild, bildAlt, ctaHref = site.cta.href, ctaText = 
       {titel}
     </h1>
     <p class="mt-6 max-w-[640px] text-lg leading-normal text-lichtgrau sm:text-xl">{text}</p>
-    <div class="mt-8 sm:mt-10">
+    {!ohneCta && (<div class="mt-8 sm:mt-10">
       <a
         href={ctaHref}
         class="inline-block rounded-[2px] bg-tuerkis px-7 py-[18px] text-sm font-bold tracking-[0.08em] text-black uppercase transition hover:bg-white"
@@ -53,7 +55,7 @@ const { eyebrow, titel, text, bild, bildAlt, ctaHref = site.cta.href, ctaText = 
         {ctaText}
       </a>
       <p class="mt-4 text-sm text-lichtgrau">{ctaInfo}</p>
-    </div>
+    </div>)}
     <div class="mt-10 flex flex-wrap gap-x-12 gap-y-3 border-t border-anthrazit pt-5 text-sm text-lichtgrau sm:mt-16">
       <p class="flex items-center gap-2.5">
         <span class="tracking-[0.1em] text-tuerkis" aria-hidden="true">★★★★★</span>
