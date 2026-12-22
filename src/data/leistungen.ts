@@ -10,7 +10,7 @@ export const leistungsTexte: Record<string, string> = {
   '/leistungen/leistungsdiagnostik/':
     'Deine anaerobe Schwelle, Deine Pulsbereiche und Deine VO2max, gemessen per Spiroergometrie.',
   '/leistungen/stoffwechselanalyse/':
-    'Wissenschaftlich basierte Atemgasanalyse per Spirometrie. Die Grundlage für eine Ernährung, die zu Dir passt.',
+    'Wissenschaftlich basierte Atemgasanalyse per Spirometrie. Die Grundlage für eine Ernährung, die optimal zu Dir passt.',
   '/leistungen/ernaehrungsberatung/':
     'Individuelle Beratung für eine Ernährung, die in Deinen Alltag passt und Deine Ziele unterstützt.',
   '/leistungen/regeneration/': 'Sauna und Eisbad an beiden Standorten. Für Deine Erholung nach dem Training.',
