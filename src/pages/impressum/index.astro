@@ -1,0 +1,74 @@
+---
+// Impressum. Wortgleich von der alten Seite übernommen (22.12.2026), auch die Sie-Form,
+// weil es ein Rechtstext ist. Rechtliche Prüfung macht Manuel extern. Inhalt hier nicht umformulieren.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { boxTelefonHref } from '../../data/site';
+
+const h2 = 'mt-10 text-xl font-extrabold text-black sm:text-2xl';
+const link = 'underline underline-offset-4 hover:text-cyanblau';
+---
+
+<BaseLayout
+  title="Impressum | Peak Vitality"
+  description="Impressum der Peak Vitality GmbH, Rebhuhnstr. 17, 68307 Mannheim: Anbieterkennzeichnung, Kontakt, Handelsregister und Umsatzsteuer-ID."
+  ctaBand={false}
+>
+  <section class="px-4 py-14 sm:px-6 lg:py-20">
+    <div class="mx-auto max-w-[760px] text-lg leading-relaxed">
+      <h1 class="text-[32px] leading-[1.05] font-extrabold text-black uppercase sm:text-5xl">Impressum</h1>
+
+      <p class="mt-8">
+        Peak Vitality GmbH<br />
+        Rebhuhnstr. 17<br />
+        68307 Mannheim
+      </p>
+      <p class="mt-4">
+        Handelsregister: HRB 748782<br />
+        Registergericht: Amtsgericht Mannheim
+      </p>
+      <p class="mt-4">
+        <strong class="text-black">Vertreten durch:</strong><br />
+        Patrick Stratmann
+      </p>
+
+      <h2 class={h2}>Kontakt</h2>
+      <p class="mt-3">
+        Telefon: <a href={boxTelefonHref} class={link}>+49 621 33689476</a><br />
+        E-Mail: <a href="mailto:hello@peakvitality.de" class={link}>hello@peakvitality.de</a>
+      </p>
+
+      <h2 class={h2}>Umsatzsteuer-ID</h2>
+      <p class="mt-3">
+        Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br />
+        DE363867629
+      </p>
+
+      <h2 class={h2}>Angaben zur Berufs&shy;haftpflicht&shy;versicherung</h2>
+      <p class="mt-3">
+        <strong class="text-black">Name und Sitz des Versicherers:</strong><br />
+        andsafe AG<br />
+        Provinzial-Allee 1<br />
+        48159 Münster
+      </p>
+      <p class="mt-4">
+        <strong class="text-black">Geltungsraum der Versicherung:</strong><br />
+        Deutschland
+      </p>
+
+      <h2 class={h2}>EU-Streitschlichtung</h2>
+      <p class="mt-3">
+        Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:{' '}
+        <a href="https://ec.europa.eu/consumers/odr/" class={`${link} break-all`} target="_blank" rel="noopener noreferrer"
+          >https://ec.europa.eu/consumers/odr/</a
+        >.<br />
+        Unsere E-Mail-Adresse finden Sie oben im Impressum.
+      </p>
+
+      <h2 class={h2}>Verbraucher&shy;streit&shy;beilegung/Universal&shy;schlichtungs&shy;stelle</h2>
+      <p class="mt-3">
+        Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle
+        teilzunehmen.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
