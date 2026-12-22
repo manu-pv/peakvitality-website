@@ -2,7 +2,7 @@
 // Reihenfolge und Ziele kommen aus dem Hauptmenü (docs/AVATAR.md).
 export const leistungsTexte: Record<string, string> = {
   '/leistungen/training-crossfit/':
-    'Training in der kleinen Gruppe, angeleitet von erfahrenen Coaches. Du musst nicht fit sein, um anzufangen.',
+    'Training in kleinen Gruppen, angeleitet von erfahrenen Coaches. Du musst nicht fit sein, um anzufangen.',
   '/leistungen/physiotherapie/':
     'Krankengymnastik, manuelle Lymphdrainage, CMD-Therapie, Trainingstherapie und Schmerztherapie.',
   '/leistungen/personal-training/':
