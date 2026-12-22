@@ -27,6 +27,7 @@
     { "source": "/leistungen/medical{/}?", "destination": "/", "statusCode": 301 },
     { "source": "/leistungen/ernaehrung{/}?", "destination": "/leistungen/ernaehrungsberatung/", "statusCode": 301 },
     { "source": "/termin-physiotherapie-mannheim{/}?", "destination": "/termin-physiotherapie/", "statusCode": 301 },
-    { "source": "/blog/physiotherapie/tendopathie{/}?", "destination": "/blog/physiotherapie/tendinopathie/", "statusCode": 301 }
+    { "source": "/blog/physiotherapie/tendopathie{/}?", "destination": "/blog/physiotherapie/tendinopathie/", "statusCode": 301 },
+    { "source": "/newsletter{/}?", "destination": "/", "statusCode": 302 }
   ]
 }

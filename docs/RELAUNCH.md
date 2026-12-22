@@ -57,7 +57,7 @@ Mannheim und Heidelberg bieten dieselben Leistungen an (von Manuel am 20.11. bes
 | `/leistungen/bambini-kids-teens/` | Bambini, Kids, Teens | |
 | `/mission-core-values/` | Mission & Core Values | |
 | `/wechselaktion/` | Wechselaktion | Aktion ist aktuell (Manuel, 20.11.), Seite bleibt |
-| `/newsletter/` | Newsletter-Anmeldung | Zurückgestellt (Manuel, 22.12.), vorerst nicht gebaut |
+| `/newsletter/` | Newsletter-Anmeldung | Zurückgestellt (Manuel, 22.12.), vorerst nicht gebaut. Bis dahin 302 auf `/` in `vercel.json`, beim Bau der Seite entfernen |
 
 ### Funnel-Seiten (ohne Menü und Footer, URLs exakt beibehalten)
 
