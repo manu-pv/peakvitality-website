@@ -248,7 +248,7 @@ Vergleichswert für die Wochen nach dem Go-live. Quelle: Export von Manuel, Such
 - [ ] Drei Grafiken fehlen schon auf der alten Seite: zwei Schmerzskalen, eine CrossFit-Ablaufgrafik. Aufgabe in Notion (Team-Aufgaben, KW 51)
 - [x] Physiotherapie aufgeteilt (Manuel, 15.12.): `/physiotherapie-mannheim/` (Daniel, Nico) und `/physiotherapie-heidelberg/` (Lars) sind für die Suchanfragen mit Stadt zuständig. `/leistungen/physiotherapie/` bleibt mit vollem Inhalt als Übersicht und verlinkt auf beide. Nach dem Go-live in der Search Console beobachten, ob die Klicks der Übersicht auf die Stadtseiten übergehen
 - [x] FAQ Physiotherapie: Rezept nötig, Kasse und privat, keine Mitgliedschaft nötig (Manuel, 15.12.)
-- [ ] Foto der Physio-Praxis Heidelberg (Hero von `/physiotherapie-heidelberg/` zeigt bis dahin die Community Area)
+- [ ] Foto der Physio-Praxis Heidelberg (Hero von `/physiotherapie-heidelberg/` zeigt bis dahin den Community-Bereich)
 - [x] Zuständigkeit CrossFit (Manuel, 16.12.): `/leistungen/training-crossfit/` heißt "CrossFit Training", ohne Stadt in Titel und H1, und ist für allgemeine Suchanfragen zuständig. "crossfit mannheim" und "crossfit heidelberg" gehören zu `/crossfit-mannheim/` und `/crossfit-heidelberg/`. Die Übersicht verlinkt auf beide, sobald sie gebaut sind
 - [x] Personal Training (Manuel, 16.12.): vorerst nur die Übersicht `/leistungen/personal-training/`, keine Stadtseiten. Mannheim und Heidelberg im Text nennen
 - [x] Fundamental Class ist Teil des Onramps: in den ersten 8 Wochen begleitend zu den normalen Kursen, dazu Zugang zu den Live Calls (Manuel, 16.12.)

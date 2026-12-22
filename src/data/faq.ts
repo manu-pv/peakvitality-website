@@ -138,7 +138,7 @@ function faqStandort(key: StandortKey, parken: string | null): Faq[] {
   return [
     {
       frage: `Wo ist Peak Vitality in ${s.name}?`,
-      antwort: `In der ${s.strasse}, ${s.plz} ${s.ort}${key === 'mannheim' ? ' (Sandhofen)' : ''}. Trainingsfläche, Sauna, Eisbad, Community Area und die Praxis für Physiotherapie liegen dort unter einem Dach.`,
+      antwort: `In der ${s.strasse}, ${s.plz} ${s.ort}${key === 'mannheim' ? ' (Sandhofen)' : ''}. Trainingsfläche, Sauna, Eisbad, Community-Bereich und die Praxis für Physiotherapie liegen dort unter einem Dach.`,
     },
     {
       frage: `Wann hat Peak Vitality ${s.name} geöffnet?`,
