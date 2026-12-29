@@ -14,6 +14,8 @@ import patrickSchweidler from '../assets/images/mannheim/team/patrick-schweidler
 import chris from '../assets/images/heidelberg/team/chris.jpg';
 import fee from '../assets/images/heidelberg/team/fee.jpg';
 import tanita from '../assets/images/heidelberg/team/tanita.jpg';
+import luana from '../assets/images/heidelberg/team/luana.jpg';
+import martin from '../assets/images/heidelberg/team/martin.jpg';
 import daniel from '../assets/images/team/physio/daniel.jpg';
 import nico from '../assets/images/team/physio/nico.jpg';
 import lars from '../assets/images/team/physio/lars.jpg';
@@ -264,7 +266,7 @@ export const team: Teamgruppe[] = [
         name: 'Luana',
         rolle: 'Coach',
         standorte: ['heidelberg'],
-        bild: null,
+        bild: luana,
         dreiDinge: 'Die Menschen, die mir am nächsten stehen, Musik und CrossFit.',
         hobbys:
           'Ich studiere Psychologie und verbringe sonst gern Zeit mit Freunden und Familie oder bin draußen in der Natur unterwegs. Neben meinem CrossFit-Training gehe ich auch gern schwimmen oder joggen.',
@@ -277,7 +279,7 @@ export const team: Teamgruppe[] = [
         name: 'Martin',
         rolle: 'Coach',
         standorte: ['heidelberg'],
-        bild: null,
+        bild: martin,
         dreiDinge: 'Familie, Freunde, Bewegung.',
         hobbys:
           'Ich bin Polizeibeamter und arbeite bei der Spurensicherung. Wenn es die Zeit zulässt, spiele ich Gitarre und Schlagzeug, ansonsten liebe ich alles, was mit Sport und Bewegung zu tun hat.',
