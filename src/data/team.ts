@@ -10,6 +10,7 @@ import manu from '../assets/images/mannheim/team/manu.jpg';
 import brian from '../assets/images/mannheim/team/brian.jpg';
 import filo from '../assets/images/mannheim/team/filo.jpg';
 import torsten from '../assets/images/mannheim/team/torsten.jpg';
+import patrickSchweidler from '../assets/images/mannheim/team/patrick-schweidler.jpg';
 import chris from '../assets/images/heidelberg/team/chris.jpg';
 import fee from '../assets/images/heidelberg/team/fee.jpg';
 import tanita from '../assets/images/heidelberg/team/tanita.jpg';
@@ -213,14 +214,17 @@ export const team: Teamgruppe[] = [
         name: 'Patrick Schweidler',
         rolle: 'Coach',
         standorte: ['mannheim'],
-        bild: null,
+        bild: patrickSchweidler,
         dreiDinge: 'Familie, Fahrrad, Gummibärchen.',
-        hobbys: 'Ich bin Berufsfeuerwehrmann und Handballtrainer.',
-        aufgaben: 'Coaching.',
-        mit80: 'Fahrrad fahren.',
+        hobbys: 'Wenn ich nicht in der Box bin, arbeite ich als Berufsfeuerwehrmann und bin Handballtrainer.',
+        aufgaben: 'Coaching und selbst trainieren.',
+        mit80: 'Mit 80 Jahren möchte ich noch Fahrrad fahren können.',
         zertifikate: [
-          'Fitnesstrainer B-Lizenz',
-          'in Ausbildung: Fitnesstrainer A-Lizenz, Athletiktrainer, Medizinischer Fitnesstrainer, Ernährungsberater, Personal Trainer',
+          'Fitnesstrainer B-Lizenz (A-Lizenz in Ausbildung)',
+          'Athletiktrainer',
+          'Medizinischer Fitnesstrainer',
+          'Ernährungsberater',
+          'Personal Trainer',
         ],
       },
       {
